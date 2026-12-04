@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ELBRUS Fulfillment & Logistics</title>
+  <meta name="description" content="ELBRUS Fulfillment & Logistics — Türkiye'de fulfillment ve lojistik / фулфилмент и логистика в Турции.">
+  <link rel="alternate" hreflang="tr" href="https://elbrusfl.com/tr/">
+  <link rel="alternate" hreflang="ru" href="https://elbrusfl.com/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://elbrusfl.com/">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <meta name="theme-color" content="#060908">
+  <script>
+    (function () {
+      var lang = null;
+      try { lang = localStorage.getItem("elbrus-lang"); } catch (e) {}
+      if (lang !== "tr" && lang !== "ru") {
+        var langs = navigator.languages || [navigator.language || ""];
+        lang = "tr";
+        for (var i = 0; i < langs.length; i++) {
+          var l = (langs[i] || "").toLowerCase();
+          if (l.indexOf("tr") === 0) { lang = "tr"; break; }
+          if (/^(ru|uk|be|kk|ky|uz|az|hy|ka)/.test(l)) { lang = "ru"; break; }
+        }
+      }
+      location.replace(lang + "/index.html");
+    })();
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #060908; color: #e8efe9; font-family: system-ui, sans-serif; }
+    a { color: #3ddc4a; margin: 0 12px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <p><a href="tr/index.html" hreflang="tr">Türkçe</a> · <a href="ru/index.html" hreflang="ru">Русский</a></p>
+</body>
+</html>

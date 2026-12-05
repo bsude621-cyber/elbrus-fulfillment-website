@@ -34,7 +34,8 @@
     "email": "info@elbrusfl.com",
     "address": { "@type": "PostalAddress", "streetAddress": "Göksu Mah. Ali Önder Sk. Akyürek-2 Apt. No: 53 A", "addressLocality": "Silifke", "addressRegion": "Mersin", "addressCountry": "TR" },
     "areaServed": ["TR", "RU"],
-    "availableLanguage": ["ru", "tr"]
+    "availableLanguage": ["ru", "tr"],
+    "openingHours": ["Mo-Fr 08:00-19:00", "Sa 09:00-14:00"]
   }
   </script>
 </head>
@@ -72,6 +73,11 @@
   <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13H3a9 9 0 0 0 18 0h-2M8.5 10.5h7"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></symbol>
   <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 14.5h.01M12 14.5h.01M8 18h4M16 14.5V18"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 4-4"/></symbol>
+  <symbol id="i-container" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M6.5 6v12M11 6v12M15.5 6v12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4l-4.5 1.1Z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l1-1.6-2-1-1 .9a5 5 0 0 1-2.3-2.3l.9-1-1-2-1.5.6Z"/></symbol>
   <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3.5-4 4.5 3.5L21 4Z"/><path d="m9 13 8-6"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></symbol>
@@ -123,7 +129,7 @@
       </div>
       <ul class="hero-points">
         <li><svg class="icon"><use href="#i-check"/></svg>Без аренды склада</li>
-        <li><svg class="icon"><use href="#i-check"/></svg>Без своего персонала</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Отгрузка в день заказа до 14:00</li>
         <li><svg class="icon"><use href="#i-check"/></svg>Поддержка на русском</li>
       </ul>
     </div>
@@ -147,10 +153,10 @@
 <!-- ============ FACTS ============ -->
 <div class="facts">
   <div class="container facts-grid">
-    <div class="fact reveal"><span class="fact-ic"><svg class="icon"><use href="#i-anchor"/></svg></span><div><strong>Склад в Мерсине</strong><span>Логистические ворота Турции</span></div></div>
-    <div class="fact reveal reveal-d1"><span class="fact-ic"><svg class="icon"><use href="#i-chat"/></svg></span><div><strong>Русский и турецкий</strong><span>Один менеджер, два языка</span></div></div>
-    <div class="fact reveal reveal-d2"><span class="fact-ic"><svg class="icon"><use href="#i-chart"/></svg></span><div><strong>Прозрачная отчётность</strong><span>Остатки и заказы под контролем</span></div></div>
-    <div class="fact reveal reveal-d3"><span class="fact-ic"><svg class="icon"><use href="#i-sliders"/></svg></span><div><strong>Гибкие тарифы</strong><span>Цена под ваш объём</span></div></div>
+    <div class="fact reveal"><span class="fact-ic"><svg class="icon"><use href="#i-clock"/></svg></span><div><strong>Отгрузка в тот же день</strong><span>Для заказов до 14:00</span></div></div>
+    <div class="fact reveal reveal-d1"><span class="fact-ic"><svg class="icon"><use href="#i-orders"/></svg></span><div><strong>500+ заказов в день</strong><span>Ежедневная мощность</span></div></div>
+    <div class="fact reveal reveal-d2"><span class="fact-ic"><svg class="icon"><use href="#i-warehouse"/></svg></span><div><strong>Склад 120 м²</strong><span>Силифке, Мерсин</span></div></div>
+    <div class="fact reveal reveal-d3"><span class="fact-ic"><svg class="icon"><use href="#i-chat"/></svg></span><div><strong>Русский и турецкий</strong><span>Один менеджер, два языка</span></div></div>
   </div>
 </div>
 
@@ -170,8 +176,11 @@
       <article class="card reveal reveal-d1"><span class="card-num">02</span><div class="card-ic"><svg class="icon"><use href="#i-warehouse"/></svg></div><h3>Хранение</h3><p>Товар хранится на стеллажах аккуратно, безопасно и с полным учётом — остатки всегда под контролем.</p></article>
       <article class="card reveal reveal-d2"><span class="card-num">03</span><div class="card-ic"><svg class="icon"><use href="#i-orders"/></svg></div><h3>Обработка заказов</h3><p>Оперативно принимаем в работу заказы с маркетплейсов и вашего сайта и собираем нужный товар.</p></article>
       <article class="card reveal"><span class="card-num">04</span><div class="card-ic"><svg class="icon"><use href="#i-pack"/></svg></div><h3>Комплектация и упаковка</h3><p>Комплектуем заказы без ошибок и бережно упаковываем с учётом особенностей товара.</p></article>
-      <article class="card reveal reveal-d1"><span class="card-num">05</span><div class="card-ic"><svg class="icon"><use href="#i-truck"/></svg></div><h3>Передача перевозчику</h3><p>Передаём готовые посылки в карго-компанию маркетплейса или выбранному вами перевозчику.</p></article>
-      <article class="card reveal reveal-d2"><span class="card-num">06</span><div class="card-ic"><svg class="icon"><use href="#i-chart"/></svg></div><h3>Прозрачная отчётность</h3><p>Регулярно отчитываемся по остаткам, приёмкам и отгрузкам. Никаких сюрпризов — всё на виду.</p></article>
+      <article class="card reveal reveal-d1"><span class="card-num">05</span><div class="card-ic"><svg class="icon"><use href="#i-truck"/></svg></div><h3>Передача перевозчику</h3><p>Передаём посылки в Trendyol Express, Aras Kargo, Yurtiçi Kargo или DHL. Заказы, поступившие до 14:00, уходят в тот же день.</p></article>
+      <article class="card reveal reveal-d2"><span class="card-num">06</span><div class="card-ic"><svg class="icon"><use href="#i-panel"/></svg></div><h3>Личный кабинет</h3><p>Остатки и статусы заказов всегда под рукой в личном кабинете. Всё прозрачно и на виду.</p></article>
+      <article class="card reveal"><span class="card-num">07</span><div class="card-ic"><svg class="icon"><use href="#i-return"/></svg></div><h3>Обработка возвратов</h3><p>Принимаем и проверяем возвраты, годный к продаже товар возвращаем на склад.</p></article>
+      <article class="card reveal reveal-d1"><span class="card-num">08</span><div class="card-ic"><svg class="icon"><use href="#i-link"/></svg></div><h3>Интеграция с маркетплейсами</h3><p>Ваши магазины на Trendyol, Hepsiburada и Amazon подключаются к нашей системе — заказы поступают к нам автоматически.</p></article>
+      <article class="card reveal reveal-d2"><span class="card-num">09</span><div class="card-ic"><svg class="icon"><use href="#i-container"/></svg></div><h3>Дополнительные услуги</h3><p>Разгрузка контейнеров и грузовиков, особая приёмка и ручные работы — как дополнительные услуги.</p></article>
     </div>
   </div>
 </section>
@@ -186,7 +195,7 @@
     </div>
 
     <ol class="steps">
-      <li class="step reveal"><div class="step-num"><svg class="icon"><use href="#i-receive"/></svg><span class="step-idx">1</span></div><h3>Вы отправляете товар</h3><p>Товар поступает на наш склад.</p></li>
+      <li class="step reveal"><div class="step-num"><svg class="icon"><use href="#i-receive"/></svg><span class="step-idx">1</span></div><h3>Вы отправляете товар</h3><p>Вы или производитель отправляете товар на наш склад.</p></li>
       <li class="step reveal reveal-d1"><div class="step-num"><svg class="icon"><use href="#i-checkc"/></svg><span class="step-idx">2</span></div><h3>Принимаем и проверяем</h3><p>Пересчитываем и проверяем товар.</p></li>
       <li class="step reveal reveal-d2"><div class="step-num"><svg class="icon"><use href="#i-shelves"/></svg><span class="step-idx">3</span></div><h3>Размещаем на складе</h3><p>Товар размещается на стеллажах.</p></li>
       <li class="step reveal reveal-d3"><div class="step-num"><svg class="icon"><use href="#i-cart"/></svg><span class="step-idx">4</span></div><h3>Поступает заказ</h3><p>Покупатель оформляет заказ.</p></li>
@@ -230,7 +239,7 @@
     </div>
     <div class="why-list">
       <div class="why-item reveal"><svg class="icon"><use href="#i-shield"/></svg><h3>Надёжность</h3><p>Товар на учёте, процессы под контролем.</p></div>
-      <div class="why-item reveal reveal-d1"><svg class="icon"><use href="#i-zap"/></svg><h3>Оперативность</h3><p>Быстро решаем вопросы и отгружаем без задержек.</p></div>
+      <div class="why-item reveal reveal-d1"><svg class="icon"><use href="#i-zap"/></svg><h3>Оперативность</h3><p>Заказы до 14:00 уходят в тот же день, на вопросы отвечаем быстро.</p></div>
       <div class="why-item reveal reveal-d2"><svg class="icon"><use href="#i-sliders"/></svg><h3>Гибкость</h3><p>Условия под ваш объём и специфику товара.</p></div>
       <div class="why-item reveal reveal-d3"><svg class="icon"><use href="#i-headset"/></svg><h3>Индивидуальный подход</h3><p>Команда, которая говорит по-русски и по-турецки и знает ваш бизнес.</p></div>
     </div>
@@ -254,17 +263,18 @@
         <p>Расскажите немного о своём бизнесе — подготовим подходящий тариф и пришлём расчёт.</p>
         <ul>
           <li><svg class="icon"><use href="#i-check"/></svg>Каждая услуга тарифицируется отдельно и прозрачно</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>Чем больше объём — тем ниже цена за единицу</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>При росте объёма хранение бесплатно</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Без минимального объёма заказов</li>
           <li><svg class="icon"><use href="#i-check"/></svg>Без аренды склада и расходов на персонал</li>
           <li><svg class="icon"><use href="#i-check"/></svg>Договор и общение на русском или турецком</li>
         </ul>
         <a class="btn btn-primary" href="#raschet">Узнать тарифы <svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="price-items">
-        <div class="price-item reveal"><div class="lbl"><svg class="icon"><use href="#i-receive"/></svg>Приёмка</div><h3>Приёмка товара</h3><p>Приёмка по коробам, паллетам или поштучно, пересчёт и проверка.</p></div>
+        <div class="price-item reveal"><div class="lbl"><svg class="icon"><use href="#i-receive"/></svg>Приёмка</div><h3>Приёмка товара</h3><p>Приёмка по коробам, паллетам или поштучно, пересчёт, проверка и размещение на стеллажах.</p></div>
         <div class="price-item reveal reveal-d1"><div class="lbl"><svg class="icon"><use href="#i-warehouse"/></svg>Хранение</div><h3>Хранение на складе</h3><p>Ежемесячная оплата за фактически занятое место на стеллаже или паллете.</p></div>
         <div class="price-item reveal reveal-d2"><div class="lbl"><svg class="icon"><use href="#i-pack"/></svg>Заказы</div><h3>Сборка и упаковка</h3><p>Оплата за каждый заказ: сборка, комплектация и упаковка.</p></div>
-        <div class="price-item reveal reveal-d3"><div class="lbl"><svg class="icon"><use href="#i-truck"/></svg>Доставка</div><h3>Карго и доставка</h3><p>По тарифам перевозчика и объёмному весу (desi); действуют условия маркетплейсов.</p></div>
+        <div class="price-item reveal reveal-d3"><div class="lbl"><svg class="icon"><use href="#i-truck"/></svg>Доставка</div><h3>Карго и доставка</h3><p>По тарифам Trendyol Express, Aras, Yurtiçi или DHL; действуют условия маркетплейсов.</p></div>
       </div>
     </div>
   </div>
@@ -283,27 +293,39 @@
       <div class="faq-list reveal reveal-d1">
         <details open>
           <summary>Есть ли минимальный объём заказов?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-          <div class="answer"><p>Мы работаем с бизнесом разного масштаба — от начинающих продавцов до крупных брендов. Условия сотрудничества определяем вместе, исходя из вашего товара и объёмов.</p></div>
+          <div class="answer"><p>Нет, минимального объёма заказов или товара нет. Мы работаем и с начинающими продавцами.</p></div>
         </details>
         <details>
-          <summary>С какими маркетплейсами вы работаете?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-          <div class="answer"><p>Мы обслуживаем продавцов Trendyol, Hepsiburada и Amazon, а также бренды, которые продают через собственный интернет-магазин.</p></div>
-        </details>
-        <details>
-          <summary>Я живу не в Турции. Можем ли мы сотрудничать?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-          <div class="answer"><p>Да. Наша команда общается на русском и турецком и полностью ведёт складские процессы и отгрузки в Турции от вашего имени. Вы управляете бизнесом удалённо.</p></div>
-        </details>
-        <details>
-          <summary>Как отправить товар на ваш склад?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-          <div class="answer"><p>Вы отправляете товар карго или транспортной компанией на наш склад в Силифке (Мерсин). При приёмке товар пересчитывается и проверяется, результаты мы сообщаем вам.</p></div>
-        </details>
-        <details>
-          <summary>Как формируется стоимость?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-          <div class="answer"><p>Приёмка, ежемесячное хранение, сборка и упаковка заказа и доставка тарифицируются отдельно. Заполните форму — пришлём индивидуальный расчёт.</p></div>
+          <summary>Отгружаете ли вы заказы в тот же день?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+          <div class="answer"><p>Да. Заказы, полученные до 14:00, передаются в карго в тот же день.</p></div>
         </details>
         <details>
           <summary>С какими карго-компаниями вы работаете?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
-          <div class="answer"><p>Передаём посылки в карго-компанию, с которой работает маркетплейс, или перевозчику по вашему выбору.</p></div>
+          <div class="answer"><p>С Trendyol Express, Aras Kargo, Yurtiçi Kargo и DHL.</p></div>
+        </details>
+        <details>
+          <summary>Есть ли интеграция с маркетплейсами и личный кабинет?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+          <div class="answer"><p>Да. Ваши магазины на Trendyol, Hepsiburada и Amazon подключаются к нашей системе, а остатки и заказы вы отслеживаете в личном кабинете.</p></div>
+        </details>
+        <details>
+          <summary>Обрабатываете ли вы возвраты?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+          <div class="answer"><p>Да. Мы проверяем возвращённый товар и годный к продаже возвращаем на склад.</p></div>
+        </details>
+        <details>
+          <summary>Как отправить товар на ваш склад?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+          <div class="answer"><p>Вы или производитель отправляете товар на наш склад в Силифке (Мерсин); приёмку, пересчёт и размещение берём на себя. Разгрузка контейнеров и грузовиков — дополнительная услуга.</p></div>
+        </details>
+        <details>
+          <summary>Какие товары вы не принимаете?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+          <div class="answer"><p>Мы не принимаем продукты питания, жидкости, лекарства и опасные грузы. Если сомневаетесь — напишите нам.</p></div>
+        </details>
+        <details>
+          <summary>Отправляете ли вы за границу?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+          <div class="answer"><p>Мы передаём посылки карго-компании; отправка возможна в страны, куда доставляет перевозчик (например, DHL).</p></div>
+        </details>
+        <details>
+          <summary>Я живу не в Турции. Можем ли мы сотрудничать?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+          <div class="answer"><p>Да. Наша команда общается на русском и турецком и ведёт складские процессы и отгрузки в Турции от вашего имени.</p></div>
         </details>
       </div>
     </div>
@@ -388,7 +410,7 @@
         </div>
         <label class="consent field">
           <input type="checkbox" name="consent" required>
-          <span>Я ознакомлен(а) с <a href="#">политикой конфиденциальности</a> и согласен(на) на обработку персональных данных для подготовки расчёта.</span>
+          <span>Я ознакомлен(а) с <a href="privacy.html" target="_blank">политикой конфиденциальности</a> и согласен(на) на обработку персональных данных для подготовки расчёта.</span>
         </label>
         <div class="form-actions"><button class="btn btn-primary btn-block" type="submit">Отправить заявку <svg class="icon"><use href="#i-arrow"/></svg></button></div>
         <div class="form-status" role="status" aria-live="polite"></div>
@@ -400,6 +422,7 @@
       <h2 id="contact-title">Свяжитесь с нами</h2>
       <ul class="contact-list">
         <li><div><span class="c-ic"><svg class="icon"><use href="#i-pin"/></svg></span><span><small>Адрес склада</small><strong>Göksu Mah. Ali Önder Sk. Akyürek-2 Apt. No: 53 A, Silifke / Mersin, Турция</strong></span></div></li>
+        <li><div><span class="c-ic"><svg class="icon"><use href="#i-clock"/></svg></span><span><small>Часы работы</small><strong>Пн–Пт 08:00–19:00<br>Сб 09:00–14:00</strong></span></div></li>
         <!-- TODO: номер телефона / WhatsApp -->
         <li><a href="https://wa.me/90XXXXXXXXXX" target="_blank" rel="noopener"><span class="c-ic"><svg class="icon"><use href="#i-whatsapp"/></svg></span><span><small>WhatsApp</small><strong>+90 5XX XXX XX XX</strong></span></a></li>
         <!-- TODO: Telegram -->
@@ -456,6 +479,7 @@
         <ul>
           <li><a href="#kontakty">Силифке, Мерсин, Турция</a></li>
           <li><a href="mailto:info@elbrusfl.com">info@elbrusfl.com</a></li>
+          <li><a href="#kontakty">Пн–Пт 08:00–19:00 · Сб 09:00–14:00</a></li>
           <li><a href="#raschet">Рассчитать стоимость</a></li>
           <li><a href="../tr/index.html" hreflang="tr" data-lang="tr">Türkçe versiyon</a></li>
         </ul>
@@ -464,9 +488,7 @@
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> ELBRUS Organizasyon ve Ticaret Ltd. Şti. · ИНН (VKN) 3312453948 · Все права защищены.</span>
       <nav aria-label="Правовая информация">
-        <!-- TODO: юридические страницы -->
-        <a href="#">Политика конфиденциальности</a>
-        <a href="#">Условия использования</a>
+        <a href="privacy.html">Политика конфиденциальности</a>
       </nav>
     </div>
   </div>

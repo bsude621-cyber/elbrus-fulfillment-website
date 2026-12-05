@@ -1,0 +1,91 @@
+{
+  "_source": "Fiyat Listesi.xlsx (Elvira Hanım, Aralık 2026) — 2027 fiyatları",
+  "tr": {
+    "kicker": "Fiyat listesi 2027",
+    "title": "Hizmet fiyat listesi",
+    "sub": "Tüm fiyatlar Türk lirası (₺) cinsindendir ve KDV hariçtir.",
+    "head": ["Hizmet", "Açıklama", "Fiyat", "Birim"],
+    "notes": [
+      "<strong>Desi</strong>, paketin hacimsel ağırlığıdır: en × boy × yükseklik (cm) ÷ 3000.",
+      "Kargo ücretleri bu listeye dahil değildir.",
+      "Hacminiz arttıkça depolama ücretsiz olur; size özel koşullar için bizimle iletişime geçin."
+    ],
+    "cta": "Size özel teklif alın",
+    "groups": [
+      {"icon": "i-warehouse", "title": "Depolama", "rows": [
+        ["Depolama", "Desi başına aylık stok. En az 1 desi; tam desi üzerinden hesaplanır.", "5,75 ₺", "desi / ay"]
+      ]},
+      {"icon": "i-receive", "title": "Ürün kabul (mal kabul)", "rows": [
+        ["Ürün kabul", "Depoya giriş ve rafa yerleştirme.", "1 ₺", "adet"],
+        ["500+ adet", "Hacim indirimi.", "0,75 ₺", "adet"]
+      ]},
+      {"icon": "i-pack", "title": "Sipariş işleme", "note": "Toplama + paketleme + standart ambalaj", "rows": [
+        ["XS / S — 5 desiye kadar", "Toplama, paketleme ve gönderime hazırlama (ilk ürün).", "34,60 ₺", "sipariş"],
+        ["M — 5–10 desi", "Toplama, paketleme ve gönderime hazırlama (ilk ürün).", "44,60 ₺", "sipariş"],
+        ["L / XL — 10–20 desi", "Toplama, paketleme ve gönderime hazırlama (ilk ürün).", "54,60 ₺", "sipariş"],
+        ["Ek ürün", "Aynı siparişteki her ilave ürün.", "8,60 ₺", "ürün"]
+      ]},
+      {"icon": "i-return", "title": "İade yönetimi", "rows": [
+        ["İade işleme", "İade kabul, kontrol ve stoğa geri yerleştirme.", "34,60 ₺", "iade"]
+      ]},
+      {"icon": "i-tag", "title": "Katma değerli hizmetler", "rows": [
+        ["Sipariş broşürü / insert", "Siparişe pazarlama eki ekleme.", "0,90 ₺", "adet"],
+        ["Naylon ambalaj", "Ürünü naylonla ambalajlama. Sarf malzemesi 1,10 ₺; toplam 3,10 ₺.", "2 ₺ + sarf", "adet"],
+        ["Balonlu naylon (patpat)", "Hazır kesim ölçülerle sarım; kullanılan m² üzerinden. Sarf malzemesi 15 ₺; toplam 20 ₺.", "5 ₺ + sarf", "m²"],
+        ["Hediye paketi", "Özel hediye paketleme. Sarf malzemesi 20 ₺; toplam 31,30 ₺.", "11,30 ₺ + sarf", "adet"],
+        ["Fotoğraf bildirimi", "Sevkiyat öncesi sipariş fotoğrafı.", "11,30 ₺", "sipariş"],
+        ["Video gözetim sistemine bağlanma", "Sipariş işlemlerini gerçek zamanlı izleyin veya vardiyanın video raporunu alın.", "Özel müşterilere ücretsiz", "", "free"]
+      ]},
+      {"icon": "i-container", "title": "Ek hizmetler", "rows": [
+        ["1 çalışan iş saati", "Manuel / özel işler; konteyner ve kamyon boşaltma dahil.", "541,80 ₺", "saat"],
+        ["İmha için ürün toplama", "Ürün içeriğine göre.", "Talep üzerine", ""],
+        ["Özel kutu ile gönderim", "Standart ambalaj dahildir; özel kutu opsiyoneldir.", "Talep üzerine", ""],
+        ["Üyelik / yazılım / entegrasyon", "Müşteri paneli ve pazaryeri entegrasyonu.", "Ücretsiz", "", "free"]
+      ]}
+    ]
+  },
+  "ru": {
+    "kicker": "Прайс-лист 2027",
+    "title": "Цены на услуги фулфилмента",
+    "sub": "Все цены указаны в турецких лирах (₺) без НДС.",
+    "head": ["Услуга", "Описание", "Стоимость", "Единица"],
+    "notes": [
+      "<strong>Desi</strong> — объёмный вес посылки: длина × ширина × высота (см) ÷ 3000.",
+      "Стоимость доставки (карго) в прайс-лист не входит.",
+      "При росте объёма хранение становится бесплатным — свяжитесь с нами для индивидуальных условий."
+    ],
+    "cta": "Получить индивидуальный расчёт",
+    "groups": [
+      {"icon": "i-warehouse", "title": "Хранение товара", "rows": [
+        ["Хранение", "За каждый desi в месяц, минимум 1 desi, округление до целого вверх.", "5,75 ₺", "desi / мес."]
+      ]},
+      {"icon": "i-receive", "title": "Приёмка товара на склад", "rows": [
+        ["Приёмка товара", "Приём товара и размещение на стеллажах.", "1 ₺", "шт."],
+        ["От 500 шт.", "Скидочный тариф.", "0,75 ₺", "шт."]
+      ]},
+      {"icon": "i-pack", "title": "Обработка заказа", "note": "Сборка + упаковка + стандартная упаковка", "rows": [
+        ["XS / S — до 5 desi", "Сборка, упаковка и передача в карго-компанию (1 товар в заказе).", "34,60 ₺", "заказ"],
+        ["M — 5–10 desi", "Сборка, упаковка и передача в карго-компанию (1 товар в заказе).", "44,60 ₺", "заказ"],
+        ["L / XL — 10–20 desi", "Сборка, упаковка и передача в карго-компанию (1 товар в заказе).", "54,60 ₺", "заказ"],
+        ["Дополнительный товар", "Каждый дополнительный товар в заказе.", "8,60 ₺", "товар"]
+      ]},
+      {"icon": "i-return", "title": "Обработка возвратов", "rows": [
+        ["Обработка возврата", "Приём, проверка товара и возврат на склад.", "34,60 ₺", "возврат"]
+      ]},
+      {"icon": "i-tag", "title": "Дополнительные услуги", "rows": [
+        ["Рекламный вкладыш", "Добавление рекламного материала в заказ.", "0,90 ₺", "шт."],
+        ["Нейлоновая упаковка", "Упаковка товара в нейлоновую плёнку. Расходные материалы 1,10 ₺; всего 3,10 ₺.", "2 ₺ + материалы", "шт."],
+        ["Воздушно-пузырчатая плёнка", "Обмотка товара по готовым размерам, по фактическим м². Расходные материалы 15 ₺; всего 20 ₺.", "5 ₺ + материалы", "м²"],
+        ["Подарочная упаковка", "Специальное подарочное оформление. Расходные материалы 20 ₺; всего 31,30 ₺.", "11,30 ₺ + материалы", "шт."],
+        ["Фото перед отправкой", "Фотография заказа перед отгрузкой.", "11,30 ₺", "заказ"],
+        ["Подключение к видеонаблюдению", "Смотрите сборку заказов в реальном времени или получайте видеоотчёт за смену.", "Бесплатно для избранных клиентов", "", "free"]
+      ]},
+      {"icon": "i-container", "title": "Дополнительные работы", "rows": [
+        ["Работа 1 сотрудника", "Ручные и специальные работы, включая разгрузку контейнеров и грузовиков.", "541,80 ₺", "час"],
+        ["Сбор товара для утилизации", "В зависимости от содержимого товара.", "По запросу", ""],
+        ["Отправка в специальной коробке", "Стандартная упаковка включена; специальная коробка — по желанию.", "По запросу", ""],
+        ["ПО, личный кабинет, интеграция", "Личный кабинет и интеграция с маркетплейсами.", "Бесплатно", "", "free"]
+      ]}
+    ]
+  }
+}

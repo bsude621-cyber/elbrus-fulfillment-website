@@ -1,0 +1,92 @@
+<section class="section section-alt" id="iletisim">
+  <div class="container contact-grid">
+    <div class="panel reveal" id="teklif">
+      <span class="kicker">Fiyat Teklifi Alın</span>
+      <h2>Size özel fiyat hesaplayalım</h2>
+      <p class="section-sub">Formu doldurun, ekibimiz en kısa sürede sizinle iletişime geçsin.</p>
+
+      <!-- TODO: form servisi bağlanınca data-endpoint="https://formspree.io/f/xxxx" ekleyin -->
+      <form id="quote-form" class="form-grid" novalidate
+            data-mailto="info@elbrusfl.com"
+            data-subject="ELBRUS teklif talebi"
+            data-success="Teşekkürler! Talebiniz e-posta uygulamanızda hazırlandı; göndermeniz yeterli."
+            data-error="Gönderilemedi. Lütfen e-posta veya WhatsApp ile bize ulaşın.">
+        <div class="field">
+          <label for="f-name">Adınız <span class="req">*</span></label>
+          <div class="input-wrap"><svg class="icon"><use href="#i-user"/></svg><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Ad Soyad" required data-label="Ad"></div>
+          <span class="err">Lütfen adınızı yazın.</span>
+        </div>
+        <div class="field">
+          <label for="f-phone">Telefon <span class="req">*</span></label>
+          <div class="input-wrap"><svg class="icon"><use href="#i-phone"/></svg><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+90 / +7 ..." required data-label="Telefon"></div>
+          <span class="err">Geçerli bir telefon numarası yazın.</span>
+        </div>
+        <div class="field">
+          <label for="f-email">E-posta <span class="req">*</span></label>
+          <div class="input-wrap"><svg class="icon"><use href="#i-mail"/></svg><input id="f-email" name="email" type="email" autocomplete="email" placeholder="ornek@firma.com" required data-label="E-posta"></div>
+          <span class="err">Geçerli bir e-posta adresi yazın.</span>
+        </div>
+        <div class="field">
+          <label for="f-market">Pazaryeri</label>
+          <div class="input-wrap"><svg class="icon"><use href="#i-store"/></svg>
+            <select id="f-market" name="marketplace" data-label="Pazaryeri">
+              <option value="">Seçiniz</option>
+              <option>Trendyol</option>
+              <option>Hepsiburada</option>
+              <option>Amazon</option>
+              <option>Kendi e-ticaret sitem</option>
+              <option>Birden fazla</option>
+              <option>Diğer</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-cat">Ürün kategorisi</label>
+          <div class="input-wrap"><svg class="icon"><use href="#i-tag"/></svg><input id="f-cat" name="category" type="text" placeholder="Örn. giyim, kozmetik" data-label="Ürün kategorisi"></div>
+        </div>
+        <div class="field">
+          <label for="f-volume">Aylık sipariş adedi</label>
+          <div class="input-wrap"><svg class="icon"><use href="#i-calc"/></svg>
+            <select id="f-volume" name="volume" data-label="Aylık sipariş">
+              <option value="">Seçiniz</option>
+              <option>0 – 300</option>
+              <option>300 – 1.000</option>
+              <option>1.000 – 5.000</option>
+              <option>5.000+</option>
+              <option>Henüz satışa başlamadım</option>
+            </select>
+          </div>
+        </div>
+        <div class="field full">
+          <label for="f-msg">Mesajınız</label>
+          <textarea id="f-msg" name="message" placeholder="Ürünleriniz ve ihtiyaçlarınız hakkında kısaca bilgi verin" data-label="Mesaj"></textarea>
+        </div>
+        <label class="consent field">
+          <input type="checkbox" name="consent" required>
+          <span><a href="kvkk.html" target="_blank">KVKK Aydınlatma Metni</a>'ni okudum, kişisel verilerimin teklif hazırlanması amacıyla işlenmesini kabul ediyorum.</span>
+        </label>
+        <div class="form-actions"><button class="btn btn-primary btn-block" type="submit">Başvuruyu Gönder <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <aside class="panel reveal reveal-d1" aria-labelledby="contact-title">
+      <span class="kicker">İletişim</span>
+      <h2 id="contact-title">Bize ulaşın</h2>
+      <ul class="contact-list">
+        <li><div><span class="c-ic"><svg class="icon"><use href="#i-pin"/></svg></span><span><small>Depo adresi</small><strong>Göksu Mah. Ali Önder Sk. Akyürek-2 Apt. No: 53 A, Silifke / Mersin, Türkiye</strong></span></div></li>
+        <li><div><span class="c-ic"><svg class="icon"><use href="#i-clock"/></svg></span><span><small>Çalışma saatleri</small><strong>Hafta içi 08:00–19:00<br>Cumartesi 09:00–14:00</strong></span></div></li>
+        <!-- TODO: telefon / WhatsApp numarası -->
+        <li><a href="https://wa.me/90XXXXXXXXXX" target="_blank" rel="noopener"><span class="c-ic"><svg class="icon"><use href="#i-whatsapp"/></svg></span><span><small>WhatsApp</small><strong>+90 5XX XXX XX XX</strong></span></a></li>
+        <!-- TODO: Telegram kullanıcı adı -->
+        <li><a href="https://t.me/elbrusfl" target="_blank" rel="noopener"><span class="c-ic"><svg class="icon"><use href="#i-telegram"/></svg></span><span><small>Telegram</small><strong>@elbrusfl</strong></span></a></li>
+        <li><a href="mailto:info@elbrusfl.com"><span class="c-ic"><svg class="icon"><use href="#i-mail"/></svg></span><span><small>E-posta</small><strong>info@elbrusfl.com</strong></span></a></li>
+        <!-- TODO: Instagram hesabı -->
+        <li><a href="https://instagram.com/" target="_blank" rel="noopener"><span class="c-ic"><svg class="icon"><use href="#i-instagram"/></svg></span><span><small>Instagram</small><strong>@elbrusfl</strong></span></a></li>
+      </ul>
+      <div class="map">
+        <iframe title="ELBRUS depo konumu — Silifke, Mersin" src="https://maps.google.com/maps?q=G%C3%B6ksu%20Mah.%20Ali%20%C3%96nder%20Sk.%20No%3A53%2C%20Silifke%2C%20Mersin&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </aside>
+  </div>
+</section>

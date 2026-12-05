@@ -407,3 +407,12 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-h
 .legal a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .legal .card-box { padding: 22px 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
 .legal .card-box p { margin: 4px 0; }
+
+/* ---------- Photos ---------- */
+.aud { flex-direction: column; gap: 0; padding: 0; overflow: hidden; }
+.aud-photo { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; display: block; filter: saturate(.9); transition: transform .6s var(--ease); }
+.aud:hover .aud-photo { transform: scale(1.04); }
+.aud-body { display: flex; gap: 16px; align-items: flex-start; padding: 22px 24px 24px; position: relative; background: inherit; }
+.pricing-hero { position: relative; overflow: hidden; isolation: isolate; }
+.pricing-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: .6; }
+.pricing-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,16,13,.45) 0%, rgba(10,16,13,.85) 55%, rgba(10,16,13,.95) 100%); }

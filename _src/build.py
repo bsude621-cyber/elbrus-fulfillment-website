@@ -188,6 +188,7 @@ def head(lang, key):
   <title>{html.escape(title, quote=False)}</title>
   <meta name="description" content="{html.escape(desc)}">
   <meta name="theme-color" content="#060908">
+  <script>try{{var t=localStorage.getItem("elbrus-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
   <link rel="canonical" href="{url(lang)}">
   <link rel="alternate" hreflang="tr" href="{url('tr')}">
   <link rel="alternate" hreflang="ru" href="{url('ru')}">

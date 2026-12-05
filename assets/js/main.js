@@ -34,6 +34,21 @@
     if (e.key === "Escape") closeMenu();
   });
 
+  /* light / dark theme (dark is the default; choice is remembered) */
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t) {
+    if (t === "light") root.dataset.theme = "light"; else delete root.dataset.theme;
+    if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#f6f8f6" : "#060908");
+  }
+  applyTheme(root.dataset.theme);
+  document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next = root.dataset.theme === "light" ? "dark" : "light";
+      applyTheme(next);
+      try { localStorage.setItem("elbrus-theme", next); } catch (err) {}
+    });
+  });
+
   /* remember language choice */
   document.querySelectorAll("[data-lang]").forEach(function (a) {
     a.addEventListener("click", function () {

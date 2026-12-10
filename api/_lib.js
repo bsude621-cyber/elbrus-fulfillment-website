@@ -8,7 +8,10 @@ export const CFG = {
   branch: process.env.GITHUB_BRANCH || 'main',
   token: process.env.GITHUB_TOKEN || '',
   stateVar: process.env.PANEL_STATE_VAR || 'PANEL_STATE',
-  secret: process.env.SESSION_SECRET || '',
+  // SESSION_SECRET is optional: without it the signing key is derived from GITHUB_TOKEN
+  // (rotating the token then simply logs everyone out).
+  secret: process.env.SESSION_SECRET || (process.env.GITHUB_TOKEN
+    ? crypto.createHash('sha256').update('elbrus-panel-session:' + process.env.GITHUB_TOKEN).digest('hex') : ''),
   siteUrl: (process.env.SITE_URL || 'https://elbrus-fulfillment.vercel.app').replace(/\/$/, ''),
   emails: (process.env.PANEL_EMAILS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
   dev: process.env.PANEL_DEV === '1',
@@ -200,8 +203,9 @@ export async function saveState(st) {
 
 // ---------------------------------------------------------------- mail
 export async function sendMail(to, subject, text) {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+  const { SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM } = process.env;
+  const SMTP_HOST = process.env.SMTP_HOST || 'smtp.gmail.com';
+  if (!SMTP_USER || !SMTP_PASS) {
     if (CFG.dev) { console.log(`[dev mail] to=${to}\n${subject}\n${text}`); return; }
     throw new HttpError(503, 'E-posta gönderimi henüz yapılandırılmadı. Site yöneticisiyle iletişime geçin.');
   }

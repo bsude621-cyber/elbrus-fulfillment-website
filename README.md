@@ -47,7 +47,7 @@ Vercel ortam değişkenleri:
 | `SESSION_SECRET` | İsteğe bağlı. Verilmezse oturum anahtarı `GITHUB_TOKEN`'dan türetilir |
 | `PANEL_EMAILS` | Panele girebilecek e-postalar, virgülle ayrılmış |
 | `SMTP_USER`, `SMTP_PASS` | Şifre sıfırlama e-postasını gönderen Gmail adresi ve uygulama şifresi. `SMTP_HOST` (varsayılan smtp.gmail.com), `SMTP_PORT` (465), `MAIL_FROM` isteğe bağlı |
-| `SITE_URL` | (isteğe bağlı) Sıfırlama bağlantısındaki site adresi; varsayılan https://elbrus-fulfillment.vercel.app |
+| `SITE_URL` | (isteğe bağlı) Sıfırlama bağlantısındaki site adresi; varsayılan https://elbrus-fl.com |
 
 Yeni kullanıcı eklemek: e-postasını `PANEL_EMAILS`'e ekleyin; kişi panelde "Şifremi unuttum / ilk kez şifre oluştur" ile kendi şifresini belirler.
 

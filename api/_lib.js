@@ -12,7 +12,7 @@ export const CFG = {
   // (rotating the token then simply logs everyone out).
   secret: process.env.SESSION_SECRET || (process.env.GITHUB_TOKEN
     ? crypto.createHash('sha256').update('elbrus-panel-session:' + process.env.GITHUB_TOKEN).digest('hex') : ''),
-  siteUrl: (process.env.SITE_URL || 'https://elbrus-fulfillment.vercel.app').replace(/\/$/, ''),
+  siteUrl: (process.env.SITE_URL || 'https://elbrus-fl.com').replace(/\/$/, ''),
   emails: (process.env.PANEL_EMAILS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
   dev: process.env.PANEL_DEV === '1',
 };

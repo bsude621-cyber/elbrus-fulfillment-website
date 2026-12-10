@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ELBRUS — Site Yönetim Paneli</title>
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/panel/panel.css">
+</head>
+<body>
+  <!-- giriş / şifre ekranları -->
+  <main id="auth" class="auth" hidden>
+    <div class="auth-card">
+      <img class="auth-logo" src="/assets/img/logo-dark.png" alt="ELBRUS Fulfillment &amp; Logistics" width="720" height="264">
+      <p class="auth-sub">Site Yönetim Paneli</p>
+
+      <form id="login-form" class="view" novalidate>
+        <label>E-posta<input type="email" name="email" autocomplete="username" required></label>
+        <label>Şifre<input type="password" name="password" autocomplete="current-password" required></label>
+        <div class="msg" role="alert"></div>
+        <button class="btn primary" type="submit">Giriş yap</button>
+        <button class="link" type="button" data-go="forgot">Şifremi unuttum / ilk kez şifre oluştur</button>
+      </form>
+
+      <form id="forgot-form" class="view" novalidate hidden>
+        <p class="note">E-posta adresinizi yazın. Panele kayıtlıysa, şifrenizi belirlemeniz için bir bağlantı göndereceğiz.</p>
+        <label>E-posta<input type="email" name="email" autocomplete="username" required></label>
+        <div class="msg" role="alert"></div>
+        <button class="btn primary" type="submit">Bağlantı gönder</button>
+        <button class="link" type="button" data-go="login">← Girişe dön</button>
+      </form>
+
+      <form id="reset-form" class="view" novalidate hidden>
+        <p class="note">Yeni şifrenizi belirleyin (en az 8 karakter).</p>
+        <label>Yeni şifre<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Yeni şifre (tekrar)<input type="password" name="password2" autocomplete="new-password" minlength="8" required></label>
+        <div class="msg" role="alert"></div>
+        <button class="btn primary" type="submit">Şifreyi kaydet ve giriş yap</button>
+        <button class="link" type="button" data-go="login">← Girişe dön</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- panel -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <img class="top-logo" src="/assets/img/logo-dark.png" alt="ELBRUS" width="720" height="264">
+      <span class="top-title">Site Yönetim Paneli</span>
+      <span class="spacer"></span>
+      <a class="btn ghost" href="/" target="_blank" rel="noopener">Siteyi görüntüle ↗</a>
+      <span class="who" id="who"></span>
+      <button class="btn ghost" id="logout" type="button">Çıkış</button>
+    </header>
+    <div class="layout">
+      <nav class="sidenav" id="sidenav" aria-label="Bölümler"></nav>
+      <section class="editor">
+        <div class="editor-head">
+          <div>
+            <h1 id="sec-title"></h1>
+            <p id="sec-help" class="help"></p>
+          </div>
+        </div>
+        <form id="editor-form" novalidate></form>
+      </section>
+    </div>
+    <footer class="savebar">
+      <span id="save-status" class="save-status">Değişiklik yok</span>
+      <button class="btn ghost" id="discard" type="button" disabled>Değişiklikleri geri al</button>
+      <button class="btn primary" id="save" type="button" disabled>Kaydet ve yayınla</button>
+    </footer>
+  </div>
+
+  <div id="boot" class="boot">Yükleniyor…</div>
+  <script type="module" src="/panel/panel.js"></script>
+</body>
+</html>

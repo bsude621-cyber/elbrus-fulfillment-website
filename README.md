@@ -18,7 +18,7 @@ Statik site (HTML/CSS/JS). Türkçe sayfalar `tr/`, Rusça sayfalar `ru/` altın
 
 ## İçerik düzenleme (panel)
 
-Sık değişen bilgiler `content/*.json` dosyalarındadır ve **/admin** panelinden düzenlenir (Decap CMS):
+Sık değişen bilgiler `content/*.json` dosyalarındadır ve **/panel** adresindeki kendi yönetim panelimizden düzenlenir.
 
 | Dosya | İçerik |
 |---|---|
@@ -31,9 +31,25 @@ Sık değişen bilgiler `content/*.json` dosyalarındadır ve **/admin** panelin
 | `content/kimler-icin.json` | Kimler İçin kartları ve görselleri |
 | `content/hakkimizda.json` | Hakkımızda metni |
 
-Panelde "Yayınla" → GitHub'a commit → Vercel `python3 _src/build.py` ile siteyi `dist/` klasörüne üretir ve yayınlar (1–2 dk).
+Nasıl çalışır:
 
-Panel girişi DecapBridge ile yapılır: `admin/config.yml` içindeki `backend` bloğu DecapBridge'in verdiği değerlerle doldurulmalıdır.
+- `panel/` — arayüz (giriş, şifremi unuttum, şifre belirleme, içerik formları). Hangi alanların düzenlenebildiği `panel/schema.js` içindedir.
+- `api/` — Vercel sunucu fonksiyonları: `login`, `logout`, `me`, `forgot`, `reset`, `content`, `upload`, `status`.
+- "Kaydet ve yayınla" → GitHub'a commit → Vercel siteyi `python3 _src/build.py` ile yeniden üretir (1–2 dk).
+- Şifre özetleri, hatalı giriş kilitleri ve şifre sıfırlama kodları GitHub repo değişkeni `PANEL_STATE` içinde tutulur (ayrı veritabanı yok).
+- 3 hatalı girişte (e-posta ve IP bazında) 10 dakika kilit. Şifre sıfırlama bağlantısı 1 saat geçerli, tek kullanımlık.
+
+Vercel ortam değişkenleri:
+
+| Değişken | Açıklama |
+|---|---|
+| `GITHUB_TOKEN` | Sadece bu repo için fine-grained token: **Contents** ve **Variables** → Read and write |
+| `SESSION_SECRET` | Rastgele uzun bir değer (oturum imzası) |
+| `PANEL_EMAILS` | Panele girebilecek e-postalar, virgülle ayrılmış |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | Şifre sıfırlama e-postası için SMTP (ör. Gmail: smtp.gmail.com, 465, uygulama şifresi) |
+| `SITE_URL` | (isteğe bağlı) Sıfırlama bağlantısındaki site adresi; varsayılan https://elbrus-fulfillment.vercel.app |
+
+Yeni kullanıcı eklemek: e-postasını `PANEL_EMAILS`'e ekleyin; kişi panelde "Şifremi unuttum / ilk kez şifre oluştur" ile kendi şifresini belirler.
 
 ## Geliştirme
 
@@ -46,5 +62,4 @@ Yerelde:
 ```
 python _src/build.py                 # dist/ üretir
 python -m http.server 5500 -d dist   # önizleme
-npx decap-server                     # paneli yerelde test etmek için (localhost:5500/admin)
 ```

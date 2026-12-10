@@ -215,7 +215,7 @@ def main():
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(DIST)
-    for item in ['assets', 'admin', 'index.html']:
+    for item in ['assets', 'panel', 'index.html']:
         src = os.path.join(ROOT, item)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(DIST, item))

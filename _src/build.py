@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
 DIST = os.path.join(ROOT, 'dist')
 CONTENT = os.path.join(ROOT, 'content')
-DOMAIN = 'https://elbrusfl.com'
+DOMAIN = 'https://elbrus-fl.com'
 
 # Page keys are shared; each language gives its own file name and texts.
 PAGES = ['index', 'services', 'process', 'audience', 'about', 'pricing', 'faq', 'contact', 'legal']

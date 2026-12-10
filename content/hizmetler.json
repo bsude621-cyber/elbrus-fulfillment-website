@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "icon": "i-receive",
+      "title_tr": "Ürün Kabulü",
+      "text_tr": "Gelen ürünlerinizi teslim alıyor, sayıyor ve kontrol ediyoruz. Uyumsuzlukları size anında bildiriyoruz.",
+      "title_ru": "Приёмка товара",
+      "text_ru": "Принимаем, пересчитываем и проверяем поступивший товар. О любых расхождениях сообщаем сразу."
+    },
+    {
+      "icon": "i-warehouse",
+      "title_tr": "Depolama",
+      "text_tr": "Ürünleriniz düzenli, güvenli ve izlenebilir şekilde raflarda saklanır; stok her an kontrol altındadır.",
+      "title_ru": "Хранение",
+      "text_ru": "Товар хранится на стеллажах аккуратно, безопасно и с полным учётом — остатки всегда под контролем."
+    },
+    {
+      "icon": "i-orders",
+      "title_tr": "Sipariş İşleme",
+      "text_tr": "Pazaryerlerinden ve sitenizden gelen siparişleri hızla işleme alıp doğru ürünü raftan topluyoruz.",
+      "title_ru": "Обработка заказов",
+      "text_ru": "Оперативно принимаем в работу заказы с маркетплейсов и вашего сайта и собираем нужный товар."
+    },
+    {
+      "icon": "i-pack",
+      "title_tr": "Komplektasyon & Paketleme",
+      "text_tr": "Siparişleri eksiksiz hazırlıyor, ürüne uygun ve özenli paketleme ile hasara karşı koruyoruz.",
+      "title_ru": "Комплектация и упаковка",
+      "text_ru": "Комплектуем заказы без ошибок и бережно упаковываем с учётом особенностей товара."
+    },
+    {
+      "icon": "i-truck",
+      "title_tr": "Kargoya Teslim",
+      "text_tr": "Paketleri Trendyol Express, Aras Kargo, Yurtiçi Kargo veya DHL'e teslim ediyoruz. 14:00'e kadar gelen siparişler aynı gün kargoda.",
+      "title_ru": "Передача перевозчику",
+      "text_ru": "Передаём посылки в Trendyol Express, Aras Kargo, Yurtiçi Kargo или DHL. Заказы, поступившие до 14:00, уходят в тот же день."
+    },
+    {
+      "icon": "i-panel",
+      "title_tr": "Müşteri Paneli",
+      "text_tr": "Stoklarınızı ve siparişlerinizin durumunu panelden her an takip edersiniz. Her şey şeffaf ve ortada.",
+      "title_ru": "Личный кабинет",
+      "text_ru": "Остатки и статусы заказов всегда под рукой в личном кабинете. Всё прозрачно и на виду."
+    },
+    {
+      "icon": "i-return",
+      "title_tr": "İade Yönetimi",
+      "text_tr": "İade edilen ürünleri teslim alıyor, kontrol ediyor ve satışa uygun olanları tekrar stoğa alıyoruz.",
+      "title_ru": "Обработка возвратов",
+      "text_ru": "Принимаем и проверяем возвраты, годный к продаже товар возвращаем на склад."
+    },
+    {
+      "icon": "i-link",
+      "title_tr": "Pazaryeri Entegrasyonu",
+      "text_tr": "Trendyol, Hepsiburada ve Amazon mağazalarınız sistemimize bağlanır; siparişler otomatik olarak bize düşer.",
+      "title_ru": "Интеграция с маркетплейсами",
+      "text_ru": "Ваши магазины на Trendyol, Hepsiburada и Amazon подключаются к нашей системе — заказы поступают к нам автоматически."
+    },
+    {
+      "icon": "i-container",
+      "title_tr": "Ek Hizmetler",
+      "text_tr": "Konteyner ve kamyon boşaltma, depoya özel giriş ve manuel işler ek hizmet olarak sunulur.",
+      "title_ru": "Дополнительные услуги",
+      "text_ru": "Разгрузка контейнеров и грузовиков, особая приёмка и ручные работы — как дополнительные услуги."
+    }
+  ]
+}

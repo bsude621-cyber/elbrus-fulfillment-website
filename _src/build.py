@@ -1,13 +1,18 @@
 """
 ELBRUS site builder.
 
-Edit the partials in _src/, then run:   python _src/build.py
-It writes the finished pages to tr/ and ru/. Do not edit tr/*.html or ru/*.html by hand.
+Texts that change (contacts, prices, FAQ, cards...) live in content/*.json and are edited
+from the /admin panel. Layout lives in the partials under _src/.
+Run:   python _src/build.py   ->  writes the finished site to dist/ (Vercel runs this on every push).
 """
-import html, json, os, re
+import html, json, os, re, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import content_render as cr
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
+DIST = os.path.join(ROOT, 'dist')
+CONTENT = os.path.join(ROOT, 'content')
 DOMAIN = 'https://elbrusfl.com'
 
 # Page keys are shared; each language gives its own file name and texts.
@@ -133,53 +138,13 @@ def page_hero(lang, key):
 </section>'''
 
 
-def pricelist(lang):
-    d = json.load(open(os.path.join(SRC, 'prices.json'), encoding='utf-8'))[lang]
-    contact = fname(lang, 'contact') + ('#teklif' if lang == 'tr' else '#raschet')
-    out = [f'''<section class="section" id="fiyat-listesi">
-  <div class="container">
-    <div class="section-head">
-      <div class="reveal">
-        <span class="kicker">{d['kicker']}</span>
-        <h2>{d['title']}</h2>
-      </div>
-      <p class="section-sub reveal reveal-d1">{d['sub']}</p>
-    </div>
-    <div class="pricelist">''']
-    h = d['head']
-    for g in d['groups']:
-        note = f'<span class="pl-note">{g["note"]}</span>' if g.get('note') else ''
-        out.append(f'''      <div class="pl-group reveal">
-        <div class="pl-head"><span class="pl-ic"><svg class="icon"><use href="#{g['icon']}"/></svg></span><h3>{g['title']}</h3>{note}</div>
-        <table class="pl-table">
-          <thead><tr><th scope="col">{h[0]}</th><th scope="col">{h[1]}</th><th scope="col">{h[2]}</th><th scope="col">{h[3]}</th></tr></thead>
-          <tbody>''')
-        for r in g['rows']:
-            name, desc, price, unit = r[:4]
-            free = len(r) > 4 and r[4] == 'free'
-            price_html = f'<span class="badge">{price}</span>' if free else price
-            out.append(f'            <tr><th scope="row">{name}</th><td class="pl-desc">{desc}</td><td class="pl-price">{price_html}</td><td class="pl-unit">{unit}</td></tr>')
-        out.append('          </tbody>\n        </table>\n      </div>')
-    notes = '\n'.join(f'        <li>{n}</li>' for n in d['notes'])
-    out.append(f'''    </div>
-    <div class="pl-foot reveal">
-      <ul class="pl-notes">
-{notes}
-      </ul>
-      <a class="btn btn-primary" href="{contact}">{d['cta']} <svg class="icon"><use href="#i-arrow"/></svg></a>
-    </div>
-  </div>
-</section>''')
-    return '\n'.join(out)
-
-
 def head(lang, key):
     p = SITE[lang]['pages'][key]
     title = p.get('title') or f"{p['h1']} — ELBRUS Fulfillment & Logistics"
     desc = p.get('desc') or p['lead']
     f = fname(lang, key)
     url = lambda l: f"{DOMAIN}/{l}/{'' if fname(l, key) == 'index.html' else fname(l, key)}"
-    jsonld = ('\n  ' + read(lang, 'jsonld.html')) if p.get('jsonld') else ''
+    jsonld = ('\n  ' + cr.render(read(lang, 'jsonld.html'), lang, 'json')) if p.get('jsonld') else ''
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -213,11 +178,12 @@ def build_page(lang, key):
     if key not in ('index', 'legal'):
         parts.append(page_hero(lang, key))
     for s in p['sections']:
-        parts.append(pricelist(lang) if s == 'pricelist' else read(lang, 'sections', s + '.html'))
+        contact = fname(lang, 'contact') + ('#teklif' if lang == 'tr' else '#raschet')
+        parts.append(cr.pricelist(lang, contact) if s == 'pricelist' else read(lang, 'sections', s + '.html'))
     body = '\n\n'.join(parts)
     header = mark_nav(rewrite_links(read(lang, 'header.html'), lang), lang, key)
-    footer = rewrite_links(read(lang, 'footer.html'), lang)
-    body = rewrite_links(body, lang)
+    footer = rewrite_links(cr.render(read(lang, 'footer.html'), lang), lang)
+    body = rewrite_links(cr.render(body, lang), lang)
     doc = f'''{head(lang, key)}
 <body>
 <a class="skip-link" href="#main">{SITE[lang]['skip']}</a>
@@ -238,12 +204,29 @@ def build_page(lang, key):
 </html>
 '''
     doc = lang_links(doc, lang, key)
-    out = os.path.join(ROOT, lang, fname(lang, key))
+    out = os.path.join(DIST, lang, fname(lang, key))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8', newline='\n').write(doc)
     return out
 
 
+def main():
+    cr.load(CONTENT)
+    if os.path.isdir(DIST):
+        shutil.rmtree(DIST)
+    os.makedirs(DIST)
+    for item in ['assets', 'admin', 'index.html']:
+        src = os.path.join(ROOT, item)
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(DIST, item))
+        elif os.path.exists(src):
+            shutil.copy2(src, DIST)
+    built = [build_page(lang, key) for lang in SITE for key in PAGES]
+    bad = [os.path.relpath(f, DIST) for f in built if '{{' in open(f, encoding='utf-8').read()]
+    if bad:
+        raise SystemExit('unrendered template tokens in: ' + ', '.join(bad))
+    print(f'built {len(built)} pages into dist/')
+
+
 if __name__ == '__main__':
-    for lang in SITE:
-        for key in PAGES:
-            print('built', os.path.relpath(build_page(lang, key), ROOT))
+    main()

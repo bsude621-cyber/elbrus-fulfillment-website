@@ -7,9 +7,9 @@
         </a>
         <p>Türkiye'deki işiniz. Bizim lojistiğimiz. Türkiye'deki işiniz için güvenilir lojistik ortağınız.</p>
         <div class="socials">
-          <a href="https://www.instagram.com/fulfillment_logistics_01/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
-          <a href="https://t.me/+6ZTO8MN_95Y1ZTQ0" target="_blank" rel="noopener" aria-label="Telegram"><svg class="icon"><use href="#i-telegram"/></svg></a>
-          <a href="https://wa.me/905348826527" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon"><use href="#i-whatsapp"/></svg></a>
+          <a href="{{ iletisim.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
+          <a href="{{ iletisim.telegram }}" target="_blank" rel="noopener" aria-label="Telegram"><svg class="icon"><use href="#i-telegram"/></svg></a>
+          <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon"><use href="#i-whatsapp"/></svg></a>
         </div>
       </div>
       <div class="footer-col">
@@ -34,9 +34,9 @@
       <div class="footer-col">
         <h4>İletişim</h4>
         <ul>
-          <li><a href="#iletisim">Silifke, Mersin, Türkiye</a></li>
-          <li><a href="mailto:info@elbrusfl.com">info@elbrusfl.com</a></li>
-          <li><a href="#iletisim">Hafta içi 08:00–19:00 · Cmt 09:00–14:00</a></li>
+          <li><a href="#iletisim">{{ iletisim.address_short }}</a></li>
+          <li><a href="mailto:{{ iletisim.email }}">{{ iletisim.email }}</a></li>
+          <li><a href="#iletisim">{{ iletisim.hours_weekday }} · {{ iletisim.hours_saturday }}</a></li>
           <li><a href="#teklif">Fiyat Teklifi Al</a></li>
           <li><a href="../ru/index.html" hreflang="ru" data-lang="ru">Русская версия</a></li>
         </ul>
@@ -52,4 +52,4 @@
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/905348826527" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg class="icon"><use href="#i-whatsapp"/></svg></a>
+<a class="fab" href="{{ whatsapp_url }}" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg class="icon"><use href="#i-whatsapp"/></svg></a>

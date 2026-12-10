@@ -1,0 +1,21 @@
+{
+  "eyebrow_tr": "Mersin merkezli fulfillment & lojistik",
+  "title1_tr": "Türkiye'deki işiniz.",
+  "title2_tr": "Bizim lojistiğimiz.",
+  "lead_tr": "Pazaryeri satıcıları ve uluslararası markalar için ürün kabulünden kargoya teslimata kadar tüm süreci tek elden yönetiyoruz. Türkiye'deki işiniz için güvenilir lojistik ortağınız.",
+  "points_tr": [
+    "Depo kirası yok",
+    "14:00'e kadar aynı gün kargo",
+    "Türkçe & Rusça destek"
+  ],
+  "eyebrow_ru": "Фулфилмент и логистика в Мерсине",
+  "title1_ru": "Ваш бизнес в Турции.",
+  "title2_ru": "Наша логистика.",
+  "lead_ru": "Фулфилмент для продавцов маркетплейсов и международного бизнеса: от приёмки товара до передачи заказа в карго — всё в одних руках. Надёжный логистический партнёр для вашего бизнеса в Турции.",
+  "points_ru": [
+    "Без аренды склада",
+    "Отгрузка в день заказа до 14:00",
+    "Поддержка на русском"
+  ],
+  "hero_image": "/assets/img/hero.webp"
+}

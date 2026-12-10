@@ -1,18 +1,16 @@
 <section class="hero" id="top">
-  <div class="hero-bg"><img src="../assets/img/hero.webp" srcset="../assets/img/hero-sm.webp 960w, ../assets/img/hero.webp 1920w" sizes="100vw" alt="Гора Эльбрус и логистический склад ELBRUS" width="1920" height="1072" fetchpriority="high"></div>
+  <div class="hero-bg"><img src="{{ anasayfa.hero_image }}"{{ hero_srcset }} alt="Гора Эльбрус и логистический склад ELBRUS" width="1920" height="1072" fetchpriority="high"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="dot"></span>Фулфилмент и логистика в Мерсине</span>
-      <h1>Ваш бизнес в Турции.<br><em>Наша логистика.</em></h1>
-      <p class="hero-lead">Фулфилмент для продавцов маркетплейсов и международного бизнеса: от приёмки товара до передачи заказа в карго — всё в одних руках. Надёжный логистический партнёр для вашего бизнеса в Турции.</p>
+      <span class="eyebrow"><span class="dot"></span>{{ anasayfa.eyebrow }}</span>
+      <h1>{{ anasayfa.title1 }}<br><em>{{ anasayfa.title2 }}</em></h1>
+      <p class="hero-lead">{{ anasayfa.lead }}</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#raschet">Рассчитать стоимость <svg class="icon"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-ghost" href="#uslugi">Узнать больше</a>
       </div>
       <ul class="hero-points">
-        <li><svg class="icon"><use href="#i-check"/></svg>Без аренды склада</li>
-        <li><svg class="icon"><use href="#i-check"/></svg>Отгрузка в день заказа до 14:00</li>
-        <li><svg class="icon"><use href="#i-check"/></svg>Поддержка на русском</li>
+{{> hero_points }}
       </ul>
     </div>
   </div>

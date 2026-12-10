@@ -1,0 +1,267 @@
+{
+  "year": "2027",
+  "notes_tr": [
+    "Desi, paketin hacimsel ağırlığıdır: en × boy × yükseklik (cm) ÷ 3000.",
+    "Kargo ücretleri bu listeye dahil değildir.",
+    "Hacminiz arttıkça depolama ücretsiz olur; size özel koşullar için bizimle iletişime geçin."
+  ],
+  "notes_ru": [
+    "Desi — объёмный вес посылки: длина × ширина × высота (см) ÷ 3000.",
+    "Стоимость доставки (карго) в прайс-лист не входит.",
+    "При росте объёма хранение становится бесплатным — свяжитесь с нами для индивидуальных условий."
+  ],
+  "groups": [
+    {
+      "icon": "i-warehouse",
+      "title_tr": "Depolama",
+      "title_ru": "Хранение товара",
+      "note_tr": "",
+      "note_ru": "",
+      "rows": [
+        {
+          "name_tr": "Depolama",
+          "name_ru": "Хранение",
+          "desc_tr": "Desi başına aylık stok. En az 1 desi; tam desi üzerinden hesaplanır.",
+          "desc_ru": "За каждый desi в месяц, минимум 1 desi, округление до целого вверх.",
+          "price_tr": "5,75 ₺",
+          "price_ru": "5,75 ₺",
+          "unit_tr": "desi / ay",
+          "unit_ru": "desi / мес.",
+          "free": false
+        }
+      ]
+    },
+    {
+      "icon": "i-receive",
+      "title_tr": "Ürün kabul (mal kabul)",
+      "title_ru": "Приёмка товара на склад",
+      "note_tr": "",
+      "note_ru": "",
+      "rows": [
+        {
+          "name_tr": "Ürün kabul",
+          "name_ru": "Приёмка товара",
+          "desc_tr": "Depoya giriş ve rafa yerleştirme.",
+          "desc_ru": "Приём товара и размещение на стеллажах.",
+          "price_tr": "1 ₺",
+          "price_ru": "1 ₺",
+          "unit_tr": "adet",
+          "unit_ru": "шт.",
+          "free": false
+        },
+        {
+          "name_tr": "500+ adet",
+          "name_ru": "От 500 шт.",
+          "desc_tr": "Hacim indirimi.",
+          "desc_ru": "Скидочный тариф.",
+          "price_tr": "0,75 ₺",
+          "price_ru": "0,75 ₺",
+          "unit_tr": "adet",
+          "unit_ru": "шт.",
+          "free": false
+        }
+      ]
+    },
+    {
+      "icon": "i-pack",
+      "title_tr": "Sipariş işleme",
+      "title_ru": "Обработка заказа",
+      "note_tr": "Toplama + paketleme + standart ambalaj",
+      "note_ru": "Сборка + упаковка + стандартная упаковка",
+      "rows": [
+        {
+          "name_tr": "XS / S — 5 desiye kadar",
+          "name_ru": "XS / S — до 5 desi",
+          "desc_tr": "Toplama, paketleme ve gönderime hazırlama (ilk ürün).",
+          "desc_ru": "Сборка, упаковка и передача в карго-компанию (1 товар в заказе).",
+          "price_tr": "34,60 ₺",
+          "price_ru": "34,60 ₺",
+          "unit_tr": "sipariş",
+          "unit_ru": "заказ",
+          "free": false
+        },
+        {
+          "name_tr": "M — 5–10 desi",
+          "name_ru": "M — 5–10 desi",
+          "desc_tr": "Toplama, paketleme ve gönderime hazırlama (ilk ürün).",
+          "desc_ru": "Сборка, упаковка и передача в карго-компанию (1 товар в заказе).",
+          "price_tr": "44,60 ₺",
+          "price_ru": "44,60 ₺",
+          "unit_tr": "sipariş",
+          "unit_ru": "заказ",
+          "free": false
+        },
+        {
+          "name_tr": "L / XL — 10–20 desi",
+          "name_ru": "L / XL — 10–20 desi",
+          "desc_tr": "Toplama, paketleme ve gönderime hazırlama (ilk ürün).",
+          "desc_ru": "Сборка, упаковка и передача в карго-компанию (1 товар в заказе).",
+          "price_tr": "54,60 ₺",
+          "price_ru": "54,60 ₺",
+          "unit_tr": "sipariş",
+          "unit_ru": "заказ",
+          "free": false
+        },
+        {
+          "name_tr": "Ek ürün",
+          "name_ru": "Дополнительный товар",
+          "desc_tr": "Aynı siparişteki her ilave ürün.",
+          "desc_ru": "Каждый дополнительный товар в заказе.",
+          "price_tr": "8,60 ₺",
+          "price_ru": "8,60 ₺",
+          "unit_tr": "ürün",
+          "unit_ru": "товар",
+          "free": false
+        }
+      ]
+    },
+    {
+      "icon": "i-return",
+      "title_tr": "İade yönetimi",
+      "title_ru": "Обработка возвратов",
+      "note_tr": "",
+      "note_ru": "",
+      "rows": [
+        {
+          "name_tr": "İade işleme",
+          "name_ru": "Обработка возврата",
+          "desc_tr": "İade kabul, kontrol ve stoğa geri yerleştirme.",
+          "desc_ru": "Приём, проверка товара и возврат на склад.",
+          "price_tr": "34,60 ₺",
+          "price_ru": "34,60 ₺",
+          "unit_tr": "iade",
+          "unit_ru": "возврат",
+          "free": false
+        }
+      ]
+    },
+    {
+      "icon": "i-tag",
+      "title_tr": "Katma değerli hizmetler",
+      "title_ru": "Дополнительные услуги",
+      "note_tr": "",
+      "note_ru": "",
+      "rows": [
+        {
+          "name_tr": "Sipariş broşürü / insert",
+          "name_ru": "Рекламный вкладыш",
+          "desc_tr": "Siparişe pazarlama eki ekleme.",
+          "desc_ru": "Добавление рекламного материала в заказ.",
+          "price_tr": "0,90 ₺",
+          "price_ru": "0,90 ₺",
+          "unit_tr": "adet",
+          "unit_ru": "шт.",
+          "free": false
+        },
+        {
+          "name_tr": "Naylon ambalaj",
+          "name_ru": "Нейлоновая упаковка",
+          "desc_tr": "Ürünü naylonla ambalajlama. Sarf malzemesi 1,10 ₺; toplam 3,10 ₺.",
+          "desc_ru": "Упаковка товара в нейлоновую плёнку. Расходные материалы 1,10 ₺; всего 3,10 ₺.",
+          "price_tr": "2 ₺ + sarf",
+          "price_ru": "2 ₺ + материалы",
+          "unit_tr": "adet",
+          "unit_ru": "шт.",
+          "free": false
+        },
+        {
+          "name_tr": "Balonlu naylon (patpat)",
+          "name_ru": "Воздушно-пузырчатая плёнка",
+          "desc_tr": "Hazır kesim ölçülerle sarım; kullanılan m² üzerinden. Sarf malzemesi 15 ₺; toplam 20 ₺.",
+          "desc_ru": "Обмотка товара по готовым размерам, по фактическим м². Расходные материалы 15 ₺; всего 20 ₺.",
+          "price_tr": "5 ₺ + sarf",
+          "price_ru": "5 ₺ + материалы",
+          "unit_tr": "m²",
+          "unit_ru": "м²",
+          "free": false
+        },
+        {
+          "name_tr": "Hediye paketi",
+          "name_ru": "Подарочная упаковка",
+          "desc_tr": "Özel hediye paketleme. Sarf malzemesi 20 ₺; toplam 31,30 ₺.",
+          "desc_ru": "Специальное подарочное оформление. Расходные материалы 20 ₺; всего 31,30 ₺.",
+          "price_tr": "11,30 ₺ + sarf",
+          "price_ru": "11,30 ₺ + материалы",
+          "unit_tr": "adet",
+          "unit_ru": "шт.",
+          "free": false
+        },
+        {
+          "name_tr": "Fotoğraf bildirimi",
+          "name_ru": "Фото перед отправкой",
+          "desc_tr": "Sevkiyat öncesi sipariş fotoğrafı.",
+          "desc_ru": "Фотография заказа перед отгрузкой.",
+          "price_tr": "11,30 ₺",
+          "price_ru": "11,30 ₺",
+          "unit_tr": "sipariş",
+          "unit_ru": "заказ",
+          "free": false
+        },
+        {
+          "name_tr": "Video gözetim sistemine bağlanma",
+          "name_ru": "Подключение к видеонаблюдению",
+          "desc_tr": "Sipariş işlemlerini gerçek zamanlı izleyin veya vardiyanın video raporunu alın.",
+          "desc_ru": "Смотрите сборку заказов в реальном времени или получайте видеоотчёт за смену.",
+          "price_tr": "Özel müşterilere ücretsiz",
+          "price_ru": "Бесплатно для избранных клиентов",
+          "unit_tr": "",
+          "unit_ru": "",
+          "free": true
+        }
+      ]
+    },
+    {
+      "icon": "i-container",
+      "title_tr": "Ek hizmetler",
+      "title_ru": "Дополнительные работы",
+      "note_tr": "",
+      "note_ru": "",
+      "rows": [
+        {
+          "name_tr": "1 çalışan iş saati",
+          "name_ru": "Работа 1 сотрудника",
+          "desc_tr": "Manuel / özel işler; konteyner ve kamyon boşaltma dahil.",
+          "desc_ru": "Ручные и специальные работы, включая разгрузку контейнеров и грузовиков.",
+          "price_tr": "541,80 ₺",
+          "price_ru": "541,80 ₺",
+          "unit_tr": "saat",
+          "unit_ru": "час",
+          "free": false
+        },
+        {
+          "name_tr": "İmha için ürün toplama",
+          "name_ru": "Сбор товара для утилизации",
+          "desc_tr": "Ürün içeriğine göre.",
+          "desc_ru": "В зависимости от содержимого товара.",
+          "price_tr": "Talep üzerine",
+          "price_ru": "По запросу",
+          "unit_tr": "",
+          "unit_ru": "",
+          "free": false
+        },
+        {
+          "name_tr": "Özel kutu ile gönderim",
+          "name_ru": "Отправка в специальной коробке",
+          "desc_tr": "Standart ambalaj dahildir; özel kutu opsiyoneldir.",
+          "desc_ru": "Стандартная упаковка включена; специальная коробка — по желанию.",
+          "price_tr": "Talep üzerine",
+          "price_ru": "По запросу",
+          "unit_tr": "",
+          "unit_ru": "",
+          "free": false
+        },
+        {
+          "name_tr": "Üyelik / yazılım / entegrasyon",
+          "name_ru": "ПО, личный кабинет, интеграция",
+          "desc_tr": "Müşteri paneli ve pazaryeri entegrasyonu.",
+          "desc_ru": "Личный кабинет и интеграция с маркетплейсами.",
+          "price_tr": "Ücretsiz",
+          "price_ru": "Бесплатно",
+          "unit_tr": "",
+          "unit_ru": "",
+          "free": true
+        }
+      ]
+    }
+  ]
+}

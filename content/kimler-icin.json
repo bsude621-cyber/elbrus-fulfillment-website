@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "photo": "/assets/img/photos/rack.webp",
+      "icon": "i-bag",
+      "title_tr": "Trendyol satıcıları",
+      "text_tr": "Siparişleriniz zamanında hazırlanır, mağaza puanınız korunur.",
+      "title_ru": "Продавцы Trendyol",
+      "text_ru": "Заказы собираются вовремя — рейтинг магазина под защитой."
+    },
+    {
+      "photo": "/assets/img/photos/bags.webp",
+      "icon": "i-store",
+      "title_tr": "Hepsiburada satıcıları",
+      "text_tr": "Stok ve sevkiyat süreçleriniz tek noktadan yönetilir.",
+      "title_ru": "Продавцы Hepsiburada",
+      "text_ru": "Остатки и отгрузки — в одной точке управления."
+    },
+    {
+      "photo": "/assets/img/photos/boxes.webp",
+      "icon": "i-receive",
+      "title_tr": "Amazon satıcıları",
+      "text_tr": "Ürünleriniz kurallara uygun hazırlanır ve paketlenir.",
+      "title_ru": "Продавцы Amazon",
+      "text_ru": "Подготовка и упаковка товара по требованиям площадки."
+    },
+    {
+      "photo": "/assets/img/photos/laptop.webp",
+      "icon": "i-laptop",
+      "title_tr": "E-ticaret siteleri",
+      "text_tr": "Kendi sitenizden gelen siparişler için tam fulfillment.",
+      "title_ru": "Интернет-магазины",
+      "text_ru": "Полный фулфилмент для заказов с вашего сайта."
+    },
+    {
+      "photo": "/assets/img/photos/sewing.webp",
+      "icon": "i-factory",
+      "title_tr": "Türk üreticiler",
+      "text_tr": "Üretimden son müşteriye kadar lojistik desteği.",
+      "title_ru": "Турецкие производители",
+      "text_ru": "Логистика от производства до конечного покупателя."
+    },
+    {
+      "photo": "/assets/img/photos/globe.webp",
+      "icon": "i-globe",
+      "title_tr": "Uluslararası markalar",
+      "text_tr": "Türkiye'de depo ve operasyon ekibi kurmadan satış yapın.",
+      "title_ru": "Международные бренды",
+      "text_ru": "Продажи в Турции без своего склада и штата."
+    }
+  ]
+}

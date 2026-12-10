@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "q_tr": "Minimum sipariş veya hacim şartı var mı?",
+      "a_tr": "Hayır, minimum sipariş veya ürün şartımız yok. Yeni başlayan satıcılarla da çalışıyoruz.",
+      "q_ru": "Есть ли минимальный объём заказов?",
+      "a_ru": "Нет, минимального объёма заказов или товара нет. Мы работаем и с начинающими продавцами."
+    },
+    {
+      "q_tr": "Aynı gün kargo yapıyor musunuz?",
+      "a_tr": "Evet. Saat 14:00'e kadar aldığımız siparişler aynı gün kargoya teslim edilir.",
+      "q_ru": "Отгружаете ли вы заказы в тот же день?",
+      "a_ru": "Да. Заказы, полученные до 14:00, передаются в карго в тот же день."
+    },
+    {
+      "q_tr": "Hangi kargo firmalarıyla çalışıyorsunuz?",
+      "a_tr": "Trendyol Express, Aras Kargo, Yurtiçi Kargo ve DHL ile çalışıyoruz.",
+      "q_ru": "С какими карго-компаниями вы работаете?",
+      "a_ru": "С Trendyol Express, Aras Kargo, Yurtiçi Kargo и DHL."
+    },
+    {
+      "q_tr": "Pazaryeri entegrasyonunuz ve müşteri paneliniz var mı?",
+      "a_tr": "Evet. Trendyol, Hepsiburada ve Amazon mağazalarınız sistemimize bağlanır. Stoklarınızı ve siparişlerinizi müşteri panelinden takip edersiniz.",
+      "q_ru": "Есть ли интеграция с маркетплейсами и личный кабинет?",
+      "a_ru": "Да. Ваши магазины на Trendyol, Hepsiburada и Amazon подключаются к нашей системе, а остатки и заказы вы отслеживаете в личном кабинете."
+    },
+    {
+      "q_tr": "İadeleri de karşılıyor musunuz?",
+      "a_tr": "Evet. İade gelen ürünleri kontrol ediyor, satışa uygun olanları tekrar stoğa alıyoruz.",
+      "q_ru": "Обрабатываете ли вы возвраты?",
+      "a_ru": "Да. Мы проверяем возвращённый товар и годный к продаже возвращаем на склад."
+    },
+    {
+      "q_tr": "Ürünlerimi depoya nasıl gönderirim?",
+      "a_tr": "Siz veya üreticiniz ürünleri Silifke, Mersin'deki depomuza gönderir; depoya giriş, sayım ve rafa yerleştirme bizde. Konteyner ve kamyon boşaltma ek hizmettir.",
+      "q_ru": "Как отправить товар на ваш склад?",
+      "a_ru": "Вы или производитель отправляете товар на наш склад в Силифке (Мерсин); приёмку, пересчёт и размещение берём на себя. Разгрузка контейнеров и грузовиков — дополнительная услуга."
+    },
+    {
+      "q_tr": "Kabul etmediğiniz ürünler var mı?",
+      "a_tr": "Gıda, sıvı ürünler, ilaç ve tehlikeli maddeler kabul edilmez. Ürününüzden emin değilseniz bize yazın.",
+      "q_ru": "Какие товары вы не принимаете?",
+      "a_ru": "Мы не принимаем продукты питания, жидкости, лекарства и опасные грузы. Если сомневаетесь — напишите нам."
+    },
+    {
+      "q_tr": "Yurt dışına gönderim yapıyor musunuz?",
+      "a_tr": "Paketleri kargo firmasına teslim ediyoruz; kargo firmasının yurt dışı hizmeti olan ülkelere (örneğin DHL ile) gönderim yapılabilir.",
+      "q_ru": "Отправляете ли вы за границу?",
+      "a_ru": "Мы передаём посылки карго-компании; отправка возможна в страны, куда доставляет перевозчик (например, DHL)."
+    },
+    {
+      "q_tr": "Türkiye dışında yaşıyorum, birlikte çalışabilir miyiz?",
+      "a_tr": "Evet. Ekibimiz Türkçe ve Rusça iletişim kurar; Türkiye'deki depo ve sevkiyat sürecinizi sizin adınıza yönetiriz.",
+      "q_ru": "Я живу не в Турции. Можем ли мы сотрудничать?",
+      "a_ru": "Да. Наша команда общается на русском и турецком и ведёт складские процессы и отгрузки в Турции от вашего имени."
+    }
+  ]
+}

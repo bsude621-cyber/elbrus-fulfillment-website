@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "icon": "i-clock",
+      "title_tr": "Aynı gün kargo",
+      "text_tr": "14:00'e kadar gelen siparişler",
+      "title_ru": "Отгрузка в тот же день",
+      "text_ru": "Для заказов до 14:00"
+    },
+    {
+      "icon": "i-orders",
+      "title_tr": "500+ sipariş / gün",
+      "text_tr": "Günlük işleme kapasitesi",
+      "title_ru": "500+ заказов в день",
+      "text_ru": "Ежедневная мощность"
+    },
+    {
+      "icon": "i-warehouse",
+      "title_tr": "120 m² depo",
+      "text_tr": "Silifke, Mersin",
+      "title_ru": "Склад 120 м²",
+      "text_ru": "Силифке, Мерсин"
+    },
+    {
+      "icon": "i-chat",
+      "title_tr": "Türkçe & Rusça",
+      "text_tr": "Tek muhatap, iki dil",
+      "title_ru": "Русский и турецкий",
+      "text_ru": "Один менеджер, два языка"
+    }
+  ]
+}

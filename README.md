@@ -16,21 +16,35 @@ Statik site (HTML/CSS/JS). Türkçe sayfalar `tr/`, Rusça sayfalar `ru/` altın
 | iletisim.html | kontakty.html |
 | kvkk.html | privacy.html |
 
-## Düzenleme
+## İçerik düzenleme (panel)
 
-`tr/*.html` ve `ru/*.html` dosyaları **elle düzenlenmez**; `_src/` içindeki parçalardan üretilir:
+Sık değişen bilgiler `content/*.json` dosyalarındadır ve **/admin** panelinden düzenlenir (Decap CMS):
 
-- `_src/{tr,ru}/header.html`, `footer.html` — tüm sayfalarda ortak üst menü ve alt bilgi
-- `_src/{tr,ru}/sections/*.html` — sayfa bölümleri
-- `_src/prices.json` — fiyat listesi (Tarifeler sayfası)
-- `_src/build.py` — hangi sayfada hangi bölümlerin olduğu, başlıklar ve açıklamalar
+| Dosya | İçerik |
+|---|---|
+| `content/iletisim.json` | telefon, WhatsApp, Telegram, Instagram, e-posta, adres, çalışma saatleri, harita |
+| `content/fiyatlar.json` | Tarifeler sayfasındaki fiyat listesi |
+| `content/sss.json` | Sıkça sorulan sorular |
+| `content/anasayfa.json` | Ana sayfa giriş bölümü metinleri ve görseli |
+| `content/rakamlar.json` | Bilgi şeridi (aynı gün kargo, 500+ sipariş, 120 m² …) |
+| `content/hizmetler.json` | Hizmet kartları |
+| `content/kimler-icin.json` | Kimler İçin kartları ve görselleri |
+| `content/hakkimizda.json` | Hakkımızda metni |
 
-Değişiklikten sonra:
+Panelde "Yayınla" → GitHub'a commit → Vercel `python3 _src/build.py` ile siteyi `dist/` klasörüne üretir ve yayınlar (1–2 dk).
+
+Panel girişi DecapBridge ile yapılır: `admin/config.yml` içindeki `backend` bloğu DecapBridge'in verdiği değerlerle doldurulmalıdır.
+
+## Geliştirme
+
+- Sayfa düzeni: `_src/{tr,ru}/header.html`, `footer.html`, `sections/*.html` (içerik `{{ dosya.alan }}` şablonlarıyla gelir)
+- Sayfa listesi, başlıklar, açıklamalar: `_src/build.py`
+- İçerik şablon motoru: `_src/content_render.py`
+
+Yerelde:
 
 ```
-python _src/build.py
+python _src/build.py                 # dist/ üretir
+python -m http.server 5500 -d dist   # önizleme
+npx decap-server                     # paneli yerelde test etmek için (localhost:5500/admin)
 ```
-
-Yerelde önizleme: `python -m http.server 5500`
-
-Eksik bilgiler kodda `TODO` yorumlarıyla işaretlidir (telefon/WhatsApp, Telegram, Instagram, form servisi).

@@ -5,17 +5,19 @@
 locale: tr
 
 # --- Giriş (DecapBridge) ---------------------------------------------------
-# DecapBridge panelinde site oluşturulunca verilen "backend" bloğunu buraya yapıştırın.
+# DecapBridge (classic auth) — site: decapbridge.com/dashboard/sites
 backend:
   name: git-gateway
   repo: bsude621-cyber/elbrus-fulfillment-website
   branch: main
-  identity_url: https://auth.decapbridge.com/sites/DECAPBRIDGE_SITE_ID
+  identity_url: https://auth.decapbridge.com/sites/0661c1ec-c575-479c-a373-9478e4419616
   gateway_url: https://gateway.decapbridge.com
   commit_messages:
-    update: "Panel: {{collection}} / {{slug}} güncellendi"
-    uploadMedia: "Panel: görsel yüklendi ({{path}})"
-    deleteMedia: "Panel: görsel silindi ({{path}})"
+    create: 'Panel: {{collection}} "{{slug}}" oluşturuldu - {{author-name}} via DecapBridge'
+    update: 'Panel: {{collection}} "{{slug}}" güncellendi - {{author-name}} via DecapBridge'
+    delete: 'Panel: {{collection}} "{{slug}}" silindi - {{author-name}} via DecapBridge'
+    uploadMedia: 'Panel: görsel yüklendi "{{path}}" - {{author-name}} via DecapBridge'
+    deleteMedia: 'Panel: görsel silindi "{{path}}" - {{author-name}} via DecapBridge'
 
 # Yerelde test için:  npx decap-server  (sonra http://localhost:5500/admin/)
 local_backend: true

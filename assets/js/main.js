@@ -85,10 +85,7 @@
     el.textContent = new Date().getFullYear();
   });
 
-  /* quote form
-     Until a backend / form service is connected, the request is handed to the
-     visitor's e-mail app (mailto) so no lead is lost. Set data-endpoint on the
-     form (e.g. a Formspree URL) to post it directly instead. */
+  /* quote form — posted to /api/contact, which e-mails it to the company (CONTACT_TO). */
   var form = document.getElementById("quote-form");
   if (!form) return;
 
@@ -116,38 +113,49 @@
     f.addEventListener("change", function () { setError(f, false); });
   });
 
+  function show(msg) {
+    status.textContent = msg;
+    status.classList.add("is-visible");
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!validate()) return;
 
-    var data = new FormData(form);
-    var endpoint = form.getAttribute("data-endpoint");
-
-    if (endpoint) {
-      fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
-        .then(function (r) {
-          if (!r.ok) throw new Error("send failed");
-          status.textContent = form.getAttribute("data-success");
-          status.classList.add("is-visible");
-          form.reset();
-        })
-        .catch(function () {
-          status.textContent = form.getAttribute("data-error");
-          status.classList.add("is-visible");
-        });
-      return;
-    }
-
-    var lines = [];
+    var items = [];
     form.querySelectorAll("[data-label]").forEach(function (f) {
-      var v = f.tagName === "SELECT" ? f.options[f.selectedIndex].text : f.value;
-      if (v && v.trim()) lines.push(f.getAttribute("data-label") + ": " + v.trim());
+      var v = f.tagName === "SELECT" ? (f.value ? f.options[f.selectedIndex].text : "") : f.value;
+      if (v && v.trim()) items.push([f.getAttribute("data-label"), v.trim()]);
     });
-    var to = form.getAttribute("data-mailto");
-    var subject = form.getAttribute("data-subject") + " — " + (data.get("name") || "");
-    window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+    var payload = {
+      lang: form.getAttribute("data-lang"),
+      name: form.elements.namedItem("name").value,
+      phone: form.elements.namedItem("phone").value,
+      email: form.elements.namedItem("email").value,
+      website: (form.elements.namedItem("website") || {}).value || "",
+      items: items
+    };
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    status.classList.remove("is-visible");
 
-    status.textContent = form.getAttribute("data-success");
-    status.classList.add("is-visible");
+    fetch(form.getAttribute("data-endpoint"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok) throw new Error(j.error || "send failed");
+        });
+      })
+      .then(function () {
+        show(form.getAttribute("data-success"));
+        form.reset();
+      })
+      .catch(function () {
+        show(form.getAttribute("data-error"));
+      })
+      .then(function () { btn.disabled = false; });
   });
 })();

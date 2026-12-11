@@ -5,12 +5,11 @@
       <h2>Получить расчёт стоимости</h2>
       <p class="section-sub">Заполните форму — наш менеджер свяжется с вами в ближайшее время.</p>
 
-      <!-- TODO: при подключении сервиса форм добавьте data-endpoint="https://formspree.io/f/xxxx" -->
       <form id="quote-form" class="form-grid" novalidate
-            data-mailto="{{ iletisim.email }}"
+            data-endpoint="/api/contact" data-lang="ru"
             data-subject="ELBRUS заявка на расчёт"
-            data-success="Спасибо! Заявка подготовлена в вашем почтовом приложении — осталось только отправить."
-            data-error="Не удалось отправить. Пожалуйста, напишите нам на e-mail или в WhatsApp.">
+            data-success="Спасибо! Заявка получена, мы свяжемся с вами в ближайшее время."
+            data-error="Не удалось отправить. Пожалуйста, напишите нам в WhatsApp или позвоните: {{ iletisim.phone }}">
         <div class="field">
           <label for="f-name">Ваше имя <span class="req">*</span></label>
           <div class="input-wrap"><svg class="icon"><use href="#i-user"/></svg><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Имя и фамилия" required data-label="Имя"></div>
@@ -65,6 +64,7 @@
           <input type="checkbox" name="consent" required>
           <span>Я ознакомлен(а) с <a href="privacy.html" target="_blank">политикой конфиденциальности</a> и согласен(на) на обработку персональных данных для подготовки расчёта.</span>
         </label>
+        <div class="hp-field" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="form-actions"><button class="btn btn-primary btn-block" type="submit">Отправить заявку <svg class="icon"><use href="#i-arrow"/></svg></button></div>
         <div class="form-status" role="status" aria-live="polite"></div>
       </form>

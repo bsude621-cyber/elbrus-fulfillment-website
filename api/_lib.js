@@ -179,6 +179,12 @@ export async function commitStatus(sha) {
 
 // Panel state (password hashes, lockouts, reset nonces) lives in a GitHub Actions
 // repository variable: not visible publicly, no extra database needed.
+// Plain repo variable (GitHub Actions variable, not public). Returns '' if missing.
+export async function readVar(name) {
+  const r = await gh(`/actions/variables/${name}`);
+  return r.status === 200 ? String(r.data.value || '').trim() : '';
+}
+
 export async function loadState() {
   const r = await gh(`/actions/variables/${CFG.stateVar}`);
   let st = {};
@@ -202,7 +208,7 @@ export async function saveState(st) {
 }
 
 // ---------------------------------------------------------------- mail
-export async function sendMail(to, subject, text) {
+export async function sendMail(to, subject, text, opts = {}) {
   const { SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM } = process.env;
   const SMTP_HOST = process.env.SMTP_HOST || 'smtp.gmail.com';
   if (!SMTP_USER || !SMTP_PASS) {
@@ -212,5 +218,5 @@ export async function sendMail(to, subject, text) {
   const nodemailer = (await import('nodemailer')).default;
   const port = Number(SMTP_PORT || 465);
   const t = nodemailer.createTransport({ host: SMTP_HOST, port, secure: port === 465, auth: { user: SMTP_USER, pass: SMTP_PASS } });
-  await t.sendMail({ from: MAIL_FROM || `ELBRUS Panel <${SMTP_USER}>`, to, subject, text });
+  await t.sendMail({ from: MAIL_FROM || `ELBRUS <${SMTP_USER}>`, to, subject, text, ...(opts.replyTo ? { replyTo: opts.replyTo } : {}) });
 }

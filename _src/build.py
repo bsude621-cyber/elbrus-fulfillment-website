@@ -8,6 +8,7 @@ Run:   python _src/build.py   ->  writes the finished site to dist/ (Vercel runs
 import html, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content_render as cr
+import seo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
@@ -30,21 +31,21 @@ SITE = {
         'pages': {
             'index': dict(title="ELBRUS Fulfillment & Logistics — Türkiye'de Fulfillment ve Depolama",
                           desc="Trendyol, Hepsiburada, Amazon satıcıları ve uluslararası markalar için Mersin'de ürün kabulü, depolama, sipariş işleme, paketleme ve aynı gün kargo.",
-                          sections=['hero', 'facts', 'services', 'why', 'cta'], jsonld=True),
-            'services': dict(h1='Hizmetlerimiz', lead='Ürün kabulünden kargoya teslimata kadar tüm fulfillment hizmetleri tek çatı altında.',
+                          sections=['hero', 'facts', 'services', 'why', 'cta']),
+            'services': dict(title="Fulfillment Hizmetleri: Depolama, Paketleme ve Kargo | ELBRUS", desc="Mersin'deki depomuzda ürün kabulü, depolama, sipariş işleme, paketleme, iade yönetimi ve pazaryeri entegrasyonu. 14:00'e kadar gelen siparişler aynı gün kargoda.", h1='Hizmetlerimiz', lead='Ürün kabulünden kargoya teslimata kadar tüm fulfillment hizmetleri tek çatı altında.',
                              sections=['services', 'cta']),
-            'process': dict(h1='Nasıl Çalışır?', lead='Altı adımda basit ve şeffaf bir iş birliği: ürünleriniz depomuza gelir, siparişleriniz aynı gün kargoya çıkar.',
+            'process': dict(title="Fulfillment Nasıl Çalışır? 6 Adımda Süreç | ELBRUS", desc="Ürünleriniz Silifke'deki depomuza gelir, stoğa alınır, siparişler paketlenip aynı gün kargoya verilir. ELBRUS ile fulfillment sürecinin 6 adımı.", h1='Nasıl Çalışır?', lead='Altı adımda basit ve şeffaf bir iş birliği: ürünleriniz depomuza gelir, siparişleriniz aynı gün kargoya çıkar.',
                             sections=['process', 'cta']),
-            'audience': dict(h1='Kimler İçin Çalışıyoruz?', lead='Pazaryeri satıcılarından uluslararası markalara, farklı iş modellerine özel lojistik çözümler.',
+            'audience': dict(title="Pazaryeri Satıcıları ve Markalar İçin Fulfillment | ELBRUS", desc="Trendyol, Hepsiburada ve Amazon satıcıları, e-ticaret siteleri ve Türkiye'ye açılan uluslararası markalar için depolama ve sipariş karşılama.", h1='Kimler İçin Çalışıyoruz?', lead='Pazaryeri satıcılarından uluslararası markalara, farklı iş modellerine özel lojistik çözümler.',
                              sections=['audience', 'cta']),
-            'about': dict(h1='Hakkımızda', lead='Silifke, Mersin merkezli fulfillment ve lojistik şirketi. Türkçe ve Rusça hizmet veriyoruz.',
+            'about': dict(title="Hakkımızda — Silifke, Mersin Fulfillment Şirketi | ELBRUS", desc="ELBRUS Organizasyon ve Ticaret Ltd. Şti.: Silifke, Mersin'de 120 m² depo, günde 500+ sipariş kapasitesi, Türkçe ve Rusça tek muhatap.", h1='Hakkımızda', lead='Silifke, Mersin merkezli fulfillment ve lojistik şirketi. Türkçe ve Rusça hizmet veriyoruz.',
                           sections=['about', 'why', 'facts', 'cta']),
-            'pricing': dict(h1='Tarifeler', lead='Şeffaf fiyat listesi: yalnızca kullandığınız hizmet kadar ödersiniz.',
+            'pricing': dict(title="Fulfillment Fiyat Listesi: Depolama, Paketleme, Kargo | ELBRUS", desc="ELBRUS fulfillment tarifeleri: ürün kabulü, depolama, sipariş toplama, paketleme ve ek hizmet ücretleri. Minimum sipariş şartı yok, yalnızca kullandığınız kadar ödeyin.", h1='Tarifeler', lead='Şeffaf fiyat listesi: yalnızca kullandığınız hizmet kadar ödersiniz.',
                             sections=['pricelist', 'pricing', 'cta']),
-            'faq': dict(h1='Sıkça Sorulan Sorular', lead='Çalışma koşulları, kargo, iadeler ve fiyatlandırma hakkında merak edilenler.',
+            'faq': dict(title="Fulfillment Hakkında Sıkça Sorulan Sorular | ELBRUS", desc="Kargo firmaları, aynı gün gönderim, iadeler, pazaryeri entegrasyonu ve fiyatlandırma: ELBRUS fulfillment hizmetleri hakkında merak edilenler.", h1='Sıkça Sorulan Sorular', lead='Çalışma koşulları, kargo, iadeler ve fiyatlandırma hakkında merak edilenler.',
                         sections=['faq', 'cta']),
-            'contact': dict(h1='İletişim', lead='Fiyat teklifi alın veya bize doğrudan ulaşın. Türkçe ve Rusça yanıt veriyoruz.',
-                            sections=['contact'], jsonld=True),
+            'contact': dict(title="İletişim ve Fiyat Teklifi — ELBRUS Fulfillment, Mersin", desc="Fiyat teklifi alın: telefon, WhatsApp ve Telegram +90 534 882 65 27. Silifke, Mersin. Hafta içi 08:00–19:00, Cumartesi 09:00–14:00. Türkçe ve Rusça.", h1='İletişim', lead='Fiyat teklifi alın veya bize doğrudan ulaşın. Türkçe ve Rusça yanıt veriyoruz.',
+                            sections=['contact']),
             'legal': dict(title='KVKK Aydınlatma Metni ve Gizlilik Politikası — ELBRUS Fulfillment & Logistics',
                           desc='ELBRUS Organizasyon ve Ticaret Ltd. Şti. kişisel verilerin korunması aydınlatma metni, gizlilik ve çerez politikası.',
                           sections=['legal']),
@@ -60,21 +61,21 @@ SITE = {
         'pages': {
             'index': dict(title='ELBRUS Fulfillment & Logistics — фулфилмент и склад в Турции',
                           desc='Приёмка, хранение, обработка заказов, упаковка и отгрузка в тот же день для продавцов Trendyol, Hepsiburada, Amazon и международных брендов. Склад в Мерсине, Турция.',
-                          sections=['hero', 'facts', 'services', 'why', 'cta'], jsonld=True),
-            'services': dict(h1='Наши услуги', lead='Все услуги фулфилмента — от приёмки товара до передачи в карго — в одних руках.',
+                          sections=['hero', 'facts', 'services', 'why', 'cta']),
+            'services': dict(title='Услуги фулфилмента в Турции: хранение, упаковка, отгрузка | ELBRUS', desc='Приёмка, хранение, обработка заказов, упаковка, возвраты и интеграция с маркетплейсами на складе в Мерсине. Заказы до 14:00 отгружаем в тот же день.', h1='Наши услуги', lead='Все услуги фулфилмента — от приёмки товара до передачи в карго — в одних руках.',
                              sections=['services', 'cta']),
-            'process': dict(h1='Как это работает?', lead='Шесть простых и прозрачных шагов: товар поступает на склад, заказы уходят в карго в тот же день.',
+            'process': dict(title='Как работает фулфилмент в Турции: 6 шагов | ELBRUS', desc='Товар поступает на наш склад в Силифке, принимается на учёт, заказы упаковываются и передаются в карго в тот же день. Шесть шагов работы с ELBRUS.', h1='Как это работает?', lead='Шесть простых и прозрачных шагов: товар поступает на склад, заказы уходят в карго в тот же день.',
                             sections=['process', 'cta']),
-            'audience': dict(h1='Для кого мы работаем?', lead='От продавцов маркетплейсов до международных брендов — логистика под ваш бизнес.',
+            'audience': dict(title='Фулфилмент для продавцов маркетплейсов и брендов в Турции | ELBRUS', desc='Хранение и обработка заказов для продавцов Trendyol, Hepsiburada, Amazon, интернет-магазинов и международных брендов, выходящих на рынок Турции.', h1='Для кого мы работаем?', lead='От продавцов маркетплейсов до международных брендов — логистика под ваш бизнес.',
                              sections=['audience', 'cta']),
-            'about': dict(h1='О компании', lead='Фулфилмент и логистика в Силифке (Мерсин). Работаем на русском и турецком.',
+            'about': dict(title='О компании ELBRUS — фулфилмент в Мерсине, Турция', desc='ELBRUS Organizasyon ve Ticaret Ltd. Şti.: склад 120 м² в Силифке (Мерсин), более 500 заказов в день, один менеджер на русском и турецком языках.', h1='О компании', lead='Фулфилмент и логистика в Силифке (Мерсин). Работаем на русском и турецком.',
                           sections=['about', 'why', 'facts', 'cta']),
-            'pricing': dict(h1='Тарифы', lead='Прозрачный прайс-лист: вы платите только за те услуги, которыми пользуетесь.',
+            'pricing': dict(title='Тарифы на фулфилмент в Турции — прайс-лист | ELBRUS', desc='Стоимость приёмки, хранения, сборки заказов, упаковки и дополнительных услуг ELBRUS. Без минимального объёма — платите только за то, чем пользуетесь.', h1='Тарифы', lead='Прозрачный прайс-лист: вы платите только за те услуги, которыми пользуетесь.',
                             sections=['pricelist', 'pricing', 'cta']),
-            'faq': dict(h1='Частые вопросы', lead='Условия работы, доставка, возвраты и стоимость — ответы на популярные вопросы.',
+            'faq': dict(title='Частые вопросы о фулфилменте в Турции | ELBRUS', desc='Службы доставки, отгрузка в тот же день, возвраты, интеграция с маркетплейсами и стоимость — ответы на частые вопросы о фулфилменте ELBRUS.', h1='Частые вопросы', lead='Условия работы, доставка, возвраты и стоимость — ответы на популярные вопросы.',
                         sections=['faq', 'cta']),
-            'contact': dict(h1='Контакты', lead='Получите расчёт стоимости или свяжитесь с нами напрямую. Отвечаем на русском и турецком.',
-                            sections=['contact'], jsonld=True),
+            'contact': dict(title='Контакты и расчёт стоимости — ELBRUS фулфилмент, Турция', desc='Получите расчёт: телефон, WhatsApp и Telegram +90 534 882 65 27. Силифке, Мерсин. Пн–Пт 08:00–19:00, Сб 09:00–14:00. Отвечаем на русском и турецком.', h1='Контакты', lead='Получите расчёт стоимости или свяжитесь с нами напрямую. Отвечаем на русском и турецком.',
+                            sections=['contact']),
             'legal': dict(title='Политика конфиденциальности — ELBRUS Fulfillment & Logistics',
                           desc='Политика конфиденциальности и обработки персональных данных ELBRUS Organizasyon ve Ticaret Ltd. Şti.',
                           sections=['legal']),
@@ -90,6 +91,10 @@ def read(*p):
 
 def fname(lang, key):
     return SITE[lang]['files'][key] + '.html'
+
+
+def page_url(lang, key):
+    return f"{DOMAIN}/{lang}/{'' if fname(lang, key) == 'index.html' else fname(lang, key)}"
 
 
 def rewrite_links(text, lang):
@@ -129,7 +134,7 @@ def mark_nav(header, lang, key):
 def page_hero(lang, key):
     p = SITE[lang]['pages'][key]
     return f'''<section class="page-hero">
-  <div class="page-hero-bg" aria-hidden="true"><img src="../assets/img/hero-sm.webp" alt="" fetchpriority="high"></div>
+  <div class="page-hero-bg" aria-hidden="true"><img src="../assets/img/hero-sm.webp" alt="" width="960" height="536" fetchpriority="high"></div>
   <div class="container">
     <nav class="crumbs" aria-label="{SITE[lang]['crumbs']}"><a href="index.html">{SITE[lang]['home']}</a><span aria-hidden="true">/</span><span aria-current="page">{html.escape(p['h1'])}</span></nav>
     <h1>{html.escape(p['h1'])}</h1>
@@ -142,9 +147,9 @@ def head(lang, key):
     p = SITE[lang]['pages'][key]
     title = p.get('title') or f"{p['h1']} — ELBRUS Fulfillment & Logistics"
     desc = p.get('desc') or p['lead']
-    f = fname(lang, key)
-    url = lambda l: f"{DOMAIN}/{l}/{'' if fname(l, key) == 'index.html' else fname(l, key)}"
-    jsonld = ('\n  ' + cr.render(read(lang, 'jsonld.html'), lang, 'json')) if p.get('jsonld') else ''
+    url = lambda l: page_url(l, key)
+    h1 = p.get('h1') or title.split(' — ')[0]
+    jsonld = '\n  ' + seo.graph(DOMAIN, lang, key, url(lang), title, desc, SITE[lang]['home'], h1, SITE[lang]['files'])
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -159,10 +164,17 @@ def head(lang, key):
   <link rel="alternate" hreflang="ru" href="{url('ru')}">
   <link rel="alternate" hreflang="x-default" href="{DOMAIN}/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="{DOMAIN}/assets/img/logo-round.png">
+  <meta property="og:site_name" content="ELBRUS Fulfillment &amp; Logistics">
+  <meta property="og:url" content="{url(lang)}">
+  <meta property="og:image" content="{DOMAIN}{seo.OG_IMAGE}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ELBRUS Fulfillment &amp; Logistics">
   <meta property="og:locale" content="{SITE[lang]['locale']}">
+  <meta property="og:locale:alternate" content="{SITE['ru' if lang == 'tr' else 'tr']['locale']}">
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(desc)}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -225,7 +237,8 @@ def main():
     bad = [os.path.relpath(f, DIST) for f in built if '{{' in open(f, encoding='utf-8').read()]
     if bad:
         raise SystemExit('unrendered template tokens in: ' + ', '.join(bad))
-    print(f'built {len(built)} pages into dist/')
+    seo.write_files(DIST, DOMAIN, SITE, PAGES, page_url)
+    print(f'built {len(built)} pages + robots.txt, sitemap.xml, llms.txt, 404.html into dist/')
 
 
 if __name__ == '__main__':

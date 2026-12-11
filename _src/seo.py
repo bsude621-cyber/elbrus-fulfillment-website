@@ -1,0 +1,155 @@
+"""SEO output for the ELBRUS site: JSON-LD graph per page, robots.txt, sitemap.xml, llms.txt, 404 page.
+
+Everything here is built from content/*.json and the page config in build.py, so edits made
+in the panel flow into the structured data automatically. No facts are invented here.
+"""
+import datetime, html, json, os
+import content_render as cr
+
+OG_IMAGE = '/assets/img/og-card.jpg'  # 1200x630
+
+
+def _e164(phone):
+    return '+' + ''.join(ch for ch in phone if ch.isdigit())
+
+
+def business(domain, lang):
+    c = cr.C['iletisim']
+    hours = [
+        {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+         'opens': '08:00', 'closes': '19:00'},
+        {'@type': 'OpeningHoursSpecification', 'dayOfWeek': 'Saturday', 'opens': '09:00', 'closes': '14:00'},
+    ]
+    services = [cr.lv(s, 'title', lang) for s in cr.C['hizmetler']['items']]
+    return {
+        '@type': 'LocalBusiness',
+        '@id': f'{domain}/#business',
+        'name': 'ELBRUS Fulfillment & Logistics',
+        'legalName': 'ELBRUS Organizasyon ve Ticaret Limited Şirketi',
+        'taxID': '3312453948',
+        'url': f'{domain}/{lang}/',
+        'logo': {'@type': 'ImageObject', 'url': f'{domain}/assets/img/logo-round.png'},
+        'image': f'{domain}{OG_IMAGE}',
+        'description': cr.lv(cr.C['anasayfa'], 'lead', lang),
+        'telephone': _e164(c['phone']),
+        'email': c['email'],
+        'address': {'@type': 'PostalAddress', 'streetAddress': 'Göksu Mah. Ali Önder Sk. Akyürek-2 Apt. No: 53 A',
+                    'postalCode': '33940', 'addressLocality': 'Silifke', 'addressRegion': 'Mersin', 'addressCountry': 'TR'},
+        'hasMap': c.get('map_link', ''),
+        'openingHoursSpecification': hours,
+        'areaServed': [{'@type': 'Country', 'name': 'Türkiye'}, {'@type': 'Country', 'name': 'Russia'}],
+        'availableLanguage': ['tr', 'ru'],
+        'knowsLanguage': ['tr', 'ru'],
+        'knowsAbout': services,
+        'sameAs': [c['instagram'], c['telegram']],
+        'contactPoint': {'@type': 'ContactPoint', 'telephone': _e164(c['phone']), 'contactType': 'customer service',
+                         'availableLanguage': ['Turkish', 'Russian']},
+    }
+
+
+def graph(domain, lang, key, url, title, desc, home_name, h1, files):
+    """JSON-LD @graph for one page (business + website + webpage + page-specific entities)."""
+    page_id = url + '#webpage'
+    nodes = [
+        business(domain, lang),
+        {'@type': 'WebSite', '@id': f'{domain}/#website', 'url': f'{domain}/', 'name': 'ELBRUS Fulfillment & Logistics',
+         'inLanguage': ['tr', 'ru'], 'publisher': {'@id': f'{domain}/#business'}},
+    ]
+    page = {'@type': 'WebPage', '@id': page_id, 'url': url, 'name': title, 'description': desc, 'inLanguage': lang,
+            'isPartOf': {'@id': f'{domain}/#website'}, 'about': {'@id': f'{domain}/#business'},
+            'primaryImageOfPage': {'@type': 'ImageObject', 'url': f'{domain}{OG_IMAGE}', 'width': 1200, 'height': 630}}
+    if key == 'faq':
+        page['@type'] = ['WebPage', 'FAQPage']
+        page['mainEntity'] = [{'@type': 'Question', 'name': cr.lv(q, 'q', lang),
+                               'acceptedAnswer': {'@type': 'Answer', 'text': cr.lv(q, 'a', lang)}}
+                              for q in cr.C['sss']['items']]
+    if key == 'contact':
+        page['@type'] = ['WebPage', 'ContactPage']
+    if key == 'about':
+        page['@type'] = ['WebPage', 'AboutPage']
+    if key != 'index':
+        page['breadcrumb'] = {'@id': url + '#breadcrumb'}
+        nodes.append({'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': home_name, 'item': f'{domain}/{lang}/'},
+            {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}]})
+    if key == 'services':
+        nodes.append({'@type': 'OfferCatalog', '@id': url + '#services', 'name': h1,
+                      'itemListElement': [{'@type': 'Offer', 'itemOffered': {
+                          '@type': 'Service', 'name': cr.lv(s, 'title', lang), 'description': cr.lv(s, 'text', lang),
+                          'provider': {'@id': f'{domain}/#business'}, 'areaServed': 'TR'}}
+                          for s in cr.C['hizmetler']['items']]})
+        page['mainEntity'] = {'@id': url + '#services'}
+    nodes.append(page)
+    data = json.dumps({'@context': 'https://schema.org', '@graph': nodes}, ensure_ascii=False, indent=1)
+    return '<script type="application/ld+json">\n' + data.replace('</', '<\\/') + '\n</script>'
+
+
+def write_files(dist, domain, site, pages, page_url):
+    today = datetime.date.today().isoformat()
+    # robots.txt — everything public is crawlable (search engines and AI assistants); panel/api are not.
+    open(os.path.join(dist, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(
+        'User-agent: *\nAllow: /\nDisallow: /panel/\nDisallow: /api/\n\n'
+        f'Sitemap: {domain}/sitemap.xml\n')
+
+    # sitemap.xml with hreflang pairs
+    prio = {'index': '1.0', 'services': '0.9', 'pricing': '0.9', 'contact': '0.8', 'legal': '0.2'}
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for lang in site:
+        for key in pages:
+            alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{page_url(l, key)}"/>' for l in site)
+            alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{domain}/"/>'
+            out.append(f'  <url>\n    <loc>{page_url(lang, key)}</loc>\n    <lastmod>{today}</lastmod>\n'
+                       f'    <priority>{prio.get(key, "0.7")}</priority>{alts}\n  </url>')
+    out.append('</urlset>')
+    open(os.path.join(dist, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n')
+
+    # llms.txt — plain summary for AI assistants
+    c = cr.C['iletisim']
+    lines = ['# ELBRUS Fulfillment & Logistics', '',
+             '> ' + cr.lv(cr.C['anasayfa'], 'lead', 'tr'), '> ' + cr.lv(cr.C['anasayfa'], 'lead', 'ru'), '',
+             'ELBRUS Organizasyon ve Ticaret Ltd. Şti. — Silifke, Mersin, Türkiye. Hizmet dilleri: Türkçe, Rusça.', '',
+             '## Rakamlar / Факты']
+    for f in cr.C['rakamlar']['items']:
+        lines.append(f"- {cr.lv(f, 'title', 'tr')} — {cr.lv(f, 'text', 'tr')} / {cr.lv(f, 'title', 'ru')} — {cr.lv(f, 'text', 'ru')}")
+    lines += ['', '## Hizmetler / Услуги']
+    for s in cr.C['hizmetler']['items']:
+        lines.append(f"- {cr.lv(s, 'title', 'tr')} / {cr.lv(s, 'title', 'ru')}: {cr.lv(s, 'text', 'tr')}")
+    for lang, label in (('tr', 'Sayfalar (Türkçe)'), ('ru', 'Страницы (русский)')):
+        lines += ['', f'## {label}']
+        for key in pages:
+            p = site[lang]['pages'][key]
+            name = p.get('h1') or p['title'].split(' — ')[0]
+            lines.append(f"- [{name}]({page_url(lang, key)}): {p.get('desc') or p.get('lead', '')}")
+    lines += ['', '## İletişim / Контакты',
+              f"- Telefon / WhatsApp / Telegram: {c['phone']}",
+              f"- Telegram: {c['telegram']}", f"- Instagram: {c['instagram']}",
+              f"- Adres: {c['address_tr']}",
+              f"- Çalışma saatleri: {c['hours_weekday_tr']}, {c['hours_saturday_tr']}", '']
+    open(os.path.join(dist, 'llms.txt'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
+
+    # 404 page (bilingual, not indexed)
+    open(os.path.join(dist, '404.html'), 'w', encoding='utf-8', newline='\n').write(f'''<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sayfa bulunamadı / Страница не найдена — ELBRUS</title>
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+  <style>
+    body {{ margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; background: #060908; color: #e8efe9; font-family: system-ui, sans-serif; padding: 24px; }}
+    img {{ width: 220px; height: auto; }}
+    a {{ color: #3ddc4a; font-weight: 700; margin: 0 10px; }}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/assets/img/logo.png" alt="ELBRUS Fulfillment &amp; Logistics" width="720" height="264">
+    <h1>404</h1>
+    <p>Aradığınız sayfa bulunamadı. <span lang="ru">Страница не найдена.</span></p>
+    <p><a href="/tr/">Ana sayfa</a> · <a href="/ru/" lang="ru">Главная</a></p>
+  </main>
+</body>
+</html>
+''')

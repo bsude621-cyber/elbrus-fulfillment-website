@@ -1,0 +1,160 @@
+{
+  "trendyol": {
+    "tr": {
+      "kicker": "Trendyol fulfillment",
+      "question": "Trendyol fulfillment hizmeti nedir?",
+      "answer": "Trendyol fulfillment, Trendyol mağazanıza gelen siparişlerin sizin yerinize depoda hazırlanması, paketlenmesi ve kargoya teslim edilmesidir. ELBRUS ürünlerinizi Silifke, Mersin'deki deposunda saklar; saat 14:00'e kadar gelen siparişleri aynı gün kargoya verir.",
+      "more": [
+        "Mağazanızı siz yönetirsiniz; depo, paketleme ve kargoya teslim tarafını biz üstleniriz.",
+        "Minimum sipariş şartı yoktur. Türkçe veya Rusça, tek bir muhatapla çalışırsınız."
+      ],
+      "cards_kicker": "Süreç",
+      "cards_title": "Trendyol siparişiniz bizde nasıl ilerler?",
+      "cards": [
+        ["i-link", "Mağazanız bağlanır", "Trendyol mağazanız sistemimize entegre edilir, siparişler bize otomatik düşer. Entegrasyon ve müşteri paneli ücretsizdir."],
+        ["i-receive", "Ürünleriniz depoya girer", "Siz veya üreticiniz ürünleri gönderir. Teslim alır, sayar, kontrol eder ve raflara yerleştiririz."],
+        ["i-orders", "Sipariş raftan toplanır", "Yeni sipariş geldiğinde doğru ürünü raftan toplar, siparişi eksiksiz hazırlarız."],
+        ["i-pack", "Paketlenir", "Ürüne uygun standart ambalajla paketleriz. İsterseniz broşür, hediye paketi veya balonlu naylon ekleriz."],
+        ["i-truck", "Kargoya teslim edilir", "Paket Trendyol Express veya çalıştığımız diğer kargo firmalarına verilir. 14:00'e kadar gelen sipariş aynı gün çıkar."],
+        ["i-return", "İadeler kontrol edilir", "İade gelen ürünü teslim alır, kontrol eder ve satışa uygunsa yeniden stoğa ekleriz."]
+      ],
+      "price": true,
+      "faq": [
+        ["Trendyol mağazamı ELBRUS'a nasıl bağlarım?", "Bize yazmanız yeterli; mağazanızı sistemimize bağlama adımlarını birlikte tamamlarız. Entegrasyon ve müşteri paneli ücretsizdir."],
+        ["Trendyol siparişleri aynı gün kargoya verilir mi?", "Evet. Saat 14:00'e kadar gelen siparişler aynı gün kargoya teslim edilir."],
+        ["Az siparişim var, yine de çalışabilir miyiz?", "Evet. Minimum sipariş veya ürün şartımız yok, yeni başlayan satıcılarla da çalışıyoruz."],
+        ["Trendyol dışındaki satış kanallarım için de sipariş hazırlar mısınız?", "Evet. Hepsiburada ve Amazon mağazalarınızdan ve kendi e-ticaret sitenizden gelen siparişleri de hazırlarız."]
+      ]
+    },
+    "ru": {
+      "kicker": "Фулфилмент для Trendyol",
+      "question": "Что такое фулфилмент для Trendyol?",
+      "answer": "Фулфилмент для Trendyol — это когда заказы вашего магазина на Trendyol собирает, упаковывает и передаёт в доставку склад-партнёр. ELBRUS хранит ваш товар на складе в Силифке (Мерсин, Турция) и в тот же день отгружает заказы, поступившие до 14:00.",
+      "more": [
+        "Магазином управляете вы, а хранение, упаковку и передачу в карго берём на себя мы.",
+        "Минимального объёма заказов нет. Общаетесь с одним менеджером — на русском или турецком."
+      ],
+      "cards_kicker": "Процесс",
+      "cards_title": "Как мы обрабатываем заказы с Trendyol",
+      "cards": [
+        ["i-link", "Подключаем магазин", "Ваш магазин на Trendyol подключается к нашей системе, и заказы поступают к нам автоматически. Интеграция и личный кабинет бесплатны."],
+        ["i-receive", "Принимаем товар", "Вы или производитель отправляете товар на склад. Мы принимаем, пересчитываем, проверяем и размещаем его на стеллажах."],
+        ["i-orders", "Собираем заказ", "Когда поступает заказ, находим нужный товар на складе и комплектуем отправление."],
+        ["i-pack", "Упаковываем", "Упаковываем в стандартную упаковку с учётом товара. По желанию добавим вкладыш, подарочную упаковку или пузырчатую плёнку."],
+        ["i-truck", "Передаём в карго", "Посылка уходит через Trendyol Express или другую карго-компанию, с которой мы работаем. Заказы до 14:00 — в тот же день."],
+        ["i-return", "Обрабатываем возвраты", "Принимаем возврат, проверяем товар и, если он годен к продаже, возвращаем его в остатки."]
+      ],
+      "price": true,
+      "faq": [
+        ["Как подключить магазин на Trendyol к складу ELBRUS?", "Напишите нам — вместе пройдём все шаги подключения магазина к нашей системе. Интеграция и личный кабинет бесплатны."],
+        ["Отправляете ли вы заказы Trendyol в тот же день?", "Да. Заказы, поступившие до 14:00, передаются в карго в тот же день."],
+        ["У меня мало заказов. Можно ли начать?", "Да. Минимального объёма заказов или товара нет, мы работаем и с начинающими продавцами."],
+        ["Работаете ли вы с другими площадками, кроме Trendyol?", "Да. Мы также собираем заказы из магазинов на Hepsiburada и Amazon и с вашего собственного сайта."]
+      ]
+    }
+  },
+  "packing": {
+    "tr": {
+      "kicker": "Pazaryeri paketleme",
+      "question": "Pazaryerleri için ürün paketleme neleri kapsar?",
+      "answer": "Pazaryerleri için ürün paketleme; siparişin raftan toplanmasını, ürüne uygun ambalajla paketlenmesini ve kargo firmasına teslime hazırlanmasını kapsar. ELBRUS'ta bu adımlar ve standart ambalaj, sipariş işleme ücretine dahildir.",
+      "more": [
+        "Trendyol, Hepsiburada ve Amazon satıcılarının yanı sıra kendi sitesinden satış yapan markalar için de paketleme yapıyoruz."
+      ],
+      "cards_kicker": "Seçenekler",
+      "cards_title": "Paketleme seçenekleri",
+      "cards": [
+        ["i-pack", "Standart ambalaj", "Sipariş işleme ücretine dahildir. Her siparişi ürüne uygun şekilde paketleriz."],
+        ["i-shield", "Balonlu naylon (patpat)", "Ek koruma isteyen ürünler için hazır kesim ölçülerle sarım."],
+        ["i-receive", "Naylon ambalaj", "Ürünün naylonla ambalajlanması."],
+        ["i-tag", "Hediye paketi", "Siparişleriniz için özel hediye paketleme."],
+        ["i-orders", "Broşür ve insert", "Broşürünüzü veya kampanya ekinizi siparişe ekleriz."],
+        ["i-panel", "Fotoğraf bildirimi", "İsterseniz hazırlanan siparişin fotoğrafını sevkiyattan önce göndeririz."]
+      ],
+      "price": true,
+      "faq": [
+        ["Ambalaj malzemesini ben mi göndermeliyim?", "Hayır. Standart ambalaj sipariş işleme ücretine dahildir. Özel kutuyla gönderim ise talebinize göre fiyatlandırılır."],
+        ["Paketleme ücreti neye göre değişir?", "Paketin desisine ve siparişteki ürün sayısına göre değişir. Desi, en × boy × yükseklik (cm) ÷ 3000 formülüyle hesaplanır."],
+        ["Hangi ürünleri paketlemiyorsunuz?", "Gıda, sıvı ürünler, ilaç ve tehlikeli maddeleri kabul etmiyoruz."],
+        ["Paketlenen siparişler hangi kargoyla gider?", "Trendyol Express, Aras Kargo, Yurtiçi Kargo ve DHL ile çalışıyoruz."]
+      ]
+    },
+    "ru": {
+      "kicker": "Упаковка для маркетплейсов",
+      "question": "Что входит в упаковку заказов для маркетплейсов?",
+      "answer": "Упаковка заказов для маркетплейсов включает сборку товара со склада, упаковку с учётом его особенностей и подготовку посылки к передаче в карго-компанию. В ELBRUS эти шаги и стандартная упаковка входят в стоимость обработки заказа.",
+      "more": [
+        "Упаковываем заказы продавцов Trendyol, Hepsiburada и Amazon в Турции, а также заказы из собственных интернет-магазинов."
+      ],
+      "cards_kicker": "Варианты",
+      "cards_title": "Варианты упаковки",
+      "cards": [
+        ["i-pack", "Стандартная упаковка", "Входит в стоимость обработки заказа. Каждый заказ упаковываем с учётом товара."],
+        ["i-shield", "Пузырчатая плёнка", "Обмотка по готовым размерам для товаров, которым нужна дополнительная защита."],
+        ["i-receive", "Нейлоновая упаковка", "Упаковка товара в нейлоновую плёнку."],
+        ["i-tag", "Подарочная упаковка", "Специальное подарочное оформление ваших заказов."],
+        ["i-orders", "Вкладыши и буклеты", "Добавим в заказ ваш буклет или рекламный материал."],
+        ["i-panel", "Фото перед отправкой", "По желанию пришлём фотографию собранного заказа до отгрузки."]
+      ],
+      "price": true,
+      "faq": [
+        ["Нужно ли присылать свою упаковку?", "Нет. Стандартная упаковка входит в стоимость обработки заказа. Отправку в специальной коробке рассчитаем по запросу."],
+        ["От чего зависит стоимость упаковки?", "От desi посылки и количества товаров в заказе. Desi — объёмный вес: длина × ширина × высота (см) ÷ 3000."],
+        ["Какие товары вы не упаковываете?", "Мы не принимаем продукты питания, жидкости, лекарства и опасные грузы."],
+        ["Какими службами отправляются заказы?", "Мы работаем с Trendyol Express, Aras Kargo, Yurtiçi Kargo и DHL."]
+      ]
+    }
+  },
+  "cis": {
+    "tr": {
+      "kicker": "Rusya ve BDT satıcıları",
+      "question": "Rusya veya BDT'den bir firma Türkiye'de kendi deposunu açmadan satış yapabilir mi?",
+      "answer": "Evet, kendi deponuzu kurmanız gerekmez: ürünleriniz ELBRUS'un Silifke, Mersin'deki deposunda saklanır, Türkiye'deki siparişleriniz buradan hazırlanıp kargoya verilir. Ekibimiz Rusça ve Türkçe konuşur, süreci tek muhatapla yürütürsünüz.",
+      "more": [
+        "Pazaryerinde mağaza açma koşullarını pazaryerinin kendisi belirler; başvurudan önce güncel şartları kontrol edin."
+      ],
+      "cards_kicker": "Neden ELBRUS",
+      "cards_title": "Türkiye'ye açılan satıcıya ne sağlıyoruz?",
+      "cards": [
+        ["i-chat", "Rusça iletişim", "Sorularınızı Rusça sorar, Rusça yanıt alırsınız. Depo süreci için Türkçe bilen personel aramanız gerekmez."],
+        ["i-globe", "Yerel iş kültürünü bilen ekip", "Rusya ve BDT'den gelen satıcıların Türkiye'de yaşadığı zorlukları biliyor, işlerin burada nasıl yürüdüğünü anlıyoruz."],
+        ["i-warehouse", "Depo kirası ve personel yok", "Kendi deponuzu ve ekibinizi kurmadan yalnızca kullandığınız hizmeti ödersiniz."],
+        ["i-link", "Türk pazaryerleriyle entegrasyon", "Trendyol, Hepsiburada ve Amazon mağazalarınızın siparişleri sistemimize otomatik düşer."],
+        ["i-panel", "Uzaktan takip", "Stoklarınızı ve sipariş durumlarını bulunduğunuz ülkeden müşteri panelinde görürsünüz."],
+        ["i-truck", "Türkiye geneline gönderim", "Siparişler, çalıştığımız kargo firmalarıyla Türkiye genelindeki alıcılara gönderilir."]
+      ],
+      "price": false,
+      "faq": [
+        ["Trendyol'da satış yapmak için Türkiye'de şirket gerekir mi?", "Trendyol'un satıcı bilgi merkezine göre satıcının bir şirketi olmalı, şirket Gelir İdaresi Başkanlığı kayıtlarında aktif görünmeli ve fatura kesebilmelidir. Yabancı satıcılar için güncel koşulları başvurudan önce Trendyol'dan teyit edin.", "https://akademi.trendyol.com/satici-bilgi-merkezi/detay/trendyol-saticisi-olmak-icin-gerekenler", "Trendyol satıcı şartları"],
+        ["Türkiye'de yaşamıyorum, sizinle çalışabilir miyim?", "Evet. İletişimi Rusça veya Türkçe uzaktan yürütür, stok ve siparişlerinizi müşteri panelinden takip edersiniz."],
+        ["Ürünlerimi depoya kim gönderebilir?", "Siz veya üreticiniz ürünleri Silifke, Mersin'deki depomuza gönderebilir. Kabul, sayım ve rafa yerleştirme bizdedir."],
+        ["Hangi ürünleri kabul etmiyorsunuz?", "Gıda, sıvı ürünler, ilaç ve tehlikeli maddeleri kabul etmiyoruz. Emin değilseniz ürünü göndermeden önce bize yazın."]
+      ]
+    },
+    "ru": {
+      "kicker": "Для продавцов из России и СНГ",
+      "question": "Можно ли продавать в Турции из России или СНГ без своего склада?",
+      "answer": "Да, открывать свой склад не нужно: ваш товар хранится на складе ELBRUS в Силифке (Мерсин), а заказы турецких покупателей мы собираем и передаём в карго. Команда говорит по-русски и по-турецки, весь процесс вы ведёте через одного менеджера.",
+      "more": [
+        "Условия открытия магазина определяет сам маркетплейс, поэтому актуальные требования стоит проверить до подачи заявки."
+      ],
+      "cards_kicker": "Почему ELBRUS",
+      "cards_title": "Что получает продавец, выходящий на рынок Турции",
+      "cards": [
+        ["i-chat", "Общение на русском", "Задаёте вопросы и получаете ответы на русском. Для работы со складом не нужен сотрудник со знанием турецкого."],
+        ["i-globe", "Знание турецкой деловой среды", "Понимаем, с какими трудностями сталкиваются в Турции продавцы из России и СНГ, и знаем, как здесь всё устроено."],
+        ["i-warehouse", "Без аренды склада и персонала", "Не нужно содержать свой склад и команду: вы платите только за те услуги, которыми пользуетесь."],
+        ["i-link", "Интеграция с маркетплейсами Турции", "Заказы из ваших магазинов на Trendyol, Hepsiburada и Amazon поступают в нашу систему автоматически."],
+        ["i-panel", "Контроль на расстоянии", "Остатки и статусы заказов видны в личном кабинете, в какой бы стране вы ни находились."],
+        ["i-truck", "Отправка по всей Турции", "Отправляем заказы покупателям по всей Турции через карго-компании, с которыми работаем."]
+      ],
+      "price": false,
+      "faq": [
+        ["Нужна ли компания в Турции, чтобы продавать на Trendyol?", "По данным справочного центра Trendyol, у продавца должна быть компания, которая числится действующей в налоговом управлении Турции и может выставлять счета. Актуальные условия для иностранных продавцов уточните у Trendyol до подачи заявки.", "https://akademi.trendyol.com/satici-bilgi-merkezi/detay/trendyol-saticisi-olmak-icin-gerekenler", "Требования Trendyol к продавцам (на турецком)"],
+        ["Я живу не в Турции. Можно ли работать с вами?", "Да. Общаемся дистанционно на русском или турецком, а остатки и заказы вы отслеживаете в личном кабинете."],
+        ["Кто может отправить товар на склад?", "Вы или ваш производитель отправляете товар на наш склад в Силифке (Мерсин). Приёмку, пересчёт и размещение берём на себя."],
+        ["Какие товары вы не принимаете?", "Мы не принимаем продукты питания, жидкости, лекарства и опасные грузы. Если сомневаетесь, напишите нам до отправки."]
+      ]
+    }
+  }
+}

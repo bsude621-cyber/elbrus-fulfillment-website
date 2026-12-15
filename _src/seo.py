@@ -47,7 +47,7 @@ def business(domain, lang):
     }
 
 
-def graph(domain, lang, key, url, title, desc, home_name, h1, files):
+def graph(domain, lang, key, url, title, desc, home_name, h1, files, landing=None):
     """JSON-LD @graph for one page (business + website + webpage + page-specific entities)."""
     page_id = url + '#webpage'
     nodes = [
@@ -79,6 +79,13 @@ def graph(domain, lang, key, url, title, desc, home_name, h1, files):
                           'provider': {'@id': f'{domain}/#business'}, 'areaServed': 'TR'}}
                           for s in cr.C['hizmetler']['items']]})
         page['mainEntity'] = {'@id': url + '#services'}
+    if landing:
+        nodes.append({'@type': 'Service', '@id': url + '#service', 'name': h1, 'description': landing['answer'], 'url': url,
+                      'provider': {'@id': f'{domain}/#business'}, 'areaServed': {'@type': 'Country', 'name': 'Türkiye'}})
+        nodes.append({'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': lang, 'isPartOf': {'@id': page_id},
+                      'mainEntity': [{'@type': 'Question', 'name': q[0], 'acceptedAnswer': {'@type': 'Answer', 'text': q[1]}}
+                                     for q in landing['faq']]})
+        page['mainEntity'] = {'@id': url + '#service'}
     nodes.append(page)
     data = json.dumps({'@context': 'https://schema.org', '@graph': nodes}, ensure_ascii=False, indent=1)
     return '<script type="application/ld+json">\n' + data.replace('</', '<\\/') + '\n</script>'
@@ -92,7 +99,7 @@ def write_files(dist, domain, site, pages, page_url):
         f'Sitemap: {domain}/sitemap.xml\n')
 
     # sitemap.xml with hreflang pairs
-    prio = {'index': '1.0', 'services': '0.9', 'pricing': '0.9', 'contact': '0.8', 'legal': '0.2'}
+    prio = {'index': '1.0', 'services': '0.9', 'pricing': '0.9', 'trendyol': '0.9', 'cis': '0.9', 'packing': '0.8', 'contact': '0.8', 'legal': '0.2'}
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for lang in site:

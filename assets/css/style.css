@@ -560,3 +560,12 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-h
 }
 .map-link { margin-top: 14px; font-size: 14px; }
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Target pages ---------- */
+.answer-lead strong { color: var(--text); font-weight: 700; }
+.card-link { margin-top: 18px; }
+.answer-src { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.faq-list .answer p + p { margin-top: 10px; }
+.pl-plain { padding-left: 0; }
+.cards-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 640px) { .cards-2 { grid-template-columns: 1fr; } }

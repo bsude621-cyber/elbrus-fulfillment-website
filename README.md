@@ -9,6 +9,9 @@ Statik site (HTML/CSS/JS). Türkçe sayfalar `tr/`, Rusça sayfalar `ru/` altın
 | index.html (Ana sayfa) | index.html |
 | hizmetler.html | uslugi.html |
 | nasil-calisir.html | kak-eto-rabotaet.html |
+| trendyol-fulfillment.html | fulfilment-trendyol.html |
+| pazaryeri-paketleme.html | upakovka-dlya-marketpleysov.html |
+| rusya-bdt-saticilari.html | prodazhi-v-turtsii.html |
 | kimler-icin.html | dlya-kogo.html |
 | hakkimizda.html | o-kompanii.html |
 | tarifeler.html | tarify.html |
@@ -55,6 +58,7 @@ Yeni kullanıcı eklemek: e-postasını `PANEL_EMAILS`'e ekleyin; kişi panelde 
 
 - Sayfa düzeni: `_src/{tr,ru}/header.html`, `footer.html`, `sections/*.html` (içerik `{{ dosya.alan }}` şablonlarıyla gelir)
 - Sayfa listesi, başlıklar, açıklamalar: `_src/build.py`
+- Trendyol, paketleme ve Rusya/BDT sayfalarının metinleri: `_src/landing.json` (şablon: `_src/landing_render.py`). Örnek fiyat hesabı `content/fiyatlar.json` üzerinden otomatik hesaplanır
 - İçerik şablon motoru: `_src/content_render.py`
 
 Yerelde:

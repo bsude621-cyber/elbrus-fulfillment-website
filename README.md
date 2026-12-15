@@ -2,6 +2,8 @@
 
 Statik site (HTML/CSS/JS). Türkçe sayfalar `tr/`, Rusça sayfalar `ru/` altında; kök `index.html` tarayıcı diline göre yönlendirir.
 
+**SEO / AEO / GEO durumu ve yapılacaklar:** [docs/SEO.md](docs/SEO.md)
+
 ## Sayfalar
 
 | TR | RU |

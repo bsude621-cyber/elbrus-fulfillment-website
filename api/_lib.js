@@ -13,16 +13,19 @@ export const CFG = {
   secret: process.env.SESSION_SECRET || (process.env.GITHUB_TOKEN
     ? crypto.createHash('sha256').update('elbrus-panel-session:' + process.env.GITHUB_TOKEN).digest('hex') : ''),
   siteUrl: (process.env.SITE_URL || 'https://elbrus-fl.com').replace(/\/$/, ''),
+  emails: (process.env.PANEL_EMAILS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
   dev: process.env.PANEL_DEV === '1',
 };
 export const MAX_FAILS = 3;
 export const LOCK_MS = 10 * 60 * 1000;
 export const SESSION_MS = 8 * 60 * 60 * 1000;
+export const RESET_MS = 60 * 60 * 1000;
 export const CONTENT_FILES = ['iletisim', 'fiyatlar', 'sss', 'anasayfa', 'rakamlar', 'hizmetler', 'kimler-icin', 'hakkimizda'];
 
 export function configProblem() {
   if (!CFG.token) return 'GITHUB_TOKEN ayarlanmamış.';
   if (!CFG.secret || CFG.secret.length < 32) return 'SESSION_SECRET ayarlanmamış.';
+  if (!CFG.emails.length) return 'PANEL_EMAILS ayarlanmamış.';
   return null;
 }
 
@@ -117,8 +120,8 @@ export const randomId = () => crypto.randomBytes(18).toString('base64url');
 
 // ---------------------------------------------------------------- session cookie
 const COOKIE = 'elbrus_panel';
-export function sessionCookie(user, ver) {
-  const tok = sign({ e: user, v: ver, x: Date.now() + SESSION_MS });
+export function sessionCookie(email, ver) {
+  const tok = sign({ e: email, v: ver, x: Date.now() + SESSION_MS });
   return `${COOKIE}=${tok}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_MS / 1000}`;
 }
 export const clearCookie = `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
@@ -126,10 +129,10 @@ export const clearCookie = `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Stric
 export async function requireUser(req) {
   const raw = String(req.headers.cookie || '').split(/;\s*/).find(c => c.startsWith(COOKIE + '='));
   const data = raw && unsign(raw.slice(COOKIE.length + 1));
-  if (!data || data.x < Date.now()) throw new HttpError(401, 'Oturum süresi doldu, lütfen tekrar giriş yapın.');
+  if (!data || data.x < Date.now() || !CFG.emails.includes(data.e)) throw new HttpError(401, 'Oturum süresi doldu, lütfen tekrar giriş yapın.');
   const state = await loadState();
   const u = state.users[data.e];
-  if (!u || !u.hash || (u.ver || 0) !== data.v) throw new HttpError(401, 'Oturum süresi doldu, lütfen tekrar giriş yapın.');
+  if (!u || (u.ver || 0) !== data.v) throw new HttpError(401, 'Oturum süresi doldu, lütfen tekrar giriş yapın.');
   return data.e;
 }
 

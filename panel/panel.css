@@ -111,3 +111,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pw-dialog h2 { margin: 0 0 4px; font-size: 20px; }
 .pw-dialog select { height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit; }
 .pw-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.pw-result { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px; border: 1px dashed var(--green); border-radius: 10px; background: var(--green-soft); }
+.pw-result code { font-size: 20px; font-weight: 800; letter-spacing: .06em; user-select: all; }
+#pw-own { gap: 14px; }

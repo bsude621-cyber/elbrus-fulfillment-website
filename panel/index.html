@@ -32,14 +32,22 @@
     <form id="pw-form" class="view" novalidate>
       <h2 id="pw-title">Şifre değiştir</h2>
       <label id="pw-user-wrap" hidden>Kimin şifresi?<select name="user"></select></label>
-      <label>Mevcut şifreniz<input type="password" name="current" autocomplete="current-password" required></label>
-      <label>Yeni şifre<input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
-      <label>Yeni şifre (tekrar)<input type="password" name="password2" autocomplete="new-password" minlength="6" required></label>
-      <p class="note">En az 6 karakter. Değiştirince bu hesap diğer cihazlarda oturumu kapatır.</p>
+      <div id="pw-own" class="view">
+        <label>Mevcut şifreniz<input type="password" name="current" autocomplete="current-password" required></label>
+        <label>Yeni şifre<input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
+        <label>Yeni şifre (tekrar)<input type="password" name="password2" autocomplete="new-password" minlength="6" required></label>
+        <p class="note">En az 6 karakter. Değiştirince bu hesap diğer cihazlarda oturumu kapatır.</p>
+      </div>
+      <p id="pw-reset-note" class="note" hidden>"Yeni şifre oluştur"a basınca sistem otomatik bir şifre üretir. Bu şifreyi kullanıcıya iletin; kullanıcı girdikten sonra isterse kendi şifresini belirleyebilir.</p>
+      <div id="pw-result" class="pw-result" hidden>
+        <span class="note">Yeni şifre:</span>
+        <code id="pw-new"></code>
+        <button class="btn ghost small" type="button" id="pw-copy">Kopyala</button>
+      </div>
       <div class="msg" role="alert"></div>
       <div class="pw-actions">
         <button class="btn ghost" type="button" id="pw-cancel">Vazgeç</button>
-        <button class="btn primary" type="submit">Kaydet</button>
+        <button class="btn primary" type="submit" id="pw-submit">Kaydet</button>
       </div>
     </form>
   </dialog>

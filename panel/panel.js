@@ -74,37 +74,6 @@ forms.login.addEventListener('submit', async e => {
   f.password.focus();
 });
 
-// ---------------------------------------------------------------- password change
-const pwDialog = $('#pw-dialog'), pwForm = $('#pw-form');
-$('#pw-open').addEventListener('click', async () => {
-  pwForm.reset(); msg(pwForm, '');
-  const r = await call('me');
-  if (r.status === 401) return showView('login');
-  const sel = pwForm.user, wrap = $('#pw-user-wrap');
-  const me = r.data.user, users = r.data.users || [me];
-  sel.replaceChildren(...users.map(u => h('option', { value: u }, u === me ? `${u} (ben)` : u)));
-  sel.value = me;
-  wrap.hidden = !r.data.admin || users.length < 2;
-  pwDialog.showModal();
-  pwForm.current.focus();
-});
-$('#pw-cancel').addEventListener('click', () => pwDialog.close());
-pwForm.addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = pwForm, btn = f.querySelector('button[type=submit]');
-  if (!f.current.value) return msg(f, 'Mevcut şifrenizi yazın.');
-  if (f.password.value.length < 6) return msg(f, 'Yeni şifre en az 6 karakter olmalı.');
-  if (f.password.value !== f.password2.value) return msg(f, 'Yeni şifreler aynı değil.');
-  btn.disabled = true; msg(f, '');
-  const r = await call('password', { method: 'POST', body: { current: f.current.value, password: f.password.value, user: f.user.value } });
-  btn.disabled = false;
-  if (r.status === 401) { pwDialog.close(); return showView('login'); }
-  if (!r.ok) return msg(f, r.data.error || 'Şifre değiştirilemedi.');
-  f.reset();
-  msg(f, `✓ ${r.data.user} kullanıcısının şifresi değiştirildi.`, 'ok');
-  setTimeout(() => pwDialog.close(), 1500);
-});
-
 $('#logout').addEventListener('click', async () => {
   if (dirty && !confirm('Kaydedilmemiş değişiklikler var. Yine de çıkılsın mı?')) return;
   dirty = false;

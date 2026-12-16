@@ -39,7 +39,7 @@ Sık değişen bilgiler `content/*.json` dosyalarındadır ve **/panel** adresin
 Nasıl çalışır:
 
 - `panel/` — arayüz (kullanıcı adı + şifre ile giriş, içerik formları). Hangi alanların düzenlenebildiği `panel/schema.js` içindedir.
-- `api/` — Vercel sunucu fonksiyonları: `login`, `logout`, `me`, `content`, `upload`, `status`, `contact` (sitedeki iletişim formu).
+- `api/` — Vercel sunucu fonksiyonları: `login`, `logout`, `me`, `password` (şifre değiştirme), `content`, `upload`, `status`, `contact` (sitedeki iletişim formu).
 - "Kaydet ve yayınla" → GitHub'a commit → Vercel siteyi `python3 _src/build.py` ile yeniden üretir (1–2 dk).
 - Kullanıcılar (kullanıcı adı + şifre özeti) ve hatalı giriş kilitleri GitHub repo değişkeni `PANEL_STATE` içinde tutulur (ayrı veritabanı yok). İletişim formunun gideceği adres repo değişkeni `CONTACT_TO`.
 - 3 hatalı girişte (e-posta ve IP bazında) 10 dakika kilit. Şifre sıfırlama bağlantısı 1 saat geçerli, tek kullanımlık.
@@ -53,7 +53,7 @@ Vercel ortam değişkenleri:
 | `SMTP_USER`, `SMTP_PASS` | İletişim formu e-postalarını gönderen Gmail adresi ve uygulama şifresi. `SMTP_HOST` (varsayılan smtp.gmail.com), `SMTP_PORT` (465), `MAIL_FROM` isteğe bağlı |
 | `SITE_URL` | (isteğe bağlı) Sıfırlama bağlantısındaki site adresi; varsayılan https://elbrus-fl.com |
 
-Kullanıcı eklemek veya şifre değiştirmek: `PANEL_STATE` içindeki `users` kaydı `api/_lib.js` içindeki `hashPassword` ile üretilen özetle güncellenir (site yöneticisi yapar).
+Şifre değiştirmek: panelde sağ üstteki "Şifre değiştir". `role: "admin"` olan kullanıcı (karner) diğer kullanıcıların şifresini de belirleyebilir. Yeni kullanıcı eklemek: `PANEL_STATE` içindeki `users` kaydına `hashPassword` ile üretilen özetle eklenir (site yöneticisi yapar).
 
 ## Geliştirme
 

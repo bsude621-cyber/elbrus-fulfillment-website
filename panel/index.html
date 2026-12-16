@@ -27,6 +27,23 @@
     </div>
   </main>
 
+  <!-- şifre değiştirme -->
+  <dialog id="pw-dialog" class="pw-dialog" aria-labelledby="pw-title">
+    <form id="pw-form" class="view" novalidate>
+      <h2 id="pw-title">Şifre değiştir</h2>
+      <label id="pw-user-wrap" hidden>Kimin şifresi?<select name="user"></select></label>
+      <label>Mevcut şifreniz<input type="password" name="current" autocomplete="current-password" required></label>
+      <label>Yeni şifre<input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
+      <label>Yeni şifre (tekrar)<input type="password" name="password2" autocomplete="new-password" minlength="6" required></label>
+      <p class="note">En az 6 karakter. Değiştirince bu hesap diğer cihazlarda oturumu kapatır.</p>
+      <div class="msg" role="alert"></div>
+      <div class="pw-actions">
+        <button class="btn ghost" type="button" id="pw-cancel">Vazgeç</button>
+        <button class="btn primary" type="submit">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- panel -->
   <div id="app" class="app" hidden>
     <header class="topbar">
@@ -35,6 +52,7 @@
       <span class="spacer"></span>
       <a class="btn ghost" href="/" target="_blank" rel="noopener">Siteyi görüntüle ↗</a>
       <span class="who" id="who"></span>
+      <button class="btn ghost" id="pw-open" type="button">Şifre değiştir</button>
       <button class="btn ghost" id="logout" type="button">Çıkış</button>
     </header>
     <div class="layout">

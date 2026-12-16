@@ -1,6 +1,8 @@
-import { SECTIONS } from './schema.js';
+import { SECTIONS, RU } from './schema.js';
 
 const $ = (s, el = document) => el.querySelector(s);
+// Turkish title + its Russian translation next to it (from schema.js RU)
+const tr_ru = text => RU[text] ? [text, h('span', { class: 'ru', lang: 'ru' }, ' / ' + RU[text])] : [text];
 const h = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -172,7 +174,7 @@ function startApp(email) {
   app.hidden = false;
   $('#who').textContent = email;
   const nav = $('#sidenav');
-  nav.replaceChildren(...SECTIONS.map(s => h('button', { type: 'button', 'data-file': s.file, onclick: () => openSection(s) }, s.title)));
+  nav.replaceChildren(...SECTIONS.map(s => h('button', { type: 'button', 'data-file': s.file, onclick: () => openSection(s) }, ...tr_ru(s.title))));
   openSection(SECTIONS[0]);
 }
 
@@ -180,7 +182,7 @@ async function openSection(sec) {
   if (dirty && !confirm('Kaydedilmemiş değişiklikler var. Bu bölümden çıkılsın mı?')) return;
   current = sec;
   document.querySelectorAll('#sidenav button').forEach(b => b.setAttribute('aria-current', b.dataset.file === sec.file ? 'true' : 'false'));
-  $('#sec-title').textContent = sec.title;
+  $('#sec-title').replaceChildren(...tr_ru(sec.title));
   $('#sec-help').textContent = sec.help || '';
   const form = $('#editor-form');
   summaries.length = 0;
@@ -217,7 +219,7 @@ function inputFor(f, obj, key) {
 }
 
 function label(f) {
-  return h('div', { class: 'lbl' }, f.label, f.optional ? h('span', { class: 'opt' }, '(isteğe bağlı)') : null);
+  return h('div', { class: 'lbl' }, h('span', {}, ...tr_ru(f.label)), f.optional ? h('span', { class: 'opt' }, '(isteğe bağlı / необязательно)') : null);
 }
 
 function renderField(f, obj) {
@@ -237,7 +239,7 @@ function renderField(f, obj) {
     }
     case 'boolean':
       return h('div', { class: 'field' }, h('label', { class: 'check' },
-        h('input', { type: 'checkbox', checked: !!obj[f.name], onchange: e => { obj[f.name] = e.target.checked; markDirty(); } }), f.label));
+        h('input', { type: 'checkbox', checked: !!obj[f.name], onchange: e => { obj[f.name] = e.target.checked; markDirty(); } }), ...tr_ru(f.label)));
     case 'image': return renderImage(f, obj);
     case 'strings': return renderStrings(f, obj);
     case 'list': return renderList(f, obj);

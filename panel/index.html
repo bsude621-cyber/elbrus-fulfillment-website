@@ -19,10 +19,10 @@
       <p class="auth-sub">Site Yönetim Paneli</p>
 
       <form id="login-form" class="view" novalidate>
-        <label>Kullanıcı adı<input type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
-        <label>Şifre<input type="password" name="password" autocomplete="current-password" required></label>
+        <label>Kullanıcı adı / Имя пользователя<input type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+        <label>Şifre / Пароль<input type="password" name="password" autocomplete="current-password" required></label>
         <div class="msg" role="alert"></div>
-        <button class="btn primary" type="submit">Giriş yap</button>
+        <button class="btn primary" type="submit">Giriş yap / Войти</button>
       </form>
     </div>
   </main>
@@ -30,24 +30,24 @@
   <!-- şifre değiştirme -->
   <dialog id="pw-dialog" class="pw-dialog" aria-labelledby="pw-title">
     <form id="pw-form" class="view" novalidate>
-      <h2 id="pw-title">Şifre değiştir</h2>
-      <label id="pw-user-wrap" hidden>Kimin şifresi?<select name="user"></select></label>
+      <h2 id="pw-title">Şifre değiştir / Сменить пароль</h2>
+      <label id="pw-user-wrap" hidden>Kimin şifresi? / Чей пароль?<select name="user"></select></label>
       <div id="pw-own" class="view">
-        <label>Mevcut şifreniz<input type="password" name="current" autocomplete="current-password" required></label>
-        <label>Yeni şifre<input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
-        <label>Yeni şifre (tekrar)<input type="password" name="password2" autocomplete="new-password" minlength="6" required></label>
+        <label>Mevcut şifreniz / Текущий пароль<input type="password" name="current" autocomplete="current-password" required></label>
+        <label>Yeni şifre / Новый пароль<input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
+        <label>Yeni şifre (tekrar) / Новый пароль (ещё раз)<input type="password" name="password2" autocomplete="new-password" minlength="6" required></label>
         <p class="note">En az 6 karakter. Değiştirince bu hesap diğer cihazlarda oturumu kapatır.</p>
       </div>
       <p id="pw-reset-note" class="note" hidden>"Yeni şifre oluştur"a basınca sistem otomatik bir şifre üretir. Bu şifreyi kullanıcıya iletin; kullanıcı girdikten sonra isterse kendi şifresini belirleyebilir.</p>
       <div id="pw-result" class="pw-result" hidden>
-        <span class="note">Yeni şifre:</span>
+        <span class="note">Yeni şifre: / Новый пароль:</span>
         <code id="pw-new"></code>
-        <button class="btn ghost small" type="button" id="pw-copy">Kopyala</button>
+        <button class="btn ghost small" type="button" id="pw-copy">Kopyala / Копировать</button>
       </div>
       <div class="msg" role="alert"></div>
       <div class="pw-actions">
-        <button class="btn ghost" type="button" id="pw-cancel">Vazgeç</button>
-        <button class="btn primary" type="submit" id="pw-submit">Kaydet</button>
+        <button class="btn ghost" type="button" id="pw-cancel">Vazgeç / Отмена</button>
+        <button class="btn primary" type="submit" id="pw-submit">Kaydet / Сохранить</button>
       </div>
     </form>
   </dialog>
@@ -58,10 +58,10 @@
       <img class="top-logo" src="/assets/img/logo-dark.png" alt="ELBRUS" width="720" height="264">
       <span class="top-title">Site Yönetim Paneli</span>
       <span class="spacer"></span>
-      <a class="btn ghost" href="/" target="_blank" rel="noopener">Siteyi görüntüle ↗</a>
+      <a class="btn ghost" href="/" target="_blank" rel="noopener">Siteyi görüntüle / Открыть сайт ↗</a>
       <span class="who" id="who"></span>
-      <button class="btn ghost" id="pw-open" type="button">Şifre değiştir</button>
-      <button class="btn ghost" id="logout" type="button">Çıkış</button>
+      <button class="btn ghost" id="pw-open" type="button">Şifre değiştir / Сменить пароль</button>
+      <button class="btn ghost" id="logout" type="button">Çıkış / Выйти</button>
     </header>
     <div class="layout">
       <nav class="sidenav" id="sidenav" aria-label="Bölümler"></nav>
@@ -77,8 +77,8 @@
     </div>
     <footer class="savebar">
       <span id="save-status" class="save-status">Değişiklik yok</span>
-      <button class="btn ghost" id="discard" type="button" disabled>Değişiklikleri geri al</button>
-      <button class="btn primary" id="save" type="button" disabled>Kaydet ve yayınla</button>
+      <button class="btn ghost" id="discard" type="button" disabled>Değişiklikleri geri al / Отменить изменения</button>
+      <button class="btn primary" id="save" type="button" disabled>Kaydet ve yayınla / Сохранить и опубликовать</button>
     </footer>
   </div>
 

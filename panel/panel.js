@@ -2,6 +2,7 @@ import { SECTIONS, RU } from './schema.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 // Turkish title + its Russian translation next to it (from schema.js RU)
+const B = t => RU[t] ? `${t} / ${RU[t]}` : t; // button text: 'Türkçe / Русский'
 const tr_ru = text => RU[text] ? [text, h('span', { class: 'ru', lang: 'ru' }, ' / ' + RU[text])] : [text];
 const h = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
@@ -84,8 +85,8 @@ function pwMode() {
   $('#pw-own').hidden = !own;
   $('#pw-reset-note').hidden = own;
   $('#pw-result').hidden = true;
-  $('#pw-submit').textContent = own ? 'Kaydet' : 'Yeni şifre oluştur';
-  $('#pw-cancel').textContent = 'Vazgeç';
+  $('#pw-submit').textContent = B(own ? 'Kaydet' : 'Yeni şifre oluştur');
+  $('#pw-cancel').textContent = B('Vazgeç');
   msg(pwForm, '');
 }
 $('#pw-open').addEventListener('click', async () => {
@@ -105,8 +106,8 @@ $('#pw-open').addEventListener('click', async () => {
 pwForm.user.addEventListener('change', pwMode);
 $('#pw-cancel').addEventListener('click', () => pwDialog.close());
 $('#pw-copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($('#pw-new').textContent); $('#pw-copy').textContent = 'Kopyalandı ✓'; }
-  catch { $('#pw-copy').textContent = 'Elle kopyalayın'; }
+  try { await navigator.clipboard.writeText($('#pw-new').textContent); $('#pw-copy').textContent = B('Kopyalandı ✓'); }
+  catch { $('#pw-copy').textContent = B('Elle kopyalayın'); }
 });
 pwForm.addEventListener('submit', async e => {
   e.preventDefault();
@@ -133,9 +134,9 @@ pwForm.addEventListener('submit', async e => {
     return setTimeout(() => pwDialog.close(), 1500);
   }
   $('#pw-new').textContent = r.data.password;
-  $('#pw-copy').textContent = 'Kopyala';
+  $('#pw-copy').textContent = B('Kopyala');
   $('#pw-result').hidden = false;
-  $('#pw-cancel').textContent = 'Kapat';
+  $('#pw-cancel').textContent = B('Kapat');
   msg(f, `✓ ${r.data.user} kullanıcısının şifresi sıfırlandı. Bu şifre bir daha gösterilmeyecek; şimdi kopyalayın.`, 'ok');
 });
 
@@ -268,14 +269,14 @@ function renderImage(f, obj) {
   } });
   return h('div', { class: 'field' }, label(f),
     h('div', { class: 'img-field' }, img, h('div', {}, path,
-      h('button', { type: 'button', class: 'btn ghost small', onclick: () => file.click() }, 'Görsel değiştir'), file)),
+      h('button', { type: 'button', class: 'btn ghost small', onclick: () => file.click() }, B('Görsel değiştir')), file)),
     status);
 }
 
 const moveBtns = (arr, i, rerender) => [
-  h('button', { type: 'button', class: 'btn ghost small', title: 'Yukarı taşı', disabled: i === 0, onclick: e => { e.stopPropagation(); [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; rerender(); markDirty(); } }, '↑'),
-  h('button', { type: 'button', class: 'btn ghost small', title: 'Aşağı taşı', disabled: i === arr.length - 1, onclick: e => { e.stopPropagation(); [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; rerender(); markDirty(); } }, '↓'),
-  h('button', { type: 'button', class: 'btn ghost small danger', title: 'Sil', onclick: e => { e.stopPropagation(); if (confirm('Bu öğe silinsin mi?')) { arr.splice(i, 1); rerender(); markDirty(); } } }, 'Sil'),
+  h('button', { type: 'button', class: 'btn ghost small', title: B('Yukarı taşı'), disabled: i === 0, onclick: e => { e.stopPropagation(); [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; rerender(); markDirty(); } }, '↑'),
+  h('button', { type: 'button', class: 'btn ghost small', title: B('Aşağı taşı'), disabled: i === arr.length - 1, onclick: e => { e.stopPropagation(); [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; rerender(); markDirty(); } }, '↓'),
+  h('button', { type: 'button', class: 'btn ghost small danger', title: B('Sil'), onclick: e => { e.stopPropagation(); if (confirm('Bu öğe silinsin mi?')) { arr.splice(i, 1); rerender(); markDirty(); } } }, B('Sil')),
 ];
 
 function renderStrings(f, obj) {
@@ -289,7 +290,7 @@ function renderStrings(f, obj) {
   }));
   rerender();
   return h('div', { class: 'field' }, label(f), box,
-    h('button', { type: 'button', class: 'btn ghost small add', onclick: () => { arr.push(''); rerender(); markDirty(); box.lastChild?.querySelector('input,textarea')?.focus(); } }, '+ Ekle'));
+    h('button', { type: 'button', class: 'btn ghost small add', onclick: () => { arr.push(''); rerender(); markDirty(); box.lastChild?.querySelector('input,textarea')?.focus(); } }, '+ ' + B('Ekle')));
 }
 
 const summaries = [];
@@ -321,7 +322,7 @@ function renderList(f, obj) {
       f.fields.forEach(x => { if (x.type === 'boolean') item[x.name] = false; if (x.type === 'list' || x.type === 'strings') item[x.name] = []; });
       arr.push(item); openSet.add(item); rerender(); markDirty();
       box.lastChild?.querySelector('input,textarea')?.focus();
-    } }, '+ ' + (f.addLabel || 'Ekle')));
+    } }, '+ ' + B(f.addLabel || 'Ekle')));
 }
 
 // ---------------------------------------------------------------- save

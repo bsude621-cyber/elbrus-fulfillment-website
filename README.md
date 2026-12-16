@@ -38,10 +38,10 @@ Sık değişen bilgiler `content/*.json` dosyalarındadır ve **/panel** adresin
 
 Nasıl çalışır:
 
-- `panel/` — arayüz (giriş, şifremi unuttum, şifre belirleme, içerik formları). Hangi alanların düzenlenebildiği `panel/schema.js` içindedir.
-- `api/` — Vercel sunucu fonksiyonları: `login`, `logout`, `me`, `forgot`, `reset`, `content`, `upload`, `status`.
+- `panel/` — arayüz (kullanıcı adı + şifre ile giriş, içerik formları). Hangi alanların düzenlenebildiği `panel/schema.js` içindedir.
+- `api/` — Vercel sunucu fonksiyonları: `login`, `logout`, `me`, `password` (şifre değiştirme), `content`, `upload`, `status`, `contact` (sitedeki iletişim formu).
 - "Kaydet ve yayınla" → GitHub'a commit → Vercel siteyi `python3 _src/build.py` ile yeniden üretir (1–2 dk).
-- Şifre özetleri, hatalı giriş kilitleri ve şifre sıfırlama kodları GitHub repo değişkeni `PANEL_STATE` içinde tutulur (ayrı veritabanı yok).
+- Kullanıcılar (kullanıcı adı + şifre özeti) ve hatalı giriş kilitleri GitHub repo değişkeni `PANEL_STATE` içinde tutulur (ayrı veritabanı yok). İletişim formunun gideceği adres repo değişkeni `CONTACT_TO`.
 - 3 hatalı girişte (e-posta ve IP bazında) 10 dakika kilit. Şifre sıfırlama bağlantısı 1 saat geçerli, tek kullanımlık.
 
 Vercel ortam değişkenleri:
@@ -50,11 +50,10 @@ Vercel ortam değişkenleri:
 |---|---|
 | `GITHUB_TOKEN` | Sadece bu repo için fine-grained token: **Contents** ve **Variables** → Read and write |
 | `SESSION_SECRET` | İsteğe bağlı. Verilmezse oturum anahtarı `GITHUB_TOKEN`'dan türetilir |
-| `PANEL_EMAILS` | Panele girebilecek e-postalar, virgülle ayrılmış |
-| `SMTP_USER`, `SMTP_PASS` | Şifre sıfırlama e-postasını gönderen Gmail adresi ve uygulama şifresi. `SMTP_HOST` (varsayılan smtp.gmail.com), `SMTP_PORT` (465), `MAIL_FROM` isteğe bağlı |
+| `SMTP_USER`, `SMTP_PASS` | İletişim formu e-postalarını gönderen Gmail adresi ve uygulama şifresi. `SMTP_HOST` (varsayılan smtp.gmail.com), `SMTP_PORT` (465), `MAIL_FROM` isteğe bağlı |
 | `SITE_URL` | (isteğe bağlı) Sıfırlama bağlantısındaki site adresi; varsayılan https://elbrus-fl.com |
 
-Yeni kullanıcı eklemek: e-postasını `PANEL_EMAILS`'e ekleyin; kişi panelde "Şifremi unuttum / ilk kez şifre oluştur" ile kendi şifresini belirler.
+Şifre değiştirmek: panelde sağ üstteki "Şifre değiştir". `role: "admin"` olan kullanıcı (karner) diğer kullanıcıların şifresini de belirleyebilir. Yeni kullanıcı eklemek: `PANEL_STATE` içindeki `users` kaydına `hashPassword` ile üretilen özetle eklenir (site yöneticisi yapar).
 
 ## Geliştirme
 

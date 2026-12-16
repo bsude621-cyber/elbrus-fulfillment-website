@@ -27,8 +27,7 @@ async function call(path, opts = {}) {
 
 // ================================================================ auth screens
 const auth = $('#auth'), app = $('#app');
-const forms = { login: $('#login-form'), forgot: $('#forgot-form'), reset: $('#reset-form') };
-let resetToken = null;
+const forms = { login: $('#login-form') };
 
 function showView(name) {
   $('#boot').hidden = true;
@@ -43,12 +42,6 @@ function msg(form, text, kind = 'err') {
   m.textContent = text || '';
   m.className = 'msg ' + (text ? kind : '');
 }
-document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
-  msg(forms[b.dataset.go], '');
-  if (b.dataset.go === 'login') history.replaceState(null, '', '/panel/');
-  showView(b.dataset.go);
-}));
-
 let lockTimer = null;
 function lockCountdown(form, seconds) {
   const btn = form.querySelector('button[type=submit]');
@@ -67,12 +60,12 @@ function lockCountdown(form, seconds) {
 forms.login.addEventListener('submit', async e => {
   e.preventDefault();
   const f = forms.login, btn = f.querySelector('button[type=submit]');
-  const email = f.email.value.trim(), password = f.password.value;
-  if (!email || !password) return msg(f, 'E-posta ve şifrenizi yazın.');
+  const username = f.username.value.trim(), password = f.password.value;
+  if (!username || !password) return msg(f, 'Kullanıcı adınızı ve şifrenizi yazın.');
   btn.disabled = true; msg(f, '');
-  const r = await call('login', { method: 'POST', body: { email, password } });
+  const r = await call('login', { method: 'POST', body: { username, password } });
   btn.disabled = false;
-  if (r.ok) { f.password.value = ''; return startApp(r.data.email); }
+  if (r.ok) { f.password.value = ''; return startApp(r.data.user); }
   if (r.status === 429 && r.data.retryAfter) return lockCountdown(f, r.data.retryAfter);
   let t = r.data.error || 'Giriş yapılamadı.';
   if (r.data.attemptsLeft !== undefined) t += ` Kalan deneme hakkı: ${r.data.attemptsLeft}.`;
@@ -81,29 +74,35 @@ forms.login.addEventListener('submit', async e => {
   f.password.focus();
 });
 
-forms.forgot.addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = forms.forgot, btn = f.querySelector('button[type=submit]');
-  const email = f.email.value.trim();
-  if (!email) return msg(f, 'E-posta adresinizi yazın.');
-  btn.disabled = true;
-  const r = await call('forgot', { method: 'POST', body: { email } });
-  btn.disabled = false;
-  msg(f, r.ok ? r.data.message : (r.data.error || 'Gönderilemedi.'), r.ok ? 'ok' : 'err');
+// ---------------------------------------------------------------- password change
+const pwDialog = $('#pw-dialog'), pwForm = $('#pw-form');
+$('#pw-open').addEventListener('click', async () => {
+  pwForm.reset(); msg(pwForm, '');
+  const r = await call('me');
+  if (r.status === 401) return showView('login');
+  const sel = pwForm.user, wrap = $('#pw-user-wrap');
+  const me = r.data.user, users = r.data.users || [me];
+  sel.replaceChildren(...users.map(u => h('option', { value: u }, u === me ? `${u} (ben)` : u)));
+  sel.value = me;
+  wrap.hidden = !r.data.admin || users.length < 2;
+  pwDialog.showModal();
+  pwForm.current.focus();
 });
-
-forms.reset.addEventListener('submit', async e => {
+$('#pw-cancel').addEventListener('click', () => pwDialog.close());
+pwForm.addEventListener('submit', async e => {
   e.preventDefault();
-  const f = forms.reset, btn = f.querySelector('button[type=submit]');
-  if (f.password.value.length < 8) return msg(f, 'Şifre en az 8 karakter olmalı.');
-  if (f.password.value !== f.password2.value) return msg(f, 'Şifreler aynı değil.');
-  btn.disabled = true;
-  const r = await call('reset', { method: 'POST', body: { token: resetToken, password: f.password.value } });
+  const f = pwForm, btn = f.querySelector('button[type=submit]');
+  if (!f.current.value) return msg(f, 'Mevcut şifrenizi yazın.');
+  if (f.password.value.length < 6) return msg(f, 'Yeni şifre en az 6 karakter olmalı.');
+  if (f.password.value !== f.password2.value) return msg(f, 'Yeni şifreler aynı değil.');
+  btn.disabled = true; msg(f, '');
+  const r = await call('password', { method: 'POST', body: { current: f.current.value, password: f.password.value, user: f.user.value } });
   btn.disabled = false;
-  if (!r.ok) return msg(f, r.data.error || 'Şifre kaydedilemedi.');
-  history.replaceState(null, '', '/panel/');
+  if (r.status === 401) { pwDialog.close(); return showView('login'); }
+  if (!r.ok) return msg(f, r.data.error || 'Şifre değiştirilemedi.');
   f.reset();
-  startApp(r.data.email);
+  msg(f, `✓ ${r.data.user} kullanıcısının şifresi değiştirildi.`, 'ok');
+  setTimeout(() => pwDialog.close(), 1500);
 });
 
 $('#logout').addEventListener('click', async () => {
@@ -340,10 +339,8 @@ function pollDeploy(commit) {
 
 // ---------------------------------------------------------------- boot
 (async () => {
-  const m = location.hash.match(/^#reset=(.+)$/);
-  if (m) { resetToken = decodeURIComponent(m[1]); return showView('reset'); }
   const r = await call('me');
-  if (r.ok) return startApp(r.data.email);
+  if (r.ok) return startApp(r.data.user);
   showView('login');
   if (r.status === 503) msg(forms.login, r.data.error);
 })();

@@ -1,25 +1,26 @@
-import { api, readJson, send, clientIp, loadState, saveState, checkPassword, sessionCookie, CFG, MAX_FAILS, LOCK_MS, HttpError } from './_lib.js';
+import { api, readJson, send, clientIp, loadState, saveState, checkPassword, sessionCookie, MAX_FAILS, LOCK_MS, HttpError } from './_lib.js';
 
-// POST {email, password}. 3 wrong attempts (per e-mail and per IP) -> locked for 10 minutes.
+// POST {username, password}. Accounts live in the PANEL_STATE repo variable (hashed passwords).
+// 3 wrong attempts (per username and per IP) -> locked for 10 minutes.
 export default api(['POST'], async (req, res) => {
-  const { email: rawEmail, password } = await readJson(req);
-  const email = String(rawEmail || '').trim().toLowerCase();
-  if (!email || !password) throw new HttpError(400, 'E-posta ve şifre gerekli.');
+  const { username: rawUser, password } = await readJson(req);
+  const username = String(rawUser || '').trim().toLowerCase();
+  if (!username || !password) throw new HttpError(400, 'Kullanıcı adı ve şifre gerekli.');
 
   const state = await loadState();
   const now = Date.now();
-  const keys = ['ip:' + clientIp(req), 'u:' + email];
+  const keys = ['ip:' + clientIp(req), 'u:' + username];
   const locked = keys.map(k => state.locks[k]).filter(l => l && l.until > now);
   if (locked.length) {
     const wait = Math.ceil((Math.max(...locked.map(l => l.until)) - now) / 1000);
     throw new HttpError(429, 'Çok fazla hatalı deneme. Lütfen biraz bekleyin.', { retryAfter: wait });
   }
 
-  const user = CFG.emails.includes(email) ? state.users[email] : null;
+  const user = Object.prototype.hasOwnProperty.call(state.users, username) ? state.users[username] : null;
   if (user && user.hash && checkPassword(String(password), user.hash)) {
     keys.forEach(k => delete state.locks[k]);
     await saveState(state);
-    return send(res, 200, { ok: true, email }, { 'Set-Cookie': sessionCookie(email, user.ver || 0) });
+    return send(res, 200, { ok: true, user: username }, { 'Set-Cookie': sessionCookie(username, user.ver || 0) });
   }
   if (!user) checkPassword(String(password), null); // same timing as a real check
 
@@ -35,5 +36,5 @@ export default api(['POST'], async (req, res) => {
   }
   await saveState(state);
   if (lockedNow) throw new HttpError(429, '3 kez hatalı giriş yapıldı. 10 dakika sonra tekrar deneyin.', { retryAfter: LOCK_MS / 1000 });
-  throw new HttpError(401, 'E-posta veya şifre hatalı.', { attemptsLeft: MAX_FAILS - worst });
+  throw new HttpError(401, 'Kullanıcı adı veya şifre hatalı.', { attemptsLeft: MAX_FAILS - worst });
 });

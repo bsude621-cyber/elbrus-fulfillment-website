@@ -12,38 +12,37 @@
   <link rel="stylesheet" href="/panel/panel.css">
 </head>
 <body>
-  <!-- giriş / şifre ekranları -->
+  <!-- giriş ekranı -->
   <main id="auth" class="auth" hidden>
     <div class="auth-card">
       <img class="auth-logo" src="/assets/img/logo-dark.png" alt="ELBRUS Fulfillment &amp; Logistics" width="720" height="264">
       <p class="auth-sub">Site Yönetim Paneli</p>
 
       <form id="login-form" class="view" novalidate>
-        <label>E-posta<input type="email" name="email" autocomplete="username" required></label>
+        <label>Kullanıcı adı<input type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
         <label>Şifre<input type="password" name="password" autocomplete="current-password" required></label>
         <div class="msg" role="alert"></div>
         <button class="btn primary" type="submit">Giriş yap</button>
-        <button class="link" type="button" data-go="forgot">Şifremi unuttum / ilk kez şifre oluştur</button>
-      </form>
-
-      <form id="forgot-form" class="view" novalidate hidden>
-        <p class="note">E-posta adresinizi yazın. Panele kayıtlıysa, şifrenizi belirlemeniz için bir bağlantı göndereceğiz.</p>
-        <label>E-posta<input type="email" name="email" autocomplete="username" required></label>
-        <div class="msg" role="alert"></div>
-        <button class="btn primary" type="submit">Bağlantı gönder</button>
-        <button class="link" type="button" data-go="login">← Girişe dön</button>
-      </form>
-
-      <form id="reset-form" class="view" novalidate hidden>
-        <p class="note">Yeni şifrenizi belirleyin (en az 8 karakter).</p>
-        <label>Yeni şifre<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
-        <label>Yeni şifre (tekrar)<input type="password" name="password2" autocomplete="new-password" minlength="8" required></label>
-        <div class="msg" role="alert"></div>
-        <button class="btn primary" type="submit">Şifreyi kaydet ve giriş yap</button>
-        <button class="link" type="button" data-go="login">← Girişe dön</button>
       </form>
     </div>
   </main>
+
+  <!-- şifre değiştirme -->
+  <dialog id="pw-dialog" class="pw-dialog" aria-labelledby="pw-title">
+    <form id="pw-form" class="view" novalidate>
+      <h2 id="pw-title">Şifre değiştir</h2>
+      <label id="pw-user-wrap" hidden>Kimin şifresi?<select name="user"></select></label>
+      <label>Mevcut şifreniz<input type="password" name="current" autocomplete="current-password" required></label>
+      <label>Yeni şifre<input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
+      <label>Yeni şifre (tekrar)<input type="password" name="password2" autocomplete="new-password" minlength="6" required></label>
+      <p class="note">En az 6 karakter. Değiştirince bu hesap diğer cihazlarda oturumu kapatır.</p>
+      <div class="msg" role="alert"></div>
+      <div class="pw-actions">
+        <button class="btn ghost" type="button" id="pw-cancel">Vazgeç</button>
+        <button class="btn primary" type="submit">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- panel -->
   <div id="app" class="app" hidden>
@@ -53,6 +52,7 @@
       <span class="spacer"></span>
       <a class="btn ghost" href="/" target="_blank" rel="noopener">Siteyi görüntüle ↗</a>
       <span class="who" id="who"></span>
+      <button class="btn ghost" id="pw-open" type="button">Şifre değiştir</button>
       <button class="btn ghost" id="logout" type="button">Çıkış</button>
     </header>
     <div class="layout">

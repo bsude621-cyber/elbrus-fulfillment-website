@@ -47,7 +47,7 @@ SITE = {
                             sections=['pricelist', 'pricing', 'cta']),
             'faq': dict(title="Fulfillment Hakkında Sıkça Sorulan Sorular | ELBRUS", desc="Kargo firmaları, aynı gün gönderim, iadeler, pazaryeri entegrasyonu ve fiyatlandırma: ELBRUS fulfillment hizmetleri hakkında merak edilenler.", h1='Sıkça Sorulan Sorular', lead='Çalışma koşulları, kargo, iadeler ve fiyatlandırma hakkında merak edilenler.',
                         sections=['faq', 'cta']),
-            'contact': dict(title="İletişim ve Fiyat Teklifi — ELBRUS Fulfillment, Mersin", desc="Fiyat teklifi alın: telefon, WhatsApp ve Telegram +90 534 882 65 27. Silifke, Mersin. Hafta içi 08:00–19:00, Cumartesi 09:00–14:00. Türkçe ve Rusça.", h1='İletişim', lead='Fiyat teklifi alın veya bize doğrudan ulaşın. Türkçe ve Rusça yanıt veriyoruz.',
+            'contact': dict(title="İletişim ve Fiyat Teklifi — ELBRUS Fulfillment, Mersin", desc="Fiyat teklifi alın: telefon, WhatsApp ve Telegram {{ iletisim.phone }}. Silifke, Mersin. Hafta içi 08:00–19:00, Cumartesi 09:00–14:00. Türkçe ve Rusça.", h1='İletişim', lead='Fiyat teklifi alın veya bize doğrudan ulaşın. Türkçe ve Rusça yanıt veriyoruz.',
                             sections=['contact']),
             'trendyol': dict(title="Trendyol Fulfillment: Depolama, Paketleme, Kargo | ELBRUS", desc="Trendyol siparişlerinizi depolayalım, paketleyelim ve 14:00'e kadar gelenleri aynı gün kargoya verelim. Minimum sipariş yok, Türkçe ve Rusça destek.", h1='Trendyol Fulfillment Hizmeti', lead='Trendyol siparişlerinizi hazırlıyor, paketliyor ve kargoya teslim ediyoruz.',
                              icon='i-bag', card='Trendyol siparişlerinin hazırlanması, paketlenmesi ve kargoya teslimi.', sections=['landing', 'related', 'cta']),
@@ -84,7 +84,7 @@ SITE = {
                             sections=['pricelist', 'pricing', 'cta']),
             'faq': dict(title='Частые вопросы о фулфилменте в Турции | ELBRUS', desc='Службы доставки, отгрузка в тот же день, возвраты, интеграция с маркетплейсами и стоимость — ответы на частые вопросы о фулфилменте ELBRUS.', h1='Частые вопросы', lead='Условия работы, доставка, возвраты и стоимость — ответы на популярные вопросы.',
                         sections=['faq', 'cta']),
-            'contact': dict(title='Контакты и расчёт стоимости — ELBRUS фулфилмент, Турция', desc='Получите расчёт: телефон, WhatsApp и Telegram +90 534 882 65 27. Силифке, Мерсин. Пн–Пт 08:00–19:00, Сб 09:00–14:00. Отвечаем на русском и турецком.', h1='Контакты', lead='Получите расчёт стоимости или свяжитесь с нами напрямую. Отвечаем на русском и турецком.',
+            'contact': dict(title='Контакты и расчёт стоимости — ELBRUS фулфилмент, Турция', desc='Получите расчёт: телефон, WhatsApp и Telegram {{ iletisim.phone }}. Силифке, Мерсин. Пн–Пт 08:00–19:00, Сб 09:00–14:00. Отвечаем на русском и турецком.', h1='Контакты', lead='Получите расчёт стоимости или свяжитесь с нами напрямую. Отвечаем на русском и турецком.',
                             sections=['contact']),
             'trendyol': dict(title='Фулфилмент для Trendyol: склад и упаковка в Турции | ELBRUS', desc='Храним товар, собираем и упаковываем заказы Trendyol. Заказы до 14:00 отгружаем в тот же день. Без минимального объёма, поддержка на русском языке.', h1='Фулфилмент для продавцов Trendyol', lead='Собираем, упаковываем и передаём в доставку заказы вашего магазина на Trendyol.',
                              icon='i-bag', card='Сборка, упаковка и отгрузка заказов вашего магазина на Trendyol.', sections=['landing', 'related', 'cta']),
@@ -249,6 +249,10 @@ def build_page(lang, key):
 
 def main():
     cr.load(CONTENT)
+    for lang in SITE:  # descriptions may use {{ dosya.alan }}, e.g. the phone number
+        for p in SITE[lang]['pages'].values():
+            if 'desc' in p:
+                p['desc'] = cr.render(p['desc'], lang)
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(DIST)

@@ -1,6 +1,9 @@
-import { SECTIONS } from './schema.js';
+import { SECTIONS, RU } from './schema.js';
 
 const $ = (s, el = document) => el.querySelector(s);
+// Turkish title + its Russian translation next to it (from schema.js RU)
+const B = t => RU[t] ? `${t} / ${RU[t]}` : t; // button text: 'Türkçe / Русский'
+const tr_ru = text => RU[text] ? [text, h('span', { class: 'ru', lang: 'ru' }, ' / ' + RU[text])] : [text];
 const h = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -27,8 +30,7 @@ async function call(path, opts = {}) {
 
 // ================================================================ auth screens
 const auth = $('#auth'), app = $('#app');
-const forms = { login: $('#login-form'), forgot: $('#forgot-form'), reset: $('#reset-form') };
-let resetToken = null;
+const forms = { login: $('#login-form') };
 
 function showView(name) {
   $('#boot').hidden = true;
@@ -43,12 +45,6 @@ function msg(form, text, kind = 'err') {
   m.textContent = text || '';
   m.className = 'msg ' + (text ? kind : '');
 }
-document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
-  msg(forms[b.dataset.go], '');
-  if (b.dataset.go === 'login') history.replaceState(null, '', '/panel/');
-  showView(b.dataset.go);
-}));
-
 let lockTimer = null;
 function lockCountdown(form, seconds) {
   const btn = form.querySelector('button[type=submit]');
@@ -67,12 +63,12 @@ function lockCountdown(form, seconds) {
 forms.login.addEventListener('submit', async e => {
   e.preventDefault();
   const f = forms.login, btn = f.querySelector('button[type=submit]');
-  const email = f.email.value.trim(), password = f.password.value;
-  if (!email || !password) return msg(f, 'E-posta ve şifrenizi yazın.');
+  const username = f.username.value.trim(), password = f.password.value;
+  if (!username || !password) return msg(f, 'Kullanıcı adınızı ve şifrenizi yazın.');
   btn.disabled = true; msg(f, '');
-  const r = await call('login', { method: 'POST', body: { email, password } });
+  const r = await call('login', { method: 'POST', body: { username, password } });
   btn.disabled = false;
-  if (r.ok) { f.password.value = ''; return startApp(r.data.email); }
+  if (r.ok) { f.password.value = ''; return startApp(r.data.user); }
   if (r.status === 429 && r.data.retryAfter) return lockCountdown(f, r.data.retryAfter);
   let t = r.data.error || 'Giriş yapılamadı.';
   if (r.data.attemptsLeft !== undefined) t += ` Kalan deneme hakkı: ${r.data.attemptsLeft}.`;
@@ -81,29 +77,67 @@ forms.login.addEventListener('submit', async e => {
   f.password.focus();
 });
 
-forms.forgot.addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = forms.forgot, btn = f.querySelector('button[type=submit]');
-  const email = f.email.value.trim();
-  if (!email) return msg(f, 'E-posta adresinizi yazın.');
-  btn.disabled = true;
-  const r = await call('forgot', { method: 'POST', body: { email } });
-  btn.disabled = false;
-  msg(f, r.ok ? r.data.message : (r.data.error || 'Gönderilemedi.'), r.ok ? 'ok' : 'err');
+// ---------------------------------------------------------------- password change / reset
+const pwDialog = $('#pw-dialog'), pwForm = $('#pw-form');
+let pwMe = '';
+function pwMode() {
+  const own = pwForm.user.value === pwMe;
+  $('#pw-own').hidden = !own;
+  $('#pw-reset-note').hidden = own;
+  $('#pw-result').hidden = true;
+  $('#pw-submit').textContent = B(own ? 'Kaydet' : 'Yeni şifre oluştur');
+  $('#pw-cancel').textContent = B('Vazgeç');
+  msg(pwForm, '');
+}
+$('#pw-open').addEventListener('click', async () => {
+  pwForm.reset(); msg(pwForm, '');
+  const r = await call('me');
+  if (r.status === 401) return showView('login');
+  const sel = pwForm.user, wrap = $('#pw-user-wrap');
+  pwMe = r.data.user;
+  const users = r.data.users || [pwMe];
+  sel.replaceChildren(...users.map(u => h('option', { value: u }, u === pwMe ? `${u} (ben)` : u)));
+  sel.value = pwMe;
+  wrap.hidden = !r.data.admin || users.length < 2;
+  pwMode();
+  pwDialog.showModal();
+  pwForm.current.focus();
 });
-
-forms.reset.addEventListener('submit', async e => {
+pwForm.user.addEventListener('change', pwMode);
+$('#pw-cancel').addEventListener('click', () => pwDialog.close());
+$('#pw-copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#pw-new').textContent); $('#pw-copy').textContent = B('Kopyalandı ✓'); }
+  catch { $('#pw-copy').textContent = B('Elle kopyalayın'); }
+});
+pwForm.addEventListener('submit', async e => {
   e.preventDefault();
-  const f = forms.reset, btn = f.querySelector('button[type=submit]');
-  if (f.password.value.length < 8) return msg(f, 'Şifre en az 8 karakter olmalı.');
-  if (f.password.value !== f.password2.value) return msg(f, 'Şifreler aynı değil.');
-  btn.disabled = true;
-  const r = await call('reset', { method: 'POST', body: { token: resetToken, password: f.password.value } });
+  const f = pwForm, btn = $('#pw-submit');
+  const own = f.user.value === pwMe;
+  let body;
+  if (own) {
+    if (!f.current.value) return msg(f, 'Mevcut şifrenizi yazın.');
+    if (f.password.value.length < 6) return msg(f, 'Yeni şifre en az 6 karakter olmalı.');
+    if (f.password.value !== f.password2.value) return msg(f, 'Yeni şifreler aynı değil.');
+    body = { current: f.current.value, password: f.password.value };
+  } else {
+    if (!confirm(`${f.user.value} kullanıcısının şifresi sıfırlansın mı? Eski şifresi artık çalışmayacak.`)) return;
+    body = { user: f.user.value };
+  }
+  btn.disabled = true; msg(f, '');
+  const r = await call('password', { method: 'POST', body });
   btn.disabled = false;
-  if (!r.ok) return msg(f, r.data.error || 'Şifre kaydedilemedi.');
-  history.replaceState(null, '', '/panel/');
-  f.reset();
-  startApp(r.data.email);
+  if (r.status === 401) { pwDialog.close(); return showView('login'); }
+  if (!r.ok) return msg(f, r.data.error || 'Şifre değiştirilemedi.');
+  if (own) {
+    f.current.value = f.password.value = f.password2.value = '';
+    msg(f, '✓ Şifreniz değiştirildi.', 'ok');
+    return setTimeout(() => pwDialog.close(), 1500);
+  }
+  $('#pw-new').textContent = r.data.password;
+  $('#pw-copy').textContent = B('Kopyala');
+  $('#pw-result').hidden = false;
+  $('#pw-cancel').textContent = B('Kapat');
+  msg(f, `✓ ${r.data.user} kullanıcısının şifresi sıfırlandı. Bu şifre bir daha gösterilmeyecek; şimdi kopyalayın.`, 'ok');
 });
 
 $('#logout').addEventListener('click', async () => {
@@ -141,7 +175,7 @@ function startApp(email) {
   app.hidden = false;
   $('#who').textContent = email;
   const nav = $('#sidenav');
-  nav.replaceChildren(...SECTIONS.map(s => h('button', { type: 'button', 'data-file': s.file, onclick: () => openSection(s) }, s.title)));
+  nav.replaceChildren(...SECTIONS.map(s => h('button', { type: 'button', 'data-file': s.file, onclick: () => openSection(s) }, ...tr_ru(s.title))));
   openSection(SECTIONS[0]);
 }
 
@@ -149,7 +183,7 @@ async function openSection(sec) {
   if (dirty && !confirm('Kaydedilmemiş değişiklikler var. Bu bölümden çıkılsın mı?')) return;
   current = sec;
   document.querySelectorAll('#sidenav button').forEach(b => b.setAttribute('aria-current', b.dataset.file === sec.file ? 'true' : 'false'));
-  $('#sec-title').textContent = sec.title;
+  $('#sec-title').replaceChildren(...tr_ru(sec.title));
   $('#sec-help').textContent = sec.help || '';
   const form = $('#editor-form');
   summaries.length = 0;
@@ -186,7 +220,7 @@ function inputFor(f, obj, key) {
 }
 
 function label(f) {
-  return h('div', { class: 'lbl' }, f.label, f.optional ? h('span', { class: 'opt' }, '(isteğe bağlı)') : null);
+  return h('div', { class: 'lbl' }, h('span', {}, ...tr_ru(f.label)), f.optional ? h('span', { class: 'opt' }, '(isteğe bağlı / необязательно)') : null);
 }
 
 function renderField(f, obj) {
@@ -206,7 +240,7 @@ function renderField(f, obj) {
     }
     case 'boolean':
       return h('div', { class: 'field' }, h('label', { class: 'check' },
-        h('input', { type: 'checkbox', checked: !!obj[f.name], onchange: e => { obj[f.name] = e.target.checked; markDirty(); } }), f.label));
+        h('input', { type: 'checkbox', checked: !!obj[f.name], onchange: e => { obj[f.name] = e.target.checked; markDirty(); } }), ...tr_ru(f.label)));
     case 'image': return renderImage(f, obj);
     case 'strings': return renderStrings(f, obj);
     case 'list': return renderList(f, obj);
@@ -235,14 +269,14 @@ function renderImage(f, obj) {
   } });
   return h('div', { class: 'field' }, label(f),
     h('div', { class: 'img-field' }, img, h('div', {}, path,
-      h('button', { type: 'button', class: 'btn ghost small', onclick: () => file.click() }, 'Görsel değiştir'), file)),
+      h('button', { type: 'button', class: 'btn ghost small', onclick: () => file.click() }, B('Görsel değiştir')), file)),
     status);
 }
 
 const moveBtns = (arr, i, rerender) => [
-  h('button', { type: 'button', class: 'btn ghost small', title: 'Yukarı taşı', disabled: i === 0, onclick: e => { e.stopPropagation(); [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; rerender(); markDirty(); } }, '↑'),
-  h('button', { type: 'button', class: 'btn ghost small', title: 'Aşağı taşı', disabled: i === arr.length - 1, onclick: e => { e.stopPropagation(); [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; rerender(); markDirty(); } }, '↓'),
-  h('button', { type: 'button', class: 'btn ghost small danger', title: 'Sil', onclick: e => { e.stopPropagation(); if (confirm('Bu öğe silinsin mi?')) { arr.splice(i, 1); rerender(); markDirty(); } } }, 'Sil'),
+  h('button', { type: 'button', class: 'btn ghost small', title: B('Yukarı taşı'), disabled: i === 0, onclick: e => { e.stopPropagation(); [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; rerender(); markDirty(); } }, '↑'),
+  h('button', { type: 'button', class: 'btn ghost small', title: B('Aşağı taşı'), disabled: i === arr.length - 1, onclick: e => { e.stopPropagation(); [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; rerender(); markDirty(); } }, '↓'),
+  h('button', { type: 'button', class: 'btn ghost small danger', title: B('Sil'), onclick: e => { e.stopPropagation(); if (confirm('Bu öğe silinsin mi?')) { arr.splice(i, 1); rerender(); markDirty(); } } }, B('Sil')),
 ];
 
 function renderStrings(f, obj) {
@@ -256,7 +290,7 @@ function renderStrings(f, obj) {
   }));
   rerender();
   return h('div', { class: 'field' }, label(f), box,
-    h('button', { type: 'button', class: 'btn ghost small add', onclick: () => { arr.push(''); rerender(); markDirty(); box.lastChild?.querySelector('input,textarea')?.focus(); } }, '+ Ekle'));
+    h('button', { type: 'button', class: 'btn ghost small add', onclick: () => { arr.push(''); rerender(); markDirty(); box.lastChild?.querySelector('input,textarea')?.focus(); } }, '+ ' + B('Ekle')));
 }
 
 const summaries = [];
@@ -288,7 +322,7 @@ function renderList(f, obj) {
       f.fields.forEach(x => { if (x.type === 'boolean') item[x.name] = false; if (x.type === 'list' || x.type === 'strings') item[x.name] = []; });
       arr.push(item); openSet.add(item); rerender(); markDirty();
       box.lastChild?.querySelector('input,textarea')?.focus();
-    } }, '+ ' + (f.addLabel || 'Ekle')));
+    } }, '+ ' + B(f.addLabel || 'Ekle')));
 }
 
 // ---------------------------------------------------------------- save
@@ -340,10 +374,8 @@ function pollDeploy(commit) {
 
 // ---------------------------------------------------------------- boot
 (async () => {
-  const m = location.hash.match(/^#reset=(.+)$/);
-  if (m) { resetToken = decodeURIComponent(m[1]); return showView('reset'); }
   const r = await call('me');
-  if (r.ok) return startApp(r.data.email);
+  if (r.ok) return startApp(r.data.user);
   showView('login');
   if (r.status === 503) msg(forms.login, r.data.error);
 })();

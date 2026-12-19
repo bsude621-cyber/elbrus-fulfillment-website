@@ -14,6 +14,9 @@ Statik site (HTML/CSS/JS). Türkçe sayfalar `tr/`, Rusça sayfalar `ru/` altın
 | trendyol-fulfillment.html | fulfilment-trendyol.html |
 | pazaryeri-paketleme.html | upakovka-dlya-marketpleysov.html |
 | rusya-bdt-saticilari.html | prodazhi-v-turtsii.html |
+| fulfillment-nedir.html | chto-takoe-fulfilment.html |
+| mersin-fulfillment-deposu.html | fulfilment-mersin.html |
+| fulfillment-maliyeti-hesaplama.html | raschet-stoimosti-fulfilmenta.html |
 | kimler-icin.html | dlya-kogo.html |
 | hakkimizda.html | o-kompanii.html |
 | tarifeler.html | tarify.html |
@@ -60,6 +63,7 @@ Vercel ortam değişkenleri:
 - Sayfa düzeni: `_src/{tr,ru}/header.html`, `footer.html`, `sections/*.html` (içerik `{{ dosya.alan }}` şablonlarıyla gelir)
 - Sayfa listesi, başlıklar, açıklamalar: `_src/build.py`
 - Trendyol, paketleme ve Rusya/BDT sayfalarının metinleri: `_src/landing.json` (şablon: `_src/landing_render.py`). Örnek fiyat hesabı `content/fiyatlar.json` üzerinden otomatik hesaplanır
+- Bilgi sayfalarının metinleri: `_src/guides.json`. Metin değiştirince commit öncesi `python _src/build.py --stamp` çalıştırın (sitemap tarihleri)
 - İçerik şablon motoru: `_src/content_render.py`
 
 Yerelde:

@@ -9,6 +9,7 @@ import html, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content_render as cr
 import landing_render as landing
+import dates
 import seo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,14 +20,16 @@ DOMAIN = 'https://elbrus-fl.com'
 
 # Page keys are shared; each language gives its own file name and texts.
 TARGETS = ['trendyol', 'packing', 'cis']  # search-topic pages; texts live in _src/landing.json
-PAGES = ['index', 'services', *TARGETS, 'process', 'audience', 'about', 'pricing', 'faq', 'contact', 'legal']
+GUIDES = ['whatis', 'mersin', 'cost']  # low-key info pages (texts in _src/guides.json), linked only from the bottom line of the footer
+PAGES = ['index', 'services', *TARGETS, *GUIDES, 'process', 'audience', 'about', 'pricing', 'faq', 'contact', 'legal']
 
 SITE = {
     'tr': {
         'locale': 'tr_TR', 'skip': 'İçeriğe geç', 'home': 'Ana sayfa', 'crumbs': 'Sayfa konumu',
         'files': {'index': 'index', 'services': 'hizmetler', 'process': 'nasil-calisir', 'audience': 'kimler-icin',
                   'about': 'hakkimizda', 'pricing': 'tarifeler', 'faq': 'sss', 'contact': 'iletisim', 'legal': 'kvkk',
-                  'trendyol': 'trendyol-fulfillment', 'packing': 'pazaryeri-paketleme', 'cis': 'rusya-bdt-saticilari'},
+                  'trendyol': 'trendyol-fulfillment', 'packing': 'pazaryeri-paketleme', 'cis': 'rusya-bdt-saticilari',
+                  'whatis': 'fulfillment-nedir', 'mersin': 'mersin-fulfillment-deposu', 'cost': 'fulfillment-maliyeti-hesaplama'},
         # old in-page anchors -> page links
         'anchors': {'top': 'index', 'hizmetler': 'services', 'nasil-calisir': 'process', 'kimler-icin': 'audience',
                     'neden-elbrus': 'about', 'tarifeler': 'pricing', 'sss': 'faq', 'iletisim': 'contact',
@@ -47,7 +50,7 @@ SITE = {
                             sections=['pricelist', 'pricing', 'cta']),
             'faq': dict(title="Fulfillment Hakkında Sıkça Sorulan Sorular | ELBRUS", desc="Kargo firmaları, aynı gün gönderim, iadeler, pazaryeri entegrasyonu ve fiyatlandırma: ELBRUS fulfillment hizmetleri hakkında merak edilenler.", h1='Sıkça Sorulan Sorular', lead='Çalışma koşulları, kargo, iadeler ve fiyatlandırma hakkında merak edilenler.',
                         sections=['faq', 'cta']),
-            'contact': dict(title="İletişim ve Fiyat Teklifi — ELBRUS Fulfillment, Mersin", desc="Fiyat teklifi alın: telefon, WhatsApp ve Telegram {{ iletisim.phone }}. Silifke, Mersin. Hafta içi 08:00–19:00, Cumartesi 09:00–14:00. Türkçe ve Rusça.", h1='İletişim', lead='Fiyat teklifi alın veya bize doğrudan ulaşın. Türkçe ve Rusça yanıt veriyoruz.',
+            'contact': dict(title="İletişim ve Fiyat Teklifi — ELBRUS Fulfillment, Mersin", desc="Fiyat teklifi alın: telefon, WhatsApp ve Telegram {{ iletisim.phone }}. Silifke, Mersin. {{ iletisim.hours_weekday_tr }}, {{ iletisim.hours_saturday_tr }}. Türkçe ve Rusça.", h1='İletişim', lead='Fiyat teklifi alın veya bize doğrudan ulaşın. Türkçe ve Rusça yanıt veriyoruz.',
                             sections=['contact']),
             'trendyol': dict(title="Trendyol Fulfillment: Depolama, Paketleme, Kargo | ELBRUS", desc="Trendyol siparişlerinizi depolayalım, paketleyelim ve 14:00'e kadar gelenleri aynı gün kargoya verelim. Minimum sipariş yok, Türkçe ve Rusça destek.", h1='Trendyol Fulfillment Hizmeti', lead='Trendyol siparişlerinizi hazırlıyor, paketliyor ve kargoya teslim ediyoruz.',
                              icon='i-bag', card='Trendyol siparişlerinin hazırlanması, paketlenmesi ve kargoya teslimi.', sections=['landing', 'related', 'cta']),
@@ -55,6 +58,12 @@ SITE = {
                             icon='i-pack', card='Standart ambalajdan hediye paketine, sipariş paketleme seçenekleri.', sections=['landing', 'related', 'cta']),
             'cis': dict(title="Rusya ve BDT Satıcıları İçin Türkiye Fulfillment | ELBRUS", desc="Rusya ve BDT'den Türkiye pazarına açılan satıcılar için Rusça konuşan fulfillment ekibi: depolama, paketleme ve Türkiye geneline gönderim.", h1='Rusya ve BDT Satıcıları İçin Fulfillment', lead="Türkiye'de depo ve ekip kurmadan satış yapın, süreci Rusça yönetin.",
                         icon='i-globe', card='Türkiye pazarına açılan, Rusça konuşan satıcılar için depo ve operasyon.', sections=['landing', 'related', 'cta']),
+            'whatis': dict(title="Fulfillment Nedir? Kapsamı ve Kendi Deponuzdan Farkı | ELBRUS", desc="Fulfillment nedir, hangi işleri kapsar, depo kiralamaktan farkı ne? Kendi deponuzla karşılaştırma tablosu ve sık sorulan sorular.", h1='Fulfillment Nedir?', lead='E-ticarette depolama, paketleme ve sevkiyatı devretmenin kısa açıklaması.',
+                           sections=['landing', 'related', 'cta']),
+            'mersin': dict(title="Mersin Fulfillment Deposu: Silifke'den Tüm Türkiye'ye | ELBRUS", desc="Mersin Silifke'deki fulfillment deposu: 120 m² alan, günde 500+ sipariş kapasitesi. Adres, çalışma saatleri ve ürünlerin depoya giriş adımları.", h1='Mersin Fulfillment Deposu', lead="Silifke'deki depomuza ürün gönderme, kabul ve sevkiyat bilgileri.",
+                           sections=['landing', 'related', 'cta']),
+            'cost': dict(title="Fulfillment Maliyeti ve Desi Hesaplama Örnekleri | ELBRUS", desc="Fulfillment maliyeti nasıl hesaplanır? Desi formülü, üç kutu ölçüsüyle örnek ve ayda 50 sipariş için kalem kalem maliyet tablosu.", h1='Fulfillment Maliyeti Nasıl Hesaplanır?', lead='Desi formülü ve güncel fiyat listemizle hazırlanmış örnekler.',
+                         sections=['landing', 'related', 'cta']),
             'legal': dict(title='KVKK Aydınlatma Metni ve Gizlilik Politikası — ELBRUS Fulfillment & Logistics',
                           desc='ELBRUS Organizasyon ve Ticaret Ltd. Şti. kişisel verilerin korunması aydınlatma metni, gizlilik ve çerez politikası.',
                           sections=['legal']),
@@ -64,7 +73,8 @@ SITE = {
         'locale': 'ru_RU', 'skip': 'Перейти к содержанию', 'home': 'Главная', 'crumbs': 'Навигационная цепочка',
         'files': {'index': 'index', 'services': 'uslugi', 'process': 'kak-eto-rabotaet', 'audience': 'dlya-kogo',
                   'about': 'o-kompanii', 'pricing': 'tarify', 'faq': 'faq', 'contact': 'kontakty', 'legal': 'privacy',
-                  'trendyol': 'fulfilment-trendyol', 'packing': 'upakovka-dlya-marketpleysov', 'cis': 'prodazhi-v-turtsii'},
+                  'trendyol': 'fulfilment-trendyol', 'packing': 'upakovka-dlya-marketpleysov', 'cis': 'prodazhi-v-turtsii',
+                  'whatis': 'chto-takoe-fulfilment', 'mersin': 'fulfilment-mersin', 'cost': 'raschet-stoimosti-fulfilmenta'},
         'anchors': {'top': 'index', 'uslugi': 'services', 'kak-eto-rabotaet': 'process', 'dlya-kogo': 'audience',
                     'o-kompanii': 'about', 'tarify': 'pricing', 'faq': 'faq', 'kontakty': 'contact',
                     'raschet': ('contact', 'raschet')},
@@ -84,7 +94,7 @@ SITE = {
                             sections=['pricelist', 'pricing', 'cta']),
             'faq': dict(title='Частые вопросы о фулфилменте в Турции | ELBRUS', desc='Службы доставки, отгрузка в тот же день, возвраты, интеграция с маркетплейсами и стоимость — ответы на частые вопросы о фулфилменте ELBRUS.', h1='Частые вопросы', lead='Условия работы, доставка, возвраты и стоимость — ответы на популярные вопросы.',
                         sections=['faq', 'cta']),
-            'contact': dict(title='Контакты и расчёт стоимости — ELBRUS фулфилмент, Турция', desc='Получите расчёт: телефон, WhatsApp и Telegram {{ iletisim.phone }}. Силифке, Мерсин. Пн–Пт 08:00–19:00, Сб 09:00–14:00. Отвечаем на русском и турецком.', h1='Контакты', lead='Получите расчёт стоимости или свяжитесь с нами напрямую. Отвечаем на русском и турецком.',
+            'contact': dict(title='Контакты и расчёт стоимости — ELBRUS фулфилмент, Турция', desc='Получите расчёт: телефон, WhatsApp и Telegram {{ iletisim.phone }}. Силифке, Мерсин. {{ iletisim.hours_weekday_ru }}, {{ iletisim.hours_saturday_ru }}. Отвечаем на русском и турецком.', h1='Контакты', lead='Получите расчёт стоимости или свяжитесь с нами напрямую. Отвечаем на русском и турецком.',
                             sections=['contact']),
             'trendyol': dict(title='Фулфилмент для Trendyol: склад и упаковка в Турции | ELBRUS', desc='Храним товар, собираем и упаковываем заказы Trendyol. Заказы до 14:00 отгружаем в тот же день. Без минимального объёма, поддержка на русском языке.', h1='Фулфилмент для продавцов Trendyol', lead='Собираем, упаковываем и передаём в доставку заказы вашего магазина на Trendyol.',
                              icon='i-bag', card='Сборка, упаковка и отгрузка заказов вашего магазина на Trendyol.', sections=['landing', 'related', 'cta']),
@@ -92,6 +102,12 @@ SITE = {
                             icon='i-pack', card='От стандартной до подарочной: варианты упаковки ваших заказов.', sections=['landing', 'related', 'cta']),
             'cis': dict(title='Продажи в Турции из России и СНГ: фулфилмент | ELBRUS', desc='Фулфилмент в Турции для продавцов из России и СНГ: хранение, сборка, упаковка и отправка заказов по всей Турции. Команда говорит по-русски.', h1='Фулфилмент в Турции для продавцов из России и СНГ', lead='Продавайте в Турции без своего склада и штата, а общайтесь на русском.',
                         icon='i-globe', card='Склад и обработка заказов для тех, кто выходит на рынок Турции.', sections=['landing', 'related', 'cta']),
+            'whatis': dict(title='Что такое фулфилмент простыми словами | ELBRUS', desc='Что такое фулфилмент, какие работы он включает и чем отличается от аренды склада. Таблица сравнения со своим складом и ответы на вопросы.', h1='Что такое фулфилмент?', lead='Коротко о том, как передать хранение, упаковку и отгрузку заказов.',
+                           sections=['landing', 'related', 'cta']),
+            'mersin': dict(title='Фулфилмент в Мерсине: склад в Силифке, Турция | ELBRUS', desc='Фулфилмент-склад в Силифке, провинция Мерсин: 120 м², более 500 заказов в день. Часы работы и порядок приёмки товара на склад.', h1='Фулфилмент-склад в Мерсине', lead='Как отправить товар на склад в Силифке, как проходят приёмка и отгрузка.',
+                           sections=['landing', 'related', 'cta']),
+            'cost': dict(title='Расчёт стоимости фулфилмента в Турции и desi | ELBRUS', desc='Как рассчитать стоимость фулфилмента: формула desi, примеры для трёх размеров коробок и подробный расчёт на 50 заказов в месяц.', h1='Как рассчитать стоимость фулфилмента?', lead='Формула desi и примеры по действующему прайс-листу.',
+                         sections=['landing', 'related', 'cta']),
             'legal': dict(title='Политика конфиденциальности — ELBRUS Fulfillment & Logistics',
                           desc='Политика конфиденциальности и обработки персональных данных ELBRUS Organizasyon ve Ticaret Ltd. Şti.',
                           sections=['legal']),
@@ -159,6 +175,24 @@ def page_hero(lang, key):
 </section>'''
 
 
+def font_preload(lang):
+    sub = 'cyrillic' if lang == 'ru' else 'latin'
+    return '\n'.join(f'  <link rel="preload" href="../assets/fonts/{f}-{sub}.woff2" as="font" type="font/woff2" crossorigin>'
+                     for f in ('manrope', 'unbounded'))
+
+
+def guide_links(lang, key):
+    """Small text links in the bottom line of the footer. The home page is left exactly as it is."""
+    if key == 'index':
+        return ''
+    links = ''
+    for k in GUIDES:
+        current = ' aria-current="page"' if k == key else ''
+        links += f'<a href="{fname(lang, k)}"{current}>{html.escape(SITE[lang]["pages"][k]["h1"])}</a>'
+    label = 'Bilgi sayfaları' if lang == 'tr' else 'Справка'
+    return f'<nav class="footer-guides" aria-label="{label}">{links}</nav>'
+
+
 def head(lang, key):
     p = SITE[lang]['pages'][key]
     title = p.get('title') or f"{p['h1']} — ELBRUS Fulfillment & Logistics"
@@ -166,7 +200,7 @@ def head(lang, key):
     url = lambda l: page_url(l, key)
     h1 = p.get('h1') or title.split(' — ')[0]
     jsonld = '\n  ' + seo.graph(DOMAIN, lang, key, url(lang), title, desc, SITE[lang]['home'], h1, SITE[lang]['files'],
-                                 landing.DATA.get(key, {}).get(lang))
+                                 landing.DATA.get(key, {}).get(lang), guide=key in ('whatis', 'cost'), modified=dates.get(lang, key))
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -194,9 +228,7 @@ def head(lang, key):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+{font_preload(lang)}
   <link rel="stylesheet" href="../assets/css/style.css">{jsonld}
 </head>'''
 
@@ -221,6 +253,8 @@ def build_page(lang, key):
     header = mark_nav(rewrite_links(read(lang, 'header.html'), lang), lang, key)
     footer = rewrite_links(cr.render(read(lang, 'footer.html'), lang), lang)
     body = rewrite_links(cr.render(body, lang), lang)
+    footer = footer.replace('<!--guides-->', guide_links(lang, key))
+    dates.add(lang, key, p.get('title', '') + p.get('desc', '') + body)
     doc = f'''{head(lang, key)}
 <body>
 <a class="skip-link" href="#main">{SITE[lang]['skip']}</a>
@@ -256,7 +290,7 @@ def main():
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(DIST)
-    for item in ['assets', 'panel', 'index.html']:
+    for item in ['assets', 'panel', 'index.html', 'favicon.ico']:
         src = os.path.join(ROOT, item)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(DIST, item))
@@ -266,7 +300,9 @@ def main():
     bad = [os.path.relpath(f, DIST) for f in built if '{{' in open(f, encoding='utf-8').read()]
     if bad:
         raise SystemExit('unrendered template tokens in: ' + ', '.join(bad))
-    seo.write_files(DIST, DOMAIN, SITE, PAGES, page_url)
+    seo.write_files(DIST, DOMAIN, SITE, PAGES, page_url, landing.DATA)
+    if '--stamp' in sys.argv:
+        dates.save()
     print(f'built {len(built)} pages + robots.txt, sitemap.xml, llms.txt, 404.html into dist/')
 
 

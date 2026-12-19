@@ -7,6 +7,7 @@ import content_render as cr
 
 e = cr.e
 DATA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'landing.json'), encoding='utf-8'))
+DATA.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'guides.json'), encoding='utf-8')))
 ARROW = '<svg class="icon"><use href="#i-arrow"/></svg>'
 TEXT = {
     'tr': dict(price_kicker='Örnek hesap', price_title='100 siparişin fulfillment maliyeti ne kadar?',
@@ -65,6 +66,66 @@ def price_example(lang, pricing_href):
 </section>'''
 
 
+COST = {
+    'tr': dict(desi_kicker='Desi örnekleri', desi_title='Kutunuz hangi ücret grubuna girer?', desi_sub='Sipariş işleme ücreti, siparişteki ilk ürün içindir.',
+               desi_head=['Kutu ölçüsü', 'Hesap', 'Sipariş işleme'],
+               kicker='Örnek hesap', title='Ayda 50 sipariş için maliyet ne kadar?',
+               sub='Varsayım: 50 sipariş, her siparişte 2 ürün, ürün başına 1 desi, 100 ürün bir ay depoda, 5 iade.',
+               rows=['Ürün kabul', 'Depolama (1 ay)', 'Sipariş işleme (XS / S)', 'Ek ürün', 'İade işleme']),
+    'ru': dict(desi_kicker='Примеры desi', desi_title='К какой категории относится ваша коробка?', desi_sub='Цена обработки указана за первый товар в заказе.',
+               desi_head=['Размер коробки', 'Расчёт', 'Обработка заказа'],
+               kicker='Пример расчёта', title='Сколько стоят 50 заказов в месяц?',
+               sub='Условия: 50 заказов, по 2 товара в каждом, 1 desi на товар, 100 товаров хранятся один месяц, 5 возвратов.',
+               rows=['Приёмка товара', 'Хранение (1 месяц)', 'Обработка заказов (XS / S)', 'Дополнительный товар', 'Обработка возвратов']),
+}
+TIERS = ['XS / S — 5 desiye kadar', 'M — 5–10 desi', 'L / XL — 10–20 desi']
+
+
+def _table(kicker, title, sub, head, rows, cls='', foot=''):
+    th = ''.join(f'<th scope="col">{e(h)}</th>' for h in head)
+    return f'''<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal"><span class="kicker">{e(kicker)}</span><h2>{e(title)}</h2></div>
+      <p class="section-sub reveal reveal-d1">{e(sub)}</p>
+    </div>
+    <div class="pl-group reveal"><table class="pl-table{cls}"><thead><tr>{th}</tr></thead><tbody>{''.join(rows)}</tbody></table></div>{foot}
+  </div>
+</section>'''
+
+
+def _row(name, calc, amount):
+    return f'<tr><th scope="row">{e(name)}</th><td class="pl-desc">{e(calc)}</td><td class="pl-price">{amount}</td></tr>'
+
+
+def cost_tables(lang, pricing_href):
+    """Desi examples and a monthly example, both calculated from content/fiyatlar.json."""
+    t, c, out = TEXT[lang], COST[lang], []
+    cm = 'cm' if lang == 'tr' else 'см'
+    tiers = [_price(n) for n in TIERS]
+    if None not in tiers:
+        rows = [_row(f'{a} × {b} × {h} {cm}', f"{_money(a * b * h, lang)[:-2]} ÷ 3000 = {a * b * h // 3000} desi", _money(price, lang))
+                for (a, b, h), price in zip([(30, 20, 10), (40, 30, 20), (50, 40, 18)], tiers)]
+        out.append(_table(c['desi_kicker'], c['desi_title'], c['desi_sub'], c['desi_head'], rows))
+    prices = [_price(n) for n in ['Ürün kabul', 'Depolama', TIERS[0], 'Ek ürün', 'İade işleme']]
+    if None not in prices:
+        qty = [100, 100, 50, 50, 5]
+        total = sum(p * q for p, q in zip(prices, qty))
+        rows = [_row(n, f'{q} × {_money(p, lang)}', _money(p * q, lang)) for n, p, q in zip(c['rows'], prices, qty)]
+        rows.append(_row(t['total'], f"{t['per']}: {_money(total / 50, lang)}", _money(total, lang)))
+        foot = (f'\n    <div class="pl-foot reveal"><p class="pl-notes pl-plain">{e(t["note"])}</p>'
+                f'<a class="link-arrow" href="{pricing_href}">{e(t["prices"])} {ARROW}</a></div>')
+        out.append(_table(c['kicker'], c['title'], c['sub'], t['head'], rows, foot=foot))
+    return out
+
+
+def compare_table(d):
+    a_head, b_head = e(d['head'][1]), e(d['head'][2])
+    rows = [f'<tr><th scope="row">{e(n)}</th><td class="pl-desc" data-h="{a_head}">{e(a)}</td>'
+            f'<td class="pl-desc" data-h="{b_head}">{e(b)}</td></tr>' for n, a, b in d['rows']]
+    return _table(d['kicker'], d['title'], d['sub'], d['head'], rows, cls=' pl-cmp')
+
+
 def related(lang, items):
     """Cards linking to the target pages. items = [(icon, title, text, href)]"""
     t = TEXT[lang]
@@ -108,6 +169,10 @@ def page(lang, key, pricing_href, faq_href):
 </section>''']
     if d.get('price'):
         out.append(price_example(lang, pricing_href))
+    if d.get('table'):
+        out.append(compare_table(d['table']))
+    if key == 'cost':
+        out[1:1] = cost_tables(lang, pricing_href)
     out.append(f'''<section class="section">
   <div class="container">
     <div class="faq-grid">

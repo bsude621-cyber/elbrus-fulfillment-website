@@ -3,7 +3,7 @@
 Everything here is built from content/*.json and the page config in build.py, so edits made
 in the panel flow into the structured data automatically. No facts are invented here.
 """
-import html, json, os
+import html, json, os, re
 import content_render as cr
 import dates
 
@@ -18,11 +18,12 @@ def _e164(phone):
 
 def business(domain, lang):
     c = cr.C['iletisim']
-    hours = [
-        {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-         'opens': '08:00', 'closes': '19:00'},
-        {'@type': 'OpeningHoursSpecification', 'dayOfWeek': 'Saturday', 'opens': '09:00', 'closes': '14:00'},
-    ]
+    hours = []
+    for days, field in ((['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'hours_weekday_tr'), ('Saturday', 'hours_saturday_tr')):
+        times = re.findall(r'\d{1,2}[:.]\d{2}', c.get(field, ''))  # panel text, e.g. "Hafta içi 08:00–19:00"
+        if len(times) == 2:  # no two times (e.g. "Kapalı") -> that day is left out
+            opens, closes = (t.replace('.', ':').zfill(5) for t in times)
+            hours.append({'@type': 'OpeningHoursSpecification', 'dayOfWeek': days, 'opens': opens, 'closes': closes})
     services = [cr.lv(s, 'title', lang) for s in cr.C['hizmetler']['items']]
     return {
         '@type': 'LocalBusiness',
@@ -36,7 +37,7 @@ def business(domain, lang):
         'description': cr.lv(cr.C['anasayfa'], 'lead', lang),
         'telephone': _e164(c['phone']),
         'email': c['email'],
-        'address': {'@type': 'PostalAddress', 'streetAddress': 'Göksu Mah. Ali Önder Sk. Akyürek-2 Apt. No: 53 A',
+        'address': {'@type': 'PostalAddress', 'streetAddress': c['address_tr'].split(', Silifke')[0],
                     'postalCode': '33940', 'addressLocality': 'Silifke', 'addressRegion': 'Mersin', 'addressCountry': 'TR'},
         'hasMap': c.get('map_link', ''),
         'openingHoursSpecification': hours,

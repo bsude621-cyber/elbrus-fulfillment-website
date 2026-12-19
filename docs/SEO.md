@@ -1,6 +1,6 @@
 # SEO / AEO / GEO — durum ve yapılacaklar
 
-Son güncelleme: 16.12.2026. Canlı site: https://elbrus-fl.com
+Son güncelleme: 19.12.2026. Canlı site: https://elbrus-fl.com
 
 ## Hedef aramalar ve sayfalar
 
@@ -29,9 +29,9 @@ Arama hacimleri ölçülmedi. Öncelikleri Search Console ve Yandex verisi gelin
 ## Yapılacaklar
 
 - [ ] Yeni sayfaların metinlerine müşteri onayı (özellikle Rusça); bilgi sayfaları dahil
-- [ ] Google Search Console: alan adını doğrula, `https://elbrus-fl.com/sitemap.xml` gönder
-- [ ] Yandex Webmaster: aynı işlem; Rusça sayfalar için öncelikli
-- [ ] Bing Webmaster Tools: aynı işlem
+- [x] Google Search Console: alan adı DNS ile doğrulandı, site haritası gönderildi (16.12.2026). Kalan: müşteriyi sahip olarak ekle
+- [x] Yandex Webmaster: doğrulandı, site haritası gönderildi (16.12.2026)
+- [x] Bing Webmaster Tools: doğrulandı, site haritası gönderildi (16.12.2026)
 - [ ] Google İşletme Profili aç. Ardından `content/iletisim.json` içindeki `map_query` ve `map_link` değerlerini ELBRUS kaydıyla değiştir; şu an haritada başka bir işletmenin adı aranıyor
 - [ ] PageSpeed Insights ile mobil hız ölçümü
 - [ ] Rich Results Test ile yapılandırılmış veri kontrolü
@@ -48,6 +48,7 @@ Arama hacimleri ölçülmedi. Öncelikleri Search Console ve Yandex verisi gelin
 | Bilgi sayfalarının metni | `_src/guides.json` (panelden düzenlenmez) |
 | Yapılandırılmış veri, sitemap, robots, llms.txt | `_src/seo.py` |
 | Genel sorular, fiyatlar, iletişim | `content/*.json` veya `/panel` |
+| Çalışma saatleri ve açık adres (açıklamalar ve yapılandırılmış veri dahil) | `content/iletisim.json` veya `/panel`; posta kodu `_src/seo.py` içinde |
 
 Yeni konu sayfası: `_src/landing.json` içine TR ve RU metni, `_src/build.py` içinde `TARGETS`, `files` ve `pages` kayıtları. Menü altı bağlantıları `_src/{tr,ru}/footer.html` içinde.
 

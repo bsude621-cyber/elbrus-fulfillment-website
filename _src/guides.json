@@ -1,0 +1,172 @@
+{
+  "whatis": {
+    "tr": {
+      "kicker": "Fulfillment nedir?",
+      "question": "Fulfillment ne demek?",
+      "answer": "Fulfillment, bir e-ticaret satıcısının ürünlerini depolama, siparişi hazırlama, paketleme, kargoya teslim ve iade işlerinin bu işi yapan bir firmaya devredilmesidir. Satıcı ürününü ve mağazasını yönetir, fiziksel işleri fulfillment firması yürütür.",
+      "more": [
+        "Türkçede “sipariş karşılama” olarak da geçer. Kargo firması paketi taşır; fulfillment firması paketi kargoya hazır hale getirir."
+      ],
+      "cards_kicker": "Kapsam",
+      "cards_title": "Fulfillment hizmetine neler dahildir?",
+      "cards": [
+        ["i-receive", "Ürün kabulü", "Gelen ürün teslim alınır, sayılır ve kontrol edilir."],
+        ["i-warehouse", "Depolama", "Ürünler rafta saklanır, stok adedi takip edilir."],
+        ["i-orders", "Sipariş toplama", "Sipariş düştüğünde doğru ürün raftan alınır."],
+        ["i-pack", "Paketleme", "Ürün, taşımaya uygun ambalajla paketlenir."],
+        ["i-truck", "Kargoya teslim", "Paket, kargo firmasına verilir."],
+        ["i-return", "İade yönetimi", "Dönen ürün kontrol edilir, satışa uygunsa stoğa alınır."]
+      ],
+      "table": {
+        "kicker": "Karşılaştırma",
+        "title": "Kendi deponuz mu, fulfillment mı?",
+        "sub": "İki model arasındaki temel farklar.",
+        "head": ["Konu", "Kendi deponuz", "Fulfillment"],
+        "rows": [
+          ["Depo", "Kira, raf ve düzen size aittir.", "Firmanın deposunu kullanırsınız."],
+          ["Personel", "Paketleme ekibini siz kurarsınız.", "Siparişi firmanın ekibi hazırlar."],
+          ["Maliyet", "Satış olmasa da kira ve maaş sürer.", "Ağırlıkla kullanım kadar ödenir."],
+          ["Ürüne erişim", "Ürün her an elinizin altındadır.", "Stoğu uzaktan, panelden izlersiniz."],
+          ["Uygun olduğu durum", "Siparişi kişiye özel üretiyorsanız.", "Hazır ürünü düzenli gönderiyorsanız."]
+        ]
+      },
+      "faq": [
+        ["Fulfillment ile depo kiralama aynı şey mi?", "Hayır. Depo kiraladığınızda yalnızca alan alırsınız, siparişi yine siz hazırlarsınız. Fulfillment hizmetinde toplama, paketleme ve kargoya teslim de firmaya aittir."],
+        ["Fulfillment için mağazamı devretmem gerekir mi?", "Hayır. Mağazanız, fiyatlarınız ve ürün sayfalarınız sizde kalır. Devredilen kısım depo ve sevkiyat işleridir."],
+        ["Yeni başlayan satıcı fulfillment kullanabilir mi?", "Firmaya göre değişir; bazıları aylık alt sınır ister. ELBRUS'ta minimum sipariş veya ürün şartı yoktur."],
+        ["Her ürün fulfillment deposuna verilebilir mi?", "Hayır, depoların kabul etmediği ürünler olabilir. ELBRUS gıda, sıvı ürün, ilaç ve tehlikeli madde kabul etmez."]
+      ]
+    },
+    "ru": {
+      "kicker": "Что такое фулфилмент",
+      "question": "Что означает слово «фулфилмент»?",
+      "answer": "Фулфилмент — это когда хранение товара, сборку и упаковку заказов, передачу в доставку и обработку возвратов интернет-продавец поручает сторонней компании. Продавец занимается товаром и магазином, а всю складскую работу ведёт фулфилмент-оператор.",
+      "more": [
+        "Не путайте с доставкой: карго-компания везёт посылку, а фулфилмент-оператор готовит её к отправке."
+      ],
+      "cards_kicker": "Состав услуги",
+      "cards_title": "Что входит в фулфилмент?",
+      "cards": [
+        ["i-receive", "Приёмка", "Товар принимают, пересчитывают и проверяют."],
+        ["i-warehouse", "Хранение", "Товар лежит на стеллажах, остатки учитываются."],
+        ["i-orders", "Сборка заказа", "Когда приходит заказ, нужный товар берут с полки."],
+        ["i-pack", "Упаковка", "Товар упаковывают так, чтобы он выдержал перевозку."],
+        ["i-truck", "Передача в карго", "Посылку отдают карго-компании."],
+        ["i-return", "Возвраты", "Возвращённый товар проверяют и, если он годен к продаже, возвращают в остатки."]
+      ],
+      "table": {
+        "kicker": "Сравнение",
+        "title": "Свой склад или фулфилмент?",
+        "sub": "Чем отличаются две модели.",
+        "head": ["Критерий", "Свой склад", "Фулфилмент"],
+        "rows": [
+          ["Склад", "Аренда, стеллажи и порядок — на вас.", "Вы пользуетесь складом оператора."],
+          ["Персонал", "Команду упаковщиков набираете сами.", "Заказы собирает команда оператора."],
+          ["Расходы", "Аренда и зарплаты идут и без продаж.", "В основном оплата по факту использования."],
+          ["Доступ к товару", "Товар всегда под рукой.", "Остатки видны удалённо, в личном кабинете."],
+          ["Когда подходит", "Если каждый заказ делается индивидуально.", "Если вы регулярно отправляете готовый товар."]
+        ]
+      },
+      "faq": [
+        ["Фулфилмент и аренда склада — это одно и то же?", "Нет. При аренде вы получаете только площадь, а заказы собираете сами. При фулфилменте сборку, упаковку и передачу в карго берёт на себя оператор."],
+        ["Нужно ли передавать свой магазин?", "Нет. Магазин, цены и карточки товаров остаются у вас. Передаются только складские работы и отгрузка."],
+        ["Подходит ли фулфилмент начинающим продавцам?", "Зависит от оператора: некоторые требуют минимальный объём в месяц. В ELBRUS минимального объёма заказов или товара нет."],
+        ["Любой ли товар можно сдать на фулфилмент?", "Нет, у складов могут быть ограничения. ELBRUS не принимает продукты питания, жидкости, лекарства и опасные грузы."]
+      ]
+    }
+  },
+  "mersin": {
+    "tr": {
+      "kicker": "Mersin fulfillment",
+      "question": "Mersin'de fulfillment deposu nerede?",
+      "answer": "ELBRUS'un fulfillment deposu Mersin'in Silifke ilçesinde, Göksu Mahallesi'ndedir. 120 m² depoda ürün kabulü, depolama, paketleme ve kargoya teslim yapılır; günlük işleme kapasitesi 500+ sipariştir.",
+      "more": [
+        "Siparişler buradan Türkiye geneline gönderilir. Mersin dışındaki satıcılar da ürünlerini kargo veya nakliye ile depoya ulaştırabilir."
+      ],
+      "cards_kicker": "Depoya teslim",
+      "cards_title": "Ürünleriniz depoya nasıl girer?",
+      "cards": [
+        ["i-chat", "Önce haber verin", "Ürün cinsini, adedini ve geliş şeklini yazın; kabul edilip edilmediğini gönderim öncesi netleştirelim."],
+        ["i-truck", "Ürünü gönderin", "Siz veya üreticiniz ürünleri Silifke'deki depo adresimize gönderir."],
+        ["i-container", "Araç boşaltılır", "Konteyner ve kamyon boşaltma, saatlik ücretli ek hizmettir."],
+        ["i-receive", "Sayım ve kontrol", "Gelen ürün sayılır, kontrol edilir; uyumsuzluk varsa size bildirilir."],
+        ["i-warehouse", "Rafa yerleştirme", "Ürün rafa alınır ve stoğunuz müşteri panelinde görünür."],
+        ["i-orders", "Satışa hazır", "Saat 14:00'e kadar gelen siparişler aynı gün kargoya verilir."]
+      ],
+      "faq": [
+        ["Mersin dışından satıcılarla çalışıyor musunuz?", "Evet. Ürünlerinizi depoya göndermeniz yeterlidir; stok ve siparişleri müşteri panelinden uzaktan takip edersiniz."],
+        ["Deponun çalışma saatleri nedir?", "Hafta içi 08:00–19:00, Cumartesi 09:00–14:00."],
+        ["Mersin'den hangi kargo firmalarıyla gönderim yapılıyor?", "Trendyol Express, Aras Kargo, Yurtiçi Kargo ve DHL ile çalışıyoruz."],
+        ["Konteynerle gelen ürünü boşaltıyor musunuz?", "Evet, ek hizmet olarak. Ücreti çalışan ve saat üzerinden hesaplanır; güncel tutar fiyat listesindedir."]
+      ]
+    },
+    "ru": {
+      "kicker": "Фулфилмент в Мерсине",
+      "question": "Где находится фулфилмент-склад в Мерсине?",
+      "answer": "Фулфилмент-склад ELBRUS находится в городе Силифке, провинция Мерсин, в районе Göksu. На 120 м² мы принимаем и храним товар, упаковываем заказы и передаём их в карго. Мощность — более 500 заказов в день.",
+      "more": [
+        "Отсюда заказы уходят по всей Турции. Продавцы из других городов могут доставить товар на склад через карго или транспортную компанию."
+      ],
+      "cards_kicker": "Доставка на склад",
+      "cards_title": "Как товар попадает на склад?",
+      "cards": [
+        ["i-chat", "Предупредите нас", "Напишите, что за товар, сколько его и как он приедет: до отправки уточним, можем ли мы его принять."],
+        ["i-truck", "Отправьте товар", "Вы или производитель отправляете товар на адрес склада в Силифке."],
+        ["i-container", "Разгрузка", "Разгрузка контейнеров и грузовиков — дополнительная услуга с почасовой оплатой."],
+        ["i-receive", "Пересчёт и проверка", "Товар пересчитываем и проверяем, о расхождениях сообщаем."],
+        ["i-warehouse", "Размещение", "Товар размещаем на стеллажах, и остатки появляются в личном кабинете."],
+        ["i-orders", "Можно продавать", "Заказы, поступившие до 14:00, уходят в карго в тот же день."]
+      ],
+      "faq": [
+        ["Работаете ли вы с продавцами не из Мерсина?", "Да. Достаточно отправить товар на склад, а остатки и заказы вы отслеживаете удалённо в личном кабинете."],
+        ["В какие часы работает склад?", "Пн–Пт 08:00–19:00, Сб 09:00–14:00."],
+        ["Какими службами вы отправляете заказы из Мерсина?", "Мы работаем с Trendyol Express, Aras Kargo, Yurtiçi Kargo и DHL."],
+        ["Разгружаете ли вы контейнеры?", "Да, это дополнительная услуга. Стоимость считается по числу сотрудников и часов, актуальная цена — в прайс-листе."]
+      ]
+    }
+  },
+  "cost": {
+    "tr": {
+      "kicker": "Maliyet hesaplama",
+      "question": "Fulfillment ücreti hangi kalemlerden oluşur?",
+      "answer": "Fulfillment maliyeti dört ana kalemin toplamıdır: ürün kabul, aylık depolama, sipariş işleme ve varsa iade. Depolama ile sipariş işleme ücreti desiye göre değişir. Desi, en × boy × yükseklik (cm) ÷ 3000 formülüyle bulunur.",
+      "more": [
+        "Hediye paketi gibi ek hizmetler isteğe bağlıdır. Kargo ücreti ayrı bir kalemdir ve bu hesaba dahil değildir."
+      ],
+      "cards_kicker": "Maliyeti düşürmek",
+      "cards_title": "Sipariş başına maliyeti ne etkiler?",
+      "cards": [
+        ["i-pack", "Kutu ölçüsü", "Ürüne göre büyük kutu desiyi artırır. Daha küçük kutu, bir alt ücret grubuna geçmenizi sağlayabilir."],
+        ["i-warehouse", "Bekleyen stok", "Satılmayan ürün her ay depolama ücreti oluşturur. Stoğu satış hızınıza göre gönderin."],
+        ["i-orders", "Sepetteki ürün sayısı", "Aynı siparişteki ek ürün, ayrı bir siparişten daha düşük ücretlidir."]
+      ],
+      "faq": [
+        ["Desi nedir?", "Desi, paketin hacimsel ağırlığıdır. En, boy ve yükseklik santimetre olarak çarpılır, sonuç 3000'e bölünür."],
+        ["Standart ambalaj ücreti ayrıca eklenir mi?", "Hayır. Toplama, paketleme ve standart ambalaj sipariş işleme ücretine dahildir."],
+        ["Panel veya entegrasyon için ücret var mı?", "Hayır. Müşteri paneli ve pazaryeri entegrasyonu ücretsizdir."],
+        ["Fiyatlara KDV ve kargo dahil mi?", "Hayır. Liste fiyatları KDV hariçtir, kargo ücreti de ayrıca hesaplanır."]
+      ]
+    },
+    "ru": {
+      "kicker": "Расчёт стоимости",
+      "question": "Из чего складывается стоимость фулфилмента?",
+      "answer": "Стоимость фулфилмента складывается из четырёх основных частей: приёмка, хранение за месяц, обработка заказов и возвраты, если они есть. Хранение и обработка зависят от desi — объёмного веса: длина × ширина × высота (см) ÷ 3000.",
+      "more": [
+        "Дополнительные услуги, например подарочная упаковка, — по желанию. Доставка (карго) оплачивается отдельно и в этот расчёт не входит."
+      ],
+      "cards_kicker": "Как снизить расходы",
+      "cards_title": "От чего зависит стоимость одного заказа?",
+      "cards": [
+        ["i-pack", "Размер коробки", "Слишком большая коробка увеличивает desi. Коробка поменьше может перевести заказ в более дешёвую категорию."],
+        ["i-warehouse", "Залежавшийся товар", "За непроданный товар каждый месяц начисляется хранение. Привозите столько, сколько успеваете продавать."],
+        ["i-orders", "Товаров в заказе", "Дополнительный товар в том же заказе стоит дешевле, чем отдельный заказ."]
+      ],
+      "faq": [
+        ["Что такое desi?", "Desi — объёмный вес посылки в Турции. Длину, ширину и высоту в сантиметрах перемножают и делят на 3000."],
+        ["Нужно ли доплачивать за стандартную упаковку?", "Нет. Сборка, упаковка и стандартные материалы входят в стоимость обработки заказа."],
+        ["Нужно ли платить за личный кабинет или интеграцию?", "Нет. Личный кабинет и интеграция с маркетплейсами бесплатны."],
+        ["Входят ли в цены НДС и доставка?", "Нет. Цены в прайс-листе указаны без НДС, доставка рассчитывается отдельно."]
+      ]
+    }
+  }
+}

@@ -8,7 +8,7 @@ import content_render as cr
 import dates
 
 OG_IMAGE = '/assets/img/og-card.jpg'  # 1200x630
-GUIDES_PUBLISHED = '2026-12-16'
+GUIDES_PUBLISHED = '2026-12-19'
 INDEXNOW_KEY = '355f961754e13b9f642f2a4f96e5c314'  # public by design: served as /<key>.txt, used by _src/indexnow.py
 
 
